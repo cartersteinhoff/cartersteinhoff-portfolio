@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [
         getAbsoluteUrl("/images/retailboss-research.webp"),
         getAbsoluteUrl("/images/pay-it-forward-shows.webp"),
-        getAbsoluteUrl("/images/openworkspace-how-it-works.webp"),
+        getAbsoluteUrl("/images/provepharm-bludigo.webp"),
       ],
     },
     {

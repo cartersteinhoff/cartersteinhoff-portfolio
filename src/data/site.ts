@@ -342,180 +342,6 @@ export const portfolioProjects = [
   },
   {
     number: "02",
-    slug: "openworkspace",
-    year: "2026",
-    title: "OpenWorkspace",
-    url: "https://openworkspace.com/",
-    domain: "openworkspace.com",
-    platform: "Next.js/Vercel · AWS",
-    shortPlatform: "Next.js · AWS",
-    externalLabel: "Live site",
-    status: "Live",
-    statusDetail: "Live and in production",
-    summary: "A cross-platform desktop automation product backed by a purpose-built AWS service.",
-    seoDescription:
-      "OpenWorkspace case study: a Next.js frontend, Fastify API, AWS EC2 and RDS backend, and Windows and macOS desktop clients.",
-    description:
-      "I designed and developed OpenWorkspace end to end: a Next.js frontend on Vercel and the entire Fastify backend on AWS EC2, connected to AWS RDS and handling requests from Windows and macOS desktop clients.",
-    services: ["Product design", "Next.js & Vercel", "Fastify backend", "AWS infrastructure"],
-    image: "/images/openworkspace-project.webp",
-    imageAlt: "OpenWorkspace homepage explaining how to save apps, windows, tabs, and layouts",
-    caseStudy: {
-      role: "Product design & full-stack development",
-      system: "Next.js/Vercel · Fastify · AWS",
-      headline: "A product that spans the web, cloud, and installed desktop clients.",
-      overview:
-        "I designed the Next.js product and account experience and built the Fastify service running on AWS. Together they support licensing, checkout, accounts, workspace data, and requests from the Windows and macOS clients.",
-      detail:
-        "The defining constraint is release timing: installed clients do not all update at once, so the API must evolve without silently breaking software already in use.",
-      story: [
-        {
-          label: "Product scope",
-          title: "One promise crosses four independently deployed layers.",
-          body: "The website explains the product and handles account flows. Fastify owns service APIs, PostgreSQL stores product state, and native clients perform desktop automation. Users experience those separately shipped layers as one product.",
-        },
-        {
-          label: "Compatibility",
-          title: "The installed client is part of every backend decision.",
-          body: "Before an API field changes, its Windows and macOS callers have to be traced. Server updates preserve the contracts existing clients expect while authentication, licensing, and workspace behavior evolve.",
-        },
-        {
-          label: "Response",
-          title: "Simplify the service without guessing what clients need.",
-          body: "I traced native callers before changing responses, consolidated license creation paths that had drifted, and tightened authentication control flow. Backend changes are grounded in the behavior of the installed software they serve.",
-        },
-      ] satisfies ProjectStory,
-      technologyStack: {
-        headline: "One stack from product story to native client.",
-        summary:
-          "The web experience, TypeScript service, PostgreSQL data layer, AWS infrastructure, and native desktop code are designed as one connected product rather than separate deliveries.",
-        groups: [
-          {
-            label: "Web experience",
-            technologies: [
-              { id: "nextjs", role: "Product, account, research, and trial experience" },
-              { id: "react", role: "Component model across the public web application" },
-              { id: "typescript", role: "Shared type safety throughout the web and API layers" },
-              { id: "vercel", role: "Frontend build and deployment" },
-            ],
-          },
-          {
-            label: "Cloud service",
-            technologies: [
-              { id: "nodejs", role: "Runtime for the application service" },
-              { id: "fastify", role: "Licensing, account, checkout, and client APIs" },
-              { id: "drizzle", role: "Typed queries and database migrations" },
-              { id: "postgresql", role: "Product data hosted through AWS RDS" },
-            ],
-          },
-          {
-            label: "Desktop clients",
-            technologies: [
-              { id: "cpp", role: "Core Windows desktop automation client" },
-              { id: "dotnet", role: "Windows application and system integrations" },
-              { id: "swift", role: "macOS client built with SwiftUI and AppKit" },
-            ],
-          },
-        ],
-      } satisfies TechnologyStackData,
-      contributions: [
-        "Product positioning and responsive Next.js/Vercel frontend",
-        "Complete Fastify backend and web-server development",
-        "AWS EC2 application hosting and AWS RDS integration",
-        "Request handling for Windows and macOS desktop clients",
-      ],
-      statusCopy:
-        "Available in production today; the live experience reflects the system shown throughout this case study.",
-      decisions: [
-        {
-          title: "A shipped desktop app is a fixed constraint",
-          body: "Installed clients cannot change until a new release ships. Server updates therefore preserve their existing contracts, and client source is checked before any response field is removed.",
-        },
-        {
-          title: "AWS keys were being handed to every client",
-          body: "License validation returned raw IAM credentials that the desktop client did not use. After confirming that in the client source, I removed the field without changing client behavior.",
-        },
-        {
-          title: "A missing return left admin routes open",
-          body: "The authentication decorators returned a 401 but did not stop execution, allowing protected handlers to continue. Adding the missing return fixed the control-flow error.",
-        },
-        {
-          title: "Three ways to create a license became one",
-          body: "Checkout, the external API, and the admin UI created licenses through separate paths with different fields and responses. They now call one shared function instead.",
-        },
-      ] satisfies readonly ProjectDecision[],
-      architecture: {
-        headline: "A web-to-desktop product architecture.",
-        summary:
-          "The public frontend, cloud service, database, and desktop clients work as one system designed and developed end to end.",
-        items: [
-          {
-            label: "Frontend",
-            value: "Next.js product experience deployed on Vercel",
-          },
-          {
-            label: "Backend",
-            value: "Fastify web server running on AWS EC2",
-          },
-          {
-            label: "Database",
-            value: "AWS RDS",
-          },
-          {
-            label: "Clients",
-            value: "Windows and macOS desktop applications sending requests to the backend",
-          },
-        ],
-      } satisfies ProjectArchitecture,
-      proofScreenIndexes: [1, 2] satisfies ProjectProofSelection,
-      screens: [
-        {
-          image: "/images/openworkspace-project.webp",
-          title: "Product promise",
-          caption:
-            "The opening screen explains the product in one sentence and gives the trial one clear action.",
-          alt: "OpenWorkspace homepage with a desktop-automation headline and product preview",
-        },
-        {
-          image: "/images/openworkspace-how-it-works.webp",
-          title: "How it works",
-          caption:
-            "A visual sequence turns a multi-step desktop workflow into an approachable product story.",
-          alt: "OpenWorkspace how-it-works section explaining the workspace workflow",
-        },
-        {
-          image: "/images/openworkspace-capabilities.webp",
-          title: "Capabilities",
-          caption:
-            "A capability map separates what the product restores today from the wider desktop roadmap.",
-          alt: "OpenWorkspace capabilities page headed The road to a fully restorable desktop with workspace and browser restoration panels",
-        },
-        {
-          image: "/images/openworkspace-framework.webp",
-          title: "Desktop framework",
-          caption:
-            "The framework page explains Workspaces and FocalContextual as connected desktop concepts.",
-          alt: "OpenWorkspace framework page headed A modern framework for the desktop with Workspaces and FocalContextual sections",
-        },
-        {
-          image: "/images/openworkspace-research.webp",
-          title: "Research",
-          caption:
-            "Research gives the product thesis a clear home beyond acquisition and account flows.",
-          alt: "OpenWorkspace research page headed Advancing the desktop for the next era of work with two areas of inquiry",
-        },
-        {
-          image: "/images/openworkspace-whitepaper-automating.webp",
-          title: "Whitepaper",
-          caption:
-            "Long-form product thinking uses a quieter reading layout within the same visual system.",
-          alt: "OpenWorkspace whitepaper titled Automating the Desktop with an overview and article navigation",
-        },
-      ],
-    },
-  },
-  {
-    number: "03",
     slug: "pay-it-forward-card-shows",
     year: "2026",
     title: "Pay It Forward Card Shows",
@@ -683,7 +509,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "04",
+    number: "03",
     slug: "anne-newgarden",
     year: "2026",
     title: "Anne Newgarden",
@@ -864,7 +690,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "05",
+    number: "04",
     slug: "local-city-places",
     year: "2026",
     title: "Local City Places",
@@ -1033,7 +859,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "06",
+    number: "05",
     slug: "cartersteinhoff",
     year: "2026",
     title: "Carter Steinhoff",
@@ -1212,7 +1038,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "07",
+    number: "06",
     slug: "provepharm",
     year: "2024",
     title: "Provepharm",
@@ -1358,7 +1184,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "08",
+    number: "07",
     slug: "anne-ross",
     year: "2024",
     title: "Anne Ross Creative",

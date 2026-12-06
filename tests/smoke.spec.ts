@@ -33,12 +33,12 @@ const HOME_FEATURED_PROJECTS = [
     imageStems: ["retailboss-project", "retailboss-home-mobile"],
   },
   {
-    slug: "openworkspace",
-    imageStems: ["openworkspace-project", "openworkspace-whitepaper-automating"],
-  },
-  {
     slug: "pay-it-forward-card-shows",
     imageStems: ["pay-it-forward-project", "pay-it-forward-shows"],
+  },
+  {
+    slug: "provepharm",
+    imageStems: ["provepharm-project", "provepharm-bludigo"],
   },
 ] as const;
 

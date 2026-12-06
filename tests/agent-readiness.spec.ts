@@ -85,8 +85,8 @@ test("homepage raw HTML has a branded h1 and specific server-rendered work proof
   for (const text of [
     "Selected work",
     "RetailBoss",
-    "OpenWorkspace",
     "Pay It Forward Card Shows",
+    "Provepharm",
     "View all case studies",
   ]) {
     expect(proofText).toContain(text);
@@ -94,8 +94,8 @@ test("homepage raw HTML has a branded h1 and specific server-rendered work proof
 
   for (const href of [
     "/portfolio/retailboss",
-    "/portfolio/openworkspace",
     "/portfolio/pay-it-forward-card-shows",
+    "/portfolio/provepharm",
     "/portfolio",
   ]) {
     expect(proofHtml).toContain(`href="${href}"`);
