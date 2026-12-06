@@ -7,7 +7,7 @@ export const homeContent = {
     "The portfolio documents shipped work with current screenshots, project status, responsibilities, technology choices, constraints, and the decisions behind the build. Use the services page to match a specific problem to the available work, the about page for professional background, and the contact page when you are ready to discuss a concrete project directly with Carter.",
   ],
   proofEyebrow: "Selected work",
-  featuredProjectSlugs: ["retailboss", "openworkspace", "pay-it-forward-card-shows"],
+  featuredProjectSlugs: ["retailboss", "pay-it-forward-card-shows", "provepharm"],
   featuredProjectMedia: [
     {
       slug: "retailboss",
@@ -15,13 +15,13 @@ export const homeContent = {
       detailKind: "portrait",
     },
     {
-      slug: "openworkspace",
-      detailImage: "/images/openworkspace-whitepaper-automating.webp",
+      slug: "pay-it-forward-card-shows",
+      detailImage: "/images/pay-it-forward-shows.webp",
       detailKind: "landscape",
     },
     {
-      slug: "pay-it-forward-card-shows",
-      detailImage: "/images/pay-it-forward-shows.webp",
+      slug: "provepharm",
+      detailImage: "/images/provepharm-bludigo.webp",
       detailKind: "landscape",
     },
   ],

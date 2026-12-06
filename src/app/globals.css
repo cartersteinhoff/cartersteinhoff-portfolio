@@ -845,11 +845,6 @@ button:focus-visible .cta-icon {
     radial-gradient(circle at 85% 12%, rgba(141, 49, 81, 0.42), transparent 38rem), #111a21;
 }
 
-.case-study[data-project="openworkspace"] .case-featured-media {
-  background:
-    radial-gradient(circle at 12% 88%, rgba(220, 90, 53, 0.24), transparent 38rem), #0b1118;
-}
-
 .case-browser,
 .case-screen-browser {
   overflow: hidden;
@@ -1341,11 +1336,6 @@ button:focus-visible .cta-icon {
 .case-study[data-project="pay-it-forward-card-shows"] .case-hero-proof {
   background:
     radial-gradient(circle at 86% 14%, rgba(141, 49, 81, 0.38), transparent 28rem), #111a21;
-}
-
-.case-study[data-project="openworkspace"] .case-hero-proof {
-  background:
-    radial-gradient(circle at 14% 88%, rgba(220, 90, 53, 0.24), transparent 28rem), #0b1118;
 }
 
 .case-study[data-project="provepharm"] .case-hero-proof {

@@ -29,13 +29,12 @@ npm run build
 - The contact form posts to `/api/contact`, verifies the browser with BotID Basic, and sends through Resend. Configure `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` as server-only Vercel environment variables. `NEXT_PUBLIC_CONTACT_EMAIL` controls the visible fallback email link.
 - Production uses `NEXT_PUBLIC_SITE_URL=https://cartersteinhoff.co` so canonical metadata, robots, structured data, and the sitemap share one public origin.
 
-The homepage and Portfolio page currently feature RetailBoss, Pay It Forward Card Shows, OpenWorkspace, and the Provepharm microsite. Each project has a dedicated case study under `src/app/portfolio/[slug]`, and the Services page lives at `src/app/services/page.tsx`.
+The homepage and Portfolio page currently feature RetailBoss, Pay It Forward Card Shows, and the Provepharm microsite. Each project has a dedicated case study under `src/app/portfolio/[slug]`, and the Services page lives at `src/app/services/page.tsx`.
 
 ## Project screenshots
 
 - `public/images/retailboss-*.webp` — current homepage, jobs, events, and research screens from RetailBoss.
 - `public/images/pay-it-forward-*.webp` — current homepage, shows, dealer, and about screens from Pay It Forward Card Shows.
-- `public/images/openworkspace-*.webp` — current product, workflow, interface, and compatibility screens from OpenWorkspace.
 - `public/images/provepharm-*.webp` — archived homepage, product, Bludigo, and press-release screens from the Provepharm microsite.
 
 Browser capture sources stay local under the ignored `output` directory. Refresh the compact WebPs when a featured site changes materially.

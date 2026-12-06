@@ -36,12 +36,12 @@ const proofStories = [
     alt: "Pay It Forward Card Shows upcoming shows page with dates and venue information",
   },
   {
-    slug: "openworkspace",
-    eyebrow: "Product, backend & cloud architecture",
-    headline: "A product spanning web, desktop, API, and AWS.",
-    copy: "A Next.js product connected to Windows and macOS clients through Fastify, AWS EC2, and RDS.",
-    image: "/images/openworkspace-how-it-works.webp",
-    alt: "OpenWorkspace product sequence explaining how desktop workspaces are saved and reopened",
+    slug: "provepharm",
+    eyebrow: "Headless CMS & regulated content",
+    headline: "A pharmaceutical microsite on headless WordPress.",
+    copy: "A Next.js and Faust.js frontend with editors publishing products, news, and events in WordPress.",
+    image: "/images/provepharm-bludigo.webp",
+    alt: "Provepharm Bludigo product page with packaging, ampule, and safety information",
   },
 ] as const satisfies readonly {
   readonly slug: ProjectSlug;

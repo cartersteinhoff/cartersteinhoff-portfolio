@@ -109,12 +109,6 @@
   animation: title-in 720ms 130ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
-.caseStudy[data-project="openworkspace"] .title {
-  font-size: clamp(3.4rem, 6.4vw, 6.4rem);
-  overflow-wrap: normal;
-  word-break: normal;
-}
-
 .summary {
   max-width: 32rem;
   margin-top: 1.5rem;
@@ -887,10 +881,6 @@
   word-break: normal;
 }
 
-.nextLink[data-next-project="openworkspace"] h2 {
-  font-size: clamp(2.5rem, 4.5vw, 4.8rem);
-}
-
 .nextMedia {
   position: relative;
   min-width: 0;
@@ -1031,10 +1021,6 @@
   .title {
     max-width: 100%;
     font-size: clamp(3.15rem, 15.5vw, 4.25rem);
-  }
-
-  .caseStudy[data-project="openworkspace"] .title {
-    font-size: clamp(2.8rem, 12.8vw, 3.35rem);
   }
 
   .summary {
@@ -1208,8 +1194,7 @@
     grid-row: 1;
   }
 
-  .nextLink h2,
-  .nextLink[data-next-project="openworkspace"] h2 {
+  .nextLink h2 {
     font-size: clamp(2.5rem, 11vw, 3.25rem);
   }
 }

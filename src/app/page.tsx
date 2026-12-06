@@ -162,7 +162,7 @@ export default function Home() {
 
                     <div className={styles.projectCopy} data-project-copy>
                       <p className={styles.projectNumber}>
-                        {project.number} <span aria-hidden="true">/ 03</span>
+                        {String(index + 1).padStart(2, "0")} <span aria-hidden="true">/ 03</span>
                         <span className="sr-only"> of 3</span>
                       </p>
                       <h3 id={`home-project-${project.slug}`} className={styles.projectTitle}>
