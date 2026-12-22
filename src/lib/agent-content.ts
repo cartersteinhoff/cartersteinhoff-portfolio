@@ -177,7 +177,7 @@ function aboutMarkdown() {
     "## Starting over · 2017–2019",
     "After a layoff, Carter returned to a web development classroom to build the modern JavaScript foundation beneath the CMS experience, then worked at a digital marketing agency where scope, budgets, and deadlines tested those decisions.",
     "## Independent work · 2019–present",
-    "Freelancing through Upwork grew into an independent practice centered on direct communication, honest scoping, and ownership of the finished outcome. Carter later co-owned a life-sciences web studio and now takes on product and platform work independently.",
+    "Freelancing through Upwork grew into an independent practice centered on direct communication, honest scoping, and ownership of the finished outcome. Carter started Validated Web Studio with a student in 2023, came back as a partner in November 2026, and also takes on product and platform work independently.",
     "## Teaching · 2020–present",
     "As a Nucamp instructor, Carter runs workshops in React, React Native, DevOps, and cybersecurity. Teaching reinforces clear tradeoffs, documented decisions, and handoffs another person can use.",
     "## Now · Phoenix, Arizona",
