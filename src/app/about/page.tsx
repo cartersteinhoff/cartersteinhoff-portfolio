@@ -118,7 +118,7 @@ export default function AboutPage() {
             </div>
 
             <div className={styles.chapter}>
-              <p className={styles.chapterLabel}>Life Sciences Web Studio · 2023–2024</p>
+              <p className={styles.chapterLabel}>Validated Web Studio · 2023–2024, 2026–present</p>
               <h2 className={`display-4 ${styles.chapterTitle}`}>A student, and a partner.</h2>
               <p>
                 One of my students wanted to try freelancing for real. So we built something
@@ -127,9 +127,9 @@ export default function AboutPage() {
                 security and compliance, and putting your name on something a client depends on.
               </p>
               <p>
-                I co-owned it for a little over a year. Running a studio with someone you taught is
-                a strange and clarifying experience. Every shortcut you ever demonstrated comes back
-                to you as a question.
+                I co-owned it for a little over a year, and came back as a partner in November 2026.
+                Running a studio with someone you taught is a strange and clarifying experience.
+                Every shortcut you ever demonstrated comes back to you as a question.
               </p>
             </div>
 
