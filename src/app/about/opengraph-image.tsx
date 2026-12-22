@@ -8,6 +8,6 @@ export default async function AboutOpenGraphImage() {
   return renderOgCard({
     eyebrow: "About · The long way round",
     title: "From mainframes to modern products.",
-    subtitle: "COBOL, WordPress, a layoff, a classroom, and eventually a practice of my own.",
+    subtitle: "COBOL, WordPress, a classroom, and eventually a practice of my own.",
   });
 }
