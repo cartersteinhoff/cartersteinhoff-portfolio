@@ -9,7 +9,7 @@ export const site = {
   location: "Phoenix, Arizona",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "cartersteinhoff@gmail.com",
   upworkUrl: "https://www.upwork.com/freelancers/cartersteinhoff",
-  linkedinUrl: "https://www.linkedin.com/in/carter-steinhoff",
+  linkedinUrl: "https://www.linkedin.com/in/cartersteinhoff",
   description:
     "Carter Steinhoff is a Phoenix product designer and full-stack developer specializing in AI automation, cloud architecture, Next.js, and custom WordPress and CMS platforms.",
   socialImageAlt:
