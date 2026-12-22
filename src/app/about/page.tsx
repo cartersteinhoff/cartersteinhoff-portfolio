@@ -26,7 +26,7 @@ export default function AboutPage() {
             <div className={styles.heroSummary}>
               <p>
                 Ten years from COBOL on an American Express mainframe to designing and building
-                complete products, by way of a layoff, a classroom, and a studio.
+                complete products, by way of a clinic network, a classroom, and a studio.
               </p>
             </div>
           </div>
@@ -65,7 +65,6 @@ export default function AboutPage() {
                 CMS will comfortably do. I liked it immediately, and I learned the publishing side
                 of the web the way you only can by maintaining a real site.
               </p>
-              <p>Then I was let go.</p>
             </div>
 
             <div className={styles.chapter}>
@@ -137,9 +136,9 @@ export default function AboutPage() {
               <p className={styles.chapterLabel}>Now · {site.location}</p>
               <h2 className={`display-4 ${styles.chapterTitle}`}>Why the range matters.</h2>
               <p>
-                After two years as a full-stack engineer and product designer at City Press Media, I
-                am back to running my own practice, still teaching at Nucamp and taking on product
-                and platform work independently.
+                Today I am the product manager and full-stack developer at LOCAL City Places. I
+                still teach at Nucamp, I am a partner at Validated Web Studio, and I take on
+                freelance product and platform work.
               </p>
               <p>
                 The odd shape of this path is the useful part. COBOL taught me to respect systems I

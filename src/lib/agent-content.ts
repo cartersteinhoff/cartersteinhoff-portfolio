@@ -175,7 +175,7 @@ function aboutMarkdown() {
     "## Passport Health · 2016–2017",
     "Front-end development and WordPress work introduced page templates used across a large clinic network, alongside content modeling, search optimization, analytics, and the practical limits of a production CMS.",
     "## Starting over · 2017–2019",
-    "After a layoff, Carter returned to a web development classroom to build the modern JavaScript foundation beneath the CMS experience, then worked at a digital marketing agency where scope, budgets, and deadlines tested those decisions.",
+    "After Passport Health, Carter returned to a web development classroom to build the modern JavaScript foundation beneath the CMS experience, then worked at a digital marketing agency where scope, budgets, and deadlines tested those decisions.",
     "## Independent work · 2019–present",
     "Freelancing through Upwork grew into an independent practice centered on direct communication, honest scoping, and ownership of the finished outcome. Carter started Validated Web Studio with a student in 2023, came back as a partner in November 2026, and also takes on product and platform work independently.",
     "## Teaching · 2020–present",
