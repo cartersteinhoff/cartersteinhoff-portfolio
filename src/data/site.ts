@@ -691,175 +691,6 @@ export const portfolioProjects = [
   },
   {
     number: "04",
-    slug: "local-city-places",
-    year: "2026",
-    title: "Local City Places",
-    url: "https://localcityplaces.com/",
-    domain: "localcityplaces.com",
-    platform: "Next.js · Postgres · Stripe",
-    shortPlatform: "Next.js · Postgres · Stripe",
-    externalLabel: "Live site",
-    status: "Live",
-    statusDetail: "Live and in production",
-    summary: "A local business directory and membership rewards platform for the Phoenix metro.",
-    seoDescription:
-      "Local City Places case study: a Next.js directory and membership rewards platform with merchant self-service pages, Stripe billing, and role-based dashboards on Postgres.",
-    description:
-      "I designed and built Local City Places end to end: a Phoenix-metro business directory where merchants claim and run their own listing, members earn rewards, and admins operate the whole thing from role-based dashboards.",
-    services: ["Product design", "Full-stack development", "Custom CMS", "Payments & cloud"],
-    image: "/images/local-city-places-project.webp",
-    imageAlt:
-      "Local City Places homepage showing a grid of Phoenix metro merchants with photos, cities, and categories",
-    caseStudy: {
-      role: "Product design & full-stack development",
-      system: "Next.js · Drizzle · Neon Postgres · Stripe · Vercel",
-      headline: "A directory that makes category exclusivity operational.",
-      overview:
-        "Local City Places pairs a public Phoenix-metro directory with a scarce membership model: each city-and-category slot belongs to one merchant. I designed the resident experience and the request, waitlist, invitation, listing, and billing workflows that make that promise operable.",
-      detail:
-        "The hard part was not displaying businesses. It was keeping category availability, first-come priority, ownership, membership, and public listings consistent as residents, merchants, and administrators act on the same records.",
-      story: [
-        {
-          label: "Marketplace",
-          title: "Every request changes what the directory can offer.",
-          body: "Residents browse local businesses; merchants request exclusive category positions; administrators coordinate invitations, listings, and billing. Once only one slot is available, every request can affect availability and another merchant’s place in line.",
-        },
-        {
-          label: "Queue",
-          title: "Exclusivity needs a queue, not an inbox.",
-          body: "A slot may be open, requested, invited, filled, or waitlisted before a merchant ever has an account. Each state has to remain understandable to the next applicant and the team operating the directory.",
-        },
-        {
-          label: "Operating model",
-          title: "Every role works from the same operating model.",
-          body: "An accepted request can move through invitation, listing ownership, billing, and publication without being re-entered at each stage. Each role gets the controls needed to move it forward.",
-        },
-      ] satisfies ProjectStory,
-      technologyStack: {
-        headline: "A typed product stack for a public directory and three dashboards.",
-        summary:
-          "The directory, role-based dashboards, merchant publishing, membership loop, and billing run in one Next.js application over a shared PostgreSQL model.",
-        groups: [
-          {
-            label: "Experience",
-            technologies: [
-              { id: "nextjs", role: "Public directory and role-based application routes" },
-              { id: "react", role: "Resident, merchant, member, and admin interfaces" },
-              { id: "typescript", role: "Typed contracts across UI, actions, and data" },
-              { id: "tailwind", role: "Responsive product design system" },
-            ],
-          },
-          {
-            label: "Data, commerce & delivery",
-            technologies: [
-              { id: "drizzle", role: "Schema, migrations, and typed data access" },
-              {
-                id: "neon",
-                role: "Managed PostgreSQL for merchants, requests, members, offers, and history",
-              },
-              { id: "stripe", role: "Merchant subscription and billing workflows" },
-              { id: "vercel", role: "Application, server routes, and asset delivery" },
-            ],
-          },
-        ],
-      } satisfies TechnologyStackData,
-      contributions: [
-        "Product design and full-stack Next.js development across the public site and all three dashboards",
-        "Role-based admin, merchant, and member areas on one Postgres schema",
-        "Timestamped category-request queue with waitlisting, invites, and merchant onboarding",
-        "Passwordless magic-link authentication and a logged email campaign system",
-      ],
-      statusCopy: "Live in production; these screens are captured from the current build.",
-      decisions: [
-        {
-          title: "Category priority is an index, not a promise",
-          body: "Category requests are timestamped and indexed by city, state, category, and creation time. The admin queue resolves first-come priority from data instead of inbox history or judgment.",
-        },
-        {
-          title: "A business exists before its owner does",
-          body: "Requests, invitations, and merchant accounts remain separate. A listing can exist before ownership is claimed, then gain users and billing when an invitation is accepted.",
-        },
-        {
-          title: "The daily entry cap is a unique index",
-          body: "A unique index on member and Arizona entry date enforces one sweepstakes entry per day, including concurrent requests. A plain local date avoids DST conversion.",
-        },
-        {
-          title: "One identity, three dashboards, no passwords",
-          body: "Members, merchants, and admins share one passwordless user model with role-specific views. Listings, category positions, and member activity therefore remain in the same schema.",
-        },
-      ] satisfies readonly ProjectDecision[],
-      architecture: {
-        headline: "One schema, one directory, three dashboards.",
-        summary:
-          "A single Next.js application serves the public directory and all three dashboards, with a typed Postgres schema underneath so merchants, members, offers, and campaigns stay consistent across every surface.",
-        items: [
-          {
-            label: "Experience",
-            value: "Next.js App Router, React, TypeScript, Tailwind, and Radix primitives",
-          },
-          {
-            label: "Application layer",
-            value: "Role-based admin, merchant, and member dashboards with magic-link auth",
-          },
-          {
-            label: "Data",
-            value:
-              "Drizzle ORM over Neon Postgres covering merchants, members, offers, and reviews",
-          },
-          {
-            label: "Operations",
-            value: "Stripe billing, transactional and campaign email, Vercel delivery",
-          },
-        ],
-      } satisfies ProjectArchitecture,
-      proofScreenIndexes: [1, 5] satisfies ProjectProofSelection,
-      screens: [
-        {
-          image: "/images/local-city-places-project.webp",
-          title: "Merchant directory",
-          caption:
-            "The public directory leads with real merchants, their city, and their category rather than a search box.",
-          alt: "Local City Places homepage with a grid of Phoenix metro merchants including restaurants, nurseries, and services",
-        },
-        {
-          image: "/images/local-city-places-request.webp",
-          title: "Founding merchant request",
-          caption:
-            "A four-step request flow uses address autocomplete and timestamps each submission so category priority is first come, first served.",
-          alt: "Local City Places founding merchant request form showing step one of four with category and business address fields",
-        },
-        {
-          image: "/images/local-city-places-requests.webp",
-          title: "The category queue",
-          caption:
-            "Two Tempe dining requests, a week apart: the first is fulfilled, the second waitlisted. Priority is decided by submission time, not by who follows up hardest.",
-          alt: "Local City Places admin merchant requests table showing seven businesses with categories, submission dates, and statuses including one waitlisted",
-        },
-        {
-          image: "/images/local-city-places-marketlock.webp",
-          title: "What the merchant buys",
-          caption:
-            "The merchant dashboard presents category exclusivity alongside the included campaign channels.",
-          alt: "MarketLock360 page in the merchant dashboard headlined Lock in your city, listing eight growth channels, 5,000 homes mailed monthly, and radio airplay",
-        },
-        {
-          image: "/images/local-city-places-member.webp",
-          title: "Member nominations",
-          caption: "Members can see their nomination status and referral link from one dashboard.",
-          alt: "Local City Places member dashboard showing sweepstakes cycle entry status, a referral link, and a leaderboard of five members",
-        },
-        {
-          image: "/images/local-city-places-merchant.webp",
-          title: "Public merchant page",
-          caption:
-            "A live profile brings gallery, hours, services, contact details, and merchant media into one public record.",
-          alt: "Local City Places profile for R Robinson Bookkeeping with a photo gallery, Phoenix location, business details, hours, and overview",
-        },
-      ],
-    },
-  },
-  {
-    number: "05",
     slug: "cartersteinhoff",
     year: "2026",
     title: "Carter Steinhoff",
@@ -1007,8 +838,8 @@ export const portfolioProjects = [
           height: 900,
           title: "Decisions",
           caption:
-            "The section this whole site exists to carry: the reasoning behind a build, in two columns of real paragraphs rather than a bulleted feature list.",
-          alt: "Case study Decisions section headed Why it is built this way, with four numbered entries in two columns",
+            "The section this whole site exists to carry: the reasoning behind a build, in short paragraphs rather than a bulleted feature list.",
+          alt: "Pay It Forward Card Shows case study Decisions section with four numbered entries side by side",
         },
         {
           image: "/images/cartersteinhoff-services.webp",
@@ -1038,7 +869,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "06",
+    number: "05",
     slug: "provepharm",
     year: "2024",
     title: "Provepharm",
@@ -1184,7 +1015,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "07",
+    number: "06",
     slug: "anne-ross",
     year: "2024",
     title: "Anne Ross Creative",

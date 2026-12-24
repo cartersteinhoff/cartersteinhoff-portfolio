@@ -546,7 +546,7 @@ test("case study headings descend h1 to h2 to h3", async ({ page }) => {
   // The Decisions section introduced the first h3 on these pages. If its
   // styling ever outgrows the h2 above it, the visual hierarchy inverts
   // while the markup still looks correct.
-  await page.goto("/portfolio/local-city-places");
+  await page.goto("/portfolio/pay-it-forward-card-shows");
 
   const ranks = await page.evaluate(() =>
     [...document.querySelectorAll("main h1, main h2, main h3")].map((el) => ({
