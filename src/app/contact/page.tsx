@@ -18,7 +18,14 @@ export default function ContactPage() {
   return (
     <main className={styles.page}>
       <div className={styles.scene} aria-hidden="true">
-        <Image src="/images/phoenix-night.webp" alt="" fill preload sizes="100vw" />
+        <Image
+          src="/images/phoenix-night.webp"
+          alt=""
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+        />
       </div>
       <div className={`shell ${styles.grid}`}>
         <header className={styles.copy}>

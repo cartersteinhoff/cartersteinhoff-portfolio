@@ -110,6 +110,7 @@ export function HorizonView({ title, image, portrait, eager, children }: Horizon
         alt={image.alt}
         fill
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         sizes="(max-width: 767px) 945px, 100vw"
         className={`${styles.interface} ${styles.landscape}`}
       />
