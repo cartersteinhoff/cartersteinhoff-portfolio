@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
-import { ArrowUpRightGlyph } from "@/components/arrow-up-right-glyph";
 import { site } from "@/data/site";
 
 type ContactField = "name" | "email" | "projectType" | "message";
@@ -183,11 +182,8 @@ export function ContactForm() {
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <button className="form-submit" type="submit" disabled={isSubmitting}>
-        <span>{isSubmitting ? "Sending…" : "Start the conversation"}</span>
-        <span aria-hidden="true" className="cta-icon">
-          <ArrowUpRightGlyph />
-        </span>
+      <button className="button" type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Sending…" : "Start the conversation"}
       </button>
       <p className="form-note" aria-live="polite" data-status={status.tone}>
         {status.message}

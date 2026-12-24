@@ -186,7 +186,6 @@ const sections: readonly LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <LegalDocument
-      label="Privacy policy"
       title="Privacy policy"
       introduction="Clear about what this site collects, why it is needed, and where a project inquiry goes after you press send."
       summary="The contact form collects only the details you choose to send, uses them to respond to your inquiry, and does not create a separate contact database."

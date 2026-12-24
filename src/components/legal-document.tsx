@@ -10,7 +10,6 @@ export type LegalSection = {
 };
 
 type LegalDocumentProps = {
-  readonly label: string;
   readonly title: string;
   readonly introduction: string;
   readonly summary: string;
@@ -20,7 +19,6 @@ type LegalDocumentProps = {
 };
 
 export function LegalDocument({
-  label,
   title,
   introduction,
   summary,
@@ -31,20 +29,18 @@ export function LegalDocument({
   return (
     <main className={styles.page}>
       <header className={styles.masthead}>
-        <span className={styles.gridLines} aria-hidden="true" />
-        <div className={styles.shell}>
+        <div className="shell">
           <div className={styles.mastheadMeta}>
-            <p>Legal · {label}</p>
             <time dateTime={effectiveDateTime}>Effective {effectiveDate}</time>
           </div>
           <div className={styles.mastheadGrid}>
-            <h1>{title}</h1>
+            <h1 className="display-1">{title}</h1>
             <p>{introduction}</p>
           </div>
         </div>
       </header>
 
-      <div className={`${styles.shell} ${styles.documentGrid}`}>
+      <div className={`shell ${styles.documentGrid}`}>
         <aside className={styles.rail}>
           <div className={styles.summary}>
             <span>Short version</span>
@@ -72,7 +68,9 @@ export function LegalDocument({
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
-                <h2 id={`${section.id}-title`}>{section.title}</h2>
+                <h2 id={`${section.id}-title`} className="display-3">
+                  {section.title}
+                </h2>
                 <div className={styles.body}>{section.content}</div>
               </div>
             </section>

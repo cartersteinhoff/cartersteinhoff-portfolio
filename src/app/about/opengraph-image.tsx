@@ -6,7 +6,7 @@ export const contentType = ogContentType;
 
 export default async function AboutOpenGraphImage() {
   return renderOgCard({
-    eyebrow: "About · The long way round",
+    eyebrow: "About",
     title: "From mainframes to modern products.",
     subtitle: "COBOL, WordPress, a classroom, and eventually a practice of my own.",
   });

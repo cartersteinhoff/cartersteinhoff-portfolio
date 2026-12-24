@@ -9,11 +9,10 @@ type TechnologyStackProps = {
 export function TechnologyStack({ stack }: TechnologyStackProps) {
   return (
     <section className={styles.stack} aria-label="Technology stack">
-      <p className={styles.stackLabel}>Technology roles</p>
       <div className={styles.groups}>
         {stack.groups.map((group) => (
           <section className={styles.group} key={group.label}>
-            <h3 className={styles.groupLabel}>{group.label}</h3>
+            <h3 className="display-4">{group.label}</h3>
             <ul className={styles.list}>
               {group.technologies.map((item) => {
                 const technology = technologies[item.id];

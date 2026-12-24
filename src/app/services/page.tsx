@@ -1,8 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRightGlyph } from "@/components/arrow-up-right-glyph";
+import { projectToneStyle } from "@/data/project-tones";
 import { services } from "@/data/services";
-import { portfolioProjects, site, upwork } from "@/data/site";
+import { type PortfolioProject, portfolioProjects, site, upwork } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
 import { ServiceLedger } from "./service-ledger";
 import styles from "./services.module.css";
@@ -16,43 +15,22 @@ export const metadata = createPageMetadata({
   path: "/services",
 });
 
-type ProjectSlug = (typeof portfolioProjects)[number]["slug"];
-
 const proofStories = [
   {
     slug: "retailboss",
-    eyebrow: "CMS, WordPress & technical SEO",
-    headline: "Custom publishing, plugins, and search architecture.",
-    copy: "RetailBoss connects editorial workflows, structured content, custom WordPress plugins, and technical SEO in one production platform.",
-    image: "/images/retailboss-research.webp",
-    alt: "RetailBoss research page with retail rankings, filters, and reports",
+    copy: "Custom publishing, plugins, structured content and technical SEO in one WordPress platform.",
   },
   {
     slug: "pay-it-forward-card-shows",
-    eyebrow: "Full-stack application & custom CMS",
-    headline: "A complete event system from page to database.",
-    copy: "A Next.js experience backed by a custom CMS, Vercel Functions, and Neon Postgres.",
-    image: "/images/pay-it-forward-shows.webp",
-    alt: "Pay It Forward Card Shows upcoming shows page with dates and venue information",
+    copy: "A complete event system from page to database: Next.js, a custom CMS, Vercel Functions and Neon Postgres.",
   },
   {
     slug: "provepharm",
-    eyebrow: "Headless CMS & regulated content",
-    headline: "A pharmaceutical microsite on headless WordPress.",
-    copy: "A Next.js and Faust.js frontend with editors publishing products, news, and events in WordPress.",
-    image: "/images/provepharm-bludigo.webp",
-    alt: "Provepharm Bludigo product page with packaging, ampule, and safety information",
+    copy: "A pharmaceutical microsite on headless WordPress, with editors publishing products, news and events.",
   },
-] as const satisfies readonly {
-  readonly slug: ProjectSlug;
-  readonly eyebrow: string;
-  readonly headline: string;
-  readonly copy: string;
-  readonly image: string;
-  readonly alt: string;
-}[];
+] as const satisfies readonly { readonly slug: PortfolioProject["slug"]; readonly copy: string }[];
 
-function getProject(slug: ProjectSlug) {
+function getProject(slug: PortfolioProject["slug"]) {
   const project = portfolioProjects.find((item) => item.slug === slug);
 
   if (!project) {
@@ -64,191 +42,85 @@ function getProject(slug: ProjectSlug) {
 
 export default function ServicesPage() {
   return (
-    <main className={styles.page}>
-      <section className={styles.offer} aria-labelledby="services-title">
-        <div className={styles.offerImage} aria-hidden="true">
-          <Image
-            src="/images/services-phoenix-dusk.webp"
-            alt=""
-            fill
-            fetchPriority="high"
-            loading="eager"
-            sizes="100vw"
-            className={styles.offerImageAsset}
-          />
-        </div>
-
-        <div className={`${styles.shell} ${styles.offerGrid}`}>
-          <div className={styles.offerIntro}>
-            <div className={styles.offerIntroContent}>
-              <p className="eyebrow">Service catalog</p>
-              <h1 id="services-title" className="display-2">
-                Choose the help you need.
-              </h1>
-              <p>
-                Every service can stand on its own. Start with one, or combine services when the
-                scope genuinely calls for it.
+    <main>
+      <section aria-labelledby="services-title">
+        <div className={styles.intro}>
+          <div className={`shell ${styles.introGrid}`}>
+            <h1 id="services-title" className="display-1">
+              Choose the help you need.
+            </h1>
+            <div>
+              <p className="lead">
+                These run from the surface down: interface first, infrastructure last. Every service
+                can stand on its own, so start with one or combine them when the scope calls for it.
               </p>
-              <Link href="/contact" className={styles.offerCta}>
-                Start a conversation{" "}
-                <span aria-hidden="true" className="cta-icon">
-                  <ArrowUpRightGlyph />
-                </span>
+              <Link href="/contact" className="text-link">
+                Start a conversation
               </Link>
             </div>
           </div>
-
-          <ServiceLedger services={services} />
         </div>
+        <ServiceLedger services={services} />
       </section>
 
-      {/* Third-party proof follows the offer so prospective clients see
-       * verified outcomes before moving into the detailed case studies. */}
-      <section className={styles.proofBand} aria-labelledby="upwork-proof-title">
-        <div className={styles.shell}>
-          <div className={styles.proofBandHead}>
-            <div>
-              <p className="eyebrow">Verified on Upwork</p>
-              <h2 id="upwork-proof-title" className={`display-3 ${styles.proofBandTitle}`}>
-                {upwork.badge} on Upwork, with a {upwork.jobSuccess} job success score.
-              </h2>
-            </div>
-            <a
-              className={styles.proofBandLink}
-              href={site.upworkUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View Upwork profile{" "}
-              <span aria-hidden="true" className="cta-icon">
-                <ArrowUpRightGlyph />
-              </span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
-
-          <div className={styles.proofEvidence}>
-            <a
-              className={styles.proofProfile}
-              href={site.upworkUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Open Carter's Upwork profile (opens in a new tab)"
-            >
-              <span className={styles.proofProfileHeader} aria-hidden="true">
-                <span className={styles.proofProfileIdentity}>
-                  <strong>Carter S. on Upwork</strong>
-                  <span>upwork.com/freelancers/cartersteinhoff</span>
-                </span>
-                <span className={styles.proofProfileAction}>
-                  Open live profile{" "}
-                  <span aria-hidden="true" className="cta-icon">
-                    <ArrowUpRightGlyph />
-                  </span>
-                </span>
-              </span>
-              <span className={styles.proofProfileImage}>
-                <Image
-                  src={upwork.profileScreenshot.src}
-                  alt={upwork.profileScreenshot.alt}
-                  width={upwork.profileScreenshot.width}
-                  height={upwork.profileScreenshot.height}
-                  sizes="(max-width: 767px) 100vw, (max-width: 1599px) 72vw, 1120px"
-                  className={styles.proofProfileImageAsset}
-                />
-              </span>
-            </a>
-
-            <dl className={styles.proofStats}>
-              {upwork.stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className={styles.proofQuotes}>
+      <section className={styles.upwork} aria-labelledby="upwork-proof-title">
+        <div className="shell">
+          <h2 id="upwork-proof-title" className="display-2">
+            {upwork.badge} on Upwork
+          </h2>
+          <dl className={styles.stats}>
+            {upwork.stats.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className={styles.quotes}>
             {upwork.testimonials.map((item) => (
-              <figure key={item.quote} className={styles.proofQuote}>
+              <figure key={item.quote}>
                 <blockquote>
-                  <p className="display-5">“{item.quote}”</p>
+                  <p className="display-3">“{item.quote}”</p>
                 </blockquote>
                 <figcaption>
-                  {item.context} · {item.date}
+                  {item.context}, {item.date}
                 </figcaption>
               </figure>
             ))}
           </div>
-
-          <p className={styles.proofFootnote}>
-            {upwork.totalJobs} jobs and {upwork.totalHours} hours on Upwork as of {upwork.asOf}.
+          <p className={styles.footnote}>
+            {upwork.totalJobs} jobs and {upwork.totalHours} hours as of {upwork.asOf}.{" "}
+            <a href={site.upworkUrl} target="_blank" rel="noreferrer">
+              View Upwork profile
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </p>
         </div>
       </section>
 
-      <section className={styles.proof} aria-labelledby="proof-title">
-        <div className={styles.shell}>
-          <div className={styles.sectionHeading}>
-            <p className="eyebrow">Selected case studies</p>
-            <h2 id="proof-title" className="display-2">
-              See the work behind the offer.
-            </h2>
-            <p>
-              Three shipped systems. Each case study shows the interface and what runs behind it.
-            </p>
-          </div>
+      <section aria-labelledby="proof-title">
+        <div className={styles.proofHead}>
+          <h2 id="proof-title" className="shell display-2">
+            See the work behind the offer.
+          </h2>
+        </div>
+        <div className={styles.proofGrid}>
+          {proofStories.map(({ slug, copy }) => {
+            const project = getProject(slug);
 
-          <div className={styles.proofGrid}>
-            {proofStories.map((proof) => {
-              const project = getProject(proof.slug);
-
-              return (
-                <div key={proof.slug} className={styles.proofStory}>
-                  <article>
-                    <Link
-                      href={`/portfolio/${project.slug}`}
-                      className={styles.proofMedia}
-                      aria-label={`View the ${project.title} case study`}
-                    >
-                      <span className={styles.browserBar}>
-                        <span className={styles.browserDots} aria-hidden="true">
-                          <i />
-                          <i />
-                          <i />
-                        </span>
-                        <span>{project.domain}</span>
-                        <span aria-hidden="true" className="cta-icon">
-                          <ArrowUpRightGlyph />
-                        </span>
-                      </span>
-                      <span className={styles.proofImage}>
-                        <Image
-                          src={proof.image}
-                          alt={proof.alt}
-                          fill
-                          sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 30vw"
-                          className="object-cover object-top"
-                        />
-                      </span>
-                    </Link>
-                    <div className={styles.proofCopy}>
-                      <p>{proof.eyebrow}</p>
-                      <h3 className="display-4">{proof.headline}</h3>
-                      <p>{proof.copy}</p>
-                      <Link href={`/portfolio/${project.slug}`}>
-                        View {project.title} case study{" "}
-                        <span aria-hidden="true" className="cta-icon">
-                          <ArrowUpRightGlyph />
-                        </span>
-                      </Link>
-                    </div>
-                  </article>
-                </div>
-              );
-            })}
-          </div>
+            return (
+              <Link
+                key={slug}
+                href={`/portfolio/${slug}`}
+                className={styles.proofStory}
+                style={projectToneStyle(slug)}
+              >
+                <h3 className="display-3">{project.title}</h3>
+                <p>{copy}</p>
+                <span className="text-link">Read the case study</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </main>
