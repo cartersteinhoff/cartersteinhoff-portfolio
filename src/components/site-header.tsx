@@ -4,7 +4,7 @@ import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import type { CSSProperties, MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 
 /* Typed as Route so a renamed page breaks the build here rather than
@@ -27,6 +27,7 @@ export function SiteHeader() {
   const [isNavigating, setIsNavigating] = useState(false);
   const [pendingHref, setPendingHref] = useState<Route | null>(null);
   const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
   const navigationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -65,6 +66,8 @@ export function SiteHeader() {
         const isMovingDown = currentScrollY > lastScrollY + 6;
         const isMovingUp = currentScrollY < lastScrollY - 6;
 
+        setIsScrolled(currentScrollY > 96);
+
         if (currentScrollY < 96 || isMovingUp) {
           setIsHeaderHidden(false);
         } else if (isMovingDown) {
@@ -76,6 +79,7 @@ export function SiteHeader() {
       });
     }
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
@@ -176,26 +180,25 @@ export function SiteHeader() {
     }, navigationDelay);
   }
 
+  const headerState = [
+    isHeaderHidden && !isOpen ? "is-hidden" : "",
+    isScrolled && !isOpen ? "is-solid" : "",
+    isOpen ? "is-menu-open" : "",
+  ].join(" ");
+
   return (
-    <header
-      className={`site-header fixed inset-x-0 top-0 z-50 px-5 pt-5 md:px-8 md:pt-7 ${
-        isHeaderHidden && !isOpen ? "is-hidden" : ""
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1500px] items-center justify-between">
+    <header className={`site-header ${headerState}`}>
+      <div className="shell site-header-bar">
         <Link
           href="/"
           tabIndex={isOpen ? -1 : undefined}
-          className="mobile-home-control group relative z-50 flex size-11 items-center justify-center rounded-full border-0 bg-black/35 text-[0.68rem] font-semibold tracking-[0.2em] text-stone-50 uppercase backdrop-blur-xl transition-colors hover:bg-black/55 sm:h-auto sm:w-auto sm:justify-start sm:gap-3 sm:border sm:border-white/10 sm:bg-black/25 sm:py-1.5 sm:pr-4 sm:pl-1.5"
+          className="site-wordmark"
           aria-label="Carter Steinhoff, home"
         >
-          <span className="mobile-home-mark grid size-9 place-items-center rounded-full border-0 transition-colors group-hover:bg-[var(--accent)] group-hover:text-black sm:border sm:border-white/35 sm:group-hover:border-[var(--accent)]">
-            CS
-          </span>
-          <span className="hidden sm:block">Carter Steinhoff</span>
+          Carter Steinhoff
         </Link>
 
-        <nav className="hidden items-center gap-6 rounded-full border border-white/15 bg-black/20 px-6 py-3 text-[0.66rem] font-semibold tracking-[0.16em] text-stone-100 uppercase backdrop-blur-xl md:flex lg:gap-8 lg:tracking-[0.18em]">
+        <nav className="site-nav" aria-label="Main">
           {links.map((link) => {
             const isActive = isActivePath(pathname, link.href);
 
@@ -215,7 +218,7 @@ export function SiteHeader() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="mobile-menu-control relative z-50 grid size-11 place-items-center rounded-full border-0 bg-black/35 text-stone-50 backdrop-blur-xl transition-colors hover:bg-black/55 md:hidden"
+          className="menu-button"
           onClick={() => {
             if (isNavigating) return;
             setIsHeaderHidden(false);
@@ -226,10 +229,7 @@ export function SiteHeader() {
           aria-controls="mobile-navigation"
           aria-label={isOpen ? "Close menu" : "Open menu"}
         >
-          <span className={`menu-icon ${isOpen ? "is-open" : ""}`} aria-hidden="true">
-            <span />
-            <span />
-          </span>
+          {isOpen ? "Close" : "Menu"}
         </button>
       </div>
 
@@ -245,24 +245,16 @@ export function SiteHeader() {
       >
         <div className="mobile-menu-art" aria-hidden="true">
           <Image
-            src="/images/mobile-menu-sonoran-dusk.webp"
+            src="/images/horizon-dusk.webp"
             alt=""
             fill
-            sizes="100vw"
-            className="mobile-menu-art-image"
+            sizes="(max-width: 767px) 180vw, 1px"
           />
         </div>
 
-        <nav className="mobile-menu-nav relative z-10 flex h-full flex-col justify-end gap-2 px-6">
-          <p className="mobile-menu-label mb-6 text-[0.66rem] tracking-[0.2em] text-stone-400 uppercase">
-            Navigate
-          </p>
-          {links.map((link, index) => {
+        <nav className="mobile-menu-nav" aria-label="Mobile">
+          {links.map((link) => {
             const isActive = isActivePath(pathname, link.href);
-            const isDestination = pendingHref === link.href;
-            const menuLinkStyle = {
-              "--menu-link-delay": `${190 + index * 48}ms`,
-            } as CSSProperties;
 
             return (
               <Link
@@ -271,15 +263,11 @@ export function SiteHeader() {
                 tabIndex={isOpen && !isNavigating ? 0 : -1}
                 aria-current={isActive ? "page" : undefined}
                 onClick={(event) => handleMobileNavigation(event, link.href)}
-                style={menuLinkStyle}
-                className={`mobile-nav-link flex items-end justify-between border-t border-white/15 py-4 font-[family-name:var(--font-display)] text-[clamp(2.9rem,15vw,5rem)] leading-none text-stone-50 ${
-                  isActive ? "is-active" : ""
-                } ${isDestination ? "is-destination" : ""}`}
+                className={`mobile-nav-link ${isActive ? "is-active" : ""} ${
+                  pendingHref === link.href ? "is-destination" : ""
+                }`}
               >
                 {link.label}
-                <span className="pb-1 font-sans text-[0.62rem] tracking-[0.18em] text-[var(--accent)]">
-                  0{index + 1}
-                </span>
               </Link>
             );
           })}

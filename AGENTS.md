@@ -2,7 +2,7 @@
 
 ## Project intent
 
-This is Carter Steinhoff's personal portfolio. Keep it editorial, image-led, direct, and deliberately sparse. The visual thesis is “desert noir studio”: ink-black surfaces, warm sand typography, a single sunset-orange accent, and cinematic Phoenix photography.
+This is Carter Steinhoff's personal portfolio. Keep it image-led, direct, and deliberately sparse. The visual thesis is “the horizon”: the line between the interface people see and the infrastructure that holds it up. Dusk sky sits above the line, desert soil darkens below it, type is warm sand, and ember orange marks the line and the primary action.
 
 ## Stack
 
@@ -35,11 +35,15 @@ Run lint, typecheck, and build before publishing. For visible changes, also chec
 
 - The name “Carter Steinhoff” remains the loudest element in the homepage hero.
 - Keep the homepage hero full bleed and first-viewport-safe on desktop and mobile.
-- Use at most the two configured typefaces and the existing color system unless the art direction is intentionally revised.
-- Prefer sections, rows, dividers, and media planes over generic cards.
+- Type is one variable family, Archivo: wide and heavy for headings, normal for reading, narrow for details. Use the `display-*`, `lead`, and `narrow` classes rather than one-off sizes.
+- Colors come from the tokens in `src/app/globals.css`. Each project supplies its own tone through `src/data/project-tones.ts`.
+- Depth carries meaning. Anything that descends (services, career history, architecture) goes from the surface at the top to bedrock at the bottom.
+- `HorizonView` is the one signature interaction. Do not add a second. It must stay keyboard operable, and only its line may capture touch.
+- Write labels in sentence case. No eyebrow labels above headings, no middle-dot metadata, and no numbering unless order matters.
+- Prefer full-width bands of color and media planes over generic cards.
 - Keep copy brief and concrete. Do not fabricate clients, project outcomes, metrics, testimonials, or credentials.
 - Featured work must use current screenshots, accurate platform labels, and verified live URLs.
-- Motion should clarify hierarchy: one entrance, one depth/scroll treatment, and restrained hover feedback. Respect `prefers-reduced-motion`.
+- Motion should clarify hierarchy: one entrance (the name), one scroll response (the ground rising), and restrained hover feedback. Respect `prefers-reduced-motion`.
 - Preserve keyboard focus, semantic headings, form labels, and readable contrast.
 
 ## Contact behavior

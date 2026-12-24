@@ -182,7 +182,6 @@ const sections: readonly LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalDocument
-      label="Terms of use"
       title="Terms of use"
       introduction="The ground rules for using this portfolio, reviewing project work, and starting a conversation about a potential engagement."
       summary="You are welcome to review and share the public portfolio. Project work begins only through a separate written agreement."

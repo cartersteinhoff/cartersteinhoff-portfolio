@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -7,17 +7,13 @@ import { getAbsoluteUrl, getSiteUrl, site } from "@/data/site";
 import { defaultSocialImage } from "@/lib/seo";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-sans",
+/* One family across its whole width range: wide for names and headings,
+ * normal for reading, narrow for facts. The wdth axis is what makes that
+ * possible, so it has to be requested explicitly. */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const cormorantGaramond = Cormorant_Garamond({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -69,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0c",
+  themeColor: "#21151d",
   colorScheme: "dark light",
 };
 
@@ -144,7 +140,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className={`${manrope.variable} ${cormorantGaramond.variable}`}>
+      <body className={archivo.variable}>
         <JsonLd id="site-structured-data" data={structuredData} />
         <a className="skip-link" href="#main-content">
           Skip to main content
