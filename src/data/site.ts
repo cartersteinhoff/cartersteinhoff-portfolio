@@ -510,6 +510,136 @@ export const portfolioProjects = [
   },
   {
     number: "03",
+    slug: "validated-web-studio",
+    year: "2026",
+    title: "Validated Web Studio",
+    url: "https://validatedwebstudio.com/",
+    domain: "validatedwebstudio.com",
+    platform: "Next.js · React · Vercel",
+    shortPlatform: "Next.js · Vercel",
+    externalLabel: "Live site",
+    status: "Live",
+    statusDetail: "Live and in production",
+    summary: "The website for the life sciences web studio where I am a partner.",
+    seoDescription:
+      "Validated Web Studio case study: the Next.js website of a small agency for regulated life science companies, where Carter Steinhoff is a partner.",
+    description:
+      "Validated Web Studio is the agency where I am a partner. Kevin Lopez, its co-founder, led the website build. I reworked the contact and team pages, put together the homepage overview of what the studio makes, and built the interactive 3D product shelf.",
+    services: ["Web design", "Next.js", "Interactive 3D", "Agency partner"],
+    image: "/images/validated-web-studio-project.webp",
+    imageAlt:
+      "Validated Web Studio homepage headed Websites for regulated life science operations, above a product website demonstration with three dye ampules",
+    caseStudy: {
+      role: "Partner, design & front-end development",
+      system: "Next.js · React · Tailwind CSS · Vercel",
+      headline: "An agency website for clients who check every fact.",
+      overview:
+        "Validated Web Studio builds websites for regulated life science companies. I am a partner there. Kevin Lopez led the build of the studio’s own site, and I worked on several of its main sections with him.",
+      detail:
+        "The site has to explain careful, review-heavy work to manufacturers, labs, and distributors without reading like a compliance manual.",
+      story: [
+        {
+          label: "Audience",
+          title: "Visitors need to see the work, not just read about it.",
+          body: "The studio makes websites, mobile apps, content systems, and 3D. I put together the homepage section that shows each one as a small working screen, so a visitor can tell what they would get.",
+        },
+        {
+          label: "Inquiry",
+          title: "A first message should be easy to write.",
+          body: "I reworked the contact page around a short project brief. Visitors can tick what applies or just write a message, and the page explains what happens after they send it.",
+        },
+        {
+          label: "Demonstration",
+          title: "A product shelf you can turn by hand.",
+          body: "I built an interactive 3D shelf of ten products for a fictional dye maker. Visitors pick a vial, ampule, or bottle, turn it, and read its label from every side.",
+        },
+      ] satisfies ProjectStory,
+      technologyStack: {
+        headline: "Pages built ahead of time, with one small server task.",
+        summary:
+          "Next.js renders the pages at build time and Vercel serves them. The contact form is the one part that runs on request.",
+        groups: [
+          {
+            label: "Experience",
+            technologies: [
+              { id: "nextjs", role: "Pages rendered at build time" },
+              { id: "react", role: "Interface components and interactive demonstrations" },
+              { id: "tailwind", role: "Shared visual system" },
+              { id: "typescript", role: "Typed content and components" },
+            ],
+          },
+          {
+            label: "Delivery",
+            technologies: [
+              { id: "vercel", role: "Hosting and the contact form function" },
+              { id: "resend", role: "Contact form email" },
+            ],
+          },
+        ],
+      } satisfies TechnologyStackData,
+      contributions: [
+        "Homepage section showing the studio’s websites, apps, content systems, and 3D",
+        "Contact page with a project brief, next steps, and a confirmation screen",
+        "Interactive 3D product shelf for a fictional dye maker",
+        "Team page layout, navigation menus, and legal page improvements",
+      ],
+      statusCopy:
+        "The site is live at validatedwebstudio.com. Kevin Lopez leads its development and I continue to contribute as a partner.",
+      architecture: {
+        headline: "A fast public site with very little running behind it.",
+        summary:
+          "Pages are prepared in advance, so the only work done per visit is sending a contact message.",
+        items: [
+          { label: "Experience", value: "Next.js pages with interactive product demonstrations" },
+          { label: "Content", value: "Typed content files kept apart from the page layouts" },
+          { label: "Contact", value: "One Vercel Function that sends messages through Resend" },
+          { label: "Delivery", value: "Production hosting on Vercel" },
+        ],
+      } satisfies ProjectArchitecture,
+      proofScreenIndexes: [1, 3] satisfies ProjectProofSelection,
+      screens: [
+        {
+          image: "/images/validated-web-studio-project.webp",
+          title: "Homepage",
+          caption:
+            "The opening states who the studio works for and shows a product site in motion.",
+          alt: "Validated Web Studio homepage with a headline about regulated life science operations above a product website demonstration",
+        },
+        {
+          image: "/images/validated-web-studio-platforms.webp",
+          title: "What the studio builds",
+          caption: "Each service appears as a small screen a visitor can recognize at a glance.",
+          alt: "Validated Web Studio More than websites section with panels for websites, mobile apps, content systems, integrations, and 3D",
+        },
+        {
+          image: "/images/validated-web-studio-contact.webp",
+          title: "Project brief",
+          caption: "The contact page offers simple choices beside an open message field.",
+          alt: "Validated Web Studio contact page headed Tell us about your site beside a project brief form",
+        },
+        {
+          image: "/images/validated-web-studio-3d-shelf.webp",
+          title: "3D product shelf",
+          caption: "Ten modelled products for a fictional company can be picked, turned, and read.",
+          alt: "Interactive 3D product shelf showing a labelled blue vial and ampule beside a list of ten fictional products",
+        },
+        {
+          image: "/images/validated-web-studio-team.webp",
+          title: "Team",
+          caption: "The people behind the studio are introduced by role and experience.",
+          alt: "Validated Web Studio team section with profiles of Kevin Lopez, John Lopez, Carter Steinhoff, and Gregg Miller",
+        },
+        {
+          image: "/images/validated-web-studio-work.webp",
+          title: "Work",
+          caption: "Client work leads, with demonstrations labelled separately.",
+          alt: "Validated Web Studio Work page featuring the Provepharm USA case study on desktop and phone screens",
+        },
+      ],
+    },
+  },
+  {
+    number: "04",
     slug: "anne-newgarden",
     year: "2026",
     title: "Anne Newgarden",
@@ -690,7 +820,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "04",
+    number: "05",
     slug: "cartersteinhoff",
     year: "2026",
     title: "Carter Steinhoff",
@@ -869,7 +999,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "05",
+    number: "06",
     slug: "provepharm",
     year: "2024",
     title: "Provepharm",
@@ -1015,7 +1145,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "06",
+    number: "07",
     slug: "anne-ross",
     year: "2024",
     title: "Anne Ross Creative",
