@@ -11,7 +11,7 @@ export default function AppleIcon() {
     <div
       style={{
         alignItems: "center",
-        background: "#2a2550",
+        background: "#101111",
         color: "#f7f1e8",
         display: "flex",
         fontFamily: "Georgia, serif",
@@ -25,7 +25,7 @@ export default function AppleIcon() {
     >
       <div
         style={{
-          border: "5px solid #f59a45",
+          border: "5px solid #f2a86f",
           borderRadius: "999px",
           display: "flex",
           inset: "14px",

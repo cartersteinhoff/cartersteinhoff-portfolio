@@ -20,6 +20,10 @@ export type CaseStudyGalleryProps = {
 const FALLBACK_WIDTH = 1440;
 const FALLBACK_HEIGHT = 1000;
 
+function screenNumber(index: number) {
+  return String(index + 1).padStart(2, "0");
+}
+
 export function CaseStudyGallery({ screens }: CaseStudyGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -103,8 +107,13 @@ export function CaseStudyGallery({ screens }: CaseStudyGalleryProps) {
                 </button>
 
                 <figcaption className={styles.caption}>
-                  <h3 className="display-4">{screen.title}</h3>
-                  <p>{screen.caption}</p>
+                  <span aria-hidden="true" className={styles.number}>
+                    {screenNumber(index)}
+                  </span>
+                  <div>
+                    <h3>{screen.title}</h3>
+                    <p>{screen.caption}</p>
+                  </div>
                 </figcaption>
               </figure>
             </li>
@@ -152,7 +161,7 @@ export function CaseStudyGallery({ screens }: CaseStudyGalleryProps) {
             <header className={styles.dialogHeader}>
               <div>
                 <p aria-live="polite">
-                  Screen {activeIndex + 1} of {screens.length}
+                  Screen {screenNumber(activeIndex)} / {String(screens.length).padStart(2, "0")}
                 </p>
                 <h2 id={titleId}>{activeScreen.title}</h2>
               </div>
@@ -187,10 +196,12 @@ export function CaseStudyGallery({ screens }: CaseStudyGalleryProps) {
             {screens.length > 1 ? (
               <nav aria-label="Screen navigation" className={styles.dialogNavigation}>
                 <button onClick={showPreviousScreen} type="button">
+                  <span aria-hidden="true">←</span>
                   Previous
                 </button>
                 <button onClick={showNextScreen} type="button">
                   Next
+                  <span aria-hidden="true">→</span>
                 </button>
               </nav>
             ) : null}

@@ -165,175 +165,6 @@ export type ProjectStory = readonly [
 export const portfolioProjects = [
   {
     number: "01",
-    slug: "local-city-places",
-    year: "2026",
-    title: "Local City Places",
-    url: "https://localcityplaces.com/",
-    domain: "localcityplaces.com",
-    platform: "Next.js · Postgres · Stripe",
-    shortPlatform: "Next.js · Postgres · Stripe",
-    externalLabel: "Live site",
-    status: "Live",
-    statusDetail: "Live and in production",
-    summary: "A local business directory and membership rewards platform for the Phoenix metro.",
-    seoDescription:
-      "Local City Places case study: a Next.js directory and membership rewards platform with merchant self-service pages, Stripe billing, and role-based dashboards on Postgres.",
-    description:
-      "I designed and built Local City Places end to end: a Phoenix-metro business directory where merchants claim and run their own listing, members earn rewards, and admins operate the whole thing from role-based dashboards.",
-    services: ["Product design", "Full-stack development", "Custom CMS", "Payments & cloud"],
-    image: "/images/local-city-places-project.webp",
-    imageAlt:
-      "Local City Places homepage showing a grid of Phoenix metro merchants with photos, cities, and categories",
-    caseStudy: {
-      role: "Product design & full-stack development",
-      system: "Next.js · Drizzle · Neon Postgres · Stripe · Vercel",
-      headline: "A directory that makes category exclusivity operational.",
-      overview:
-        "Local City Places pairs a public Phoenix-metro directory with a scarce membership model: each city-and-category slot belongs to one merchant. I designed the resident experience and the request, waitlist, invitation, listing, and billing workflows that make that promise operable.",
-      detail:
-        "The hard part was not displaying businesses. It was keeping category availability, first-come priority, ownership, membership, and public listings consistent as residents, merchants, and administrators act on the same records.",
-      story: [
-        {
-          label: "Marketplace",
-          title: "Every request changes what the directory can offer.",
-          body: "Residents browse local businesses; merchants request exclusive category positions; administrators coordinate invitations, listings, and billing. Once only one slot is available, every request can affect availability and another merchant’s place in line.",
-        },
-        {
-          label: "Queue",
-          title: "Exclusivity needs a queue, not an inbox.",
-          body: "A slot may be open, requested, invited, filled, or waitlisted before a merchant ever has an account. Each state has to remain understandable to the next applicant and the team operating the directory.",
-        },
-        {
-          label: "Operating model",
-          title: "Every role works from the same operating model.",
-          body: "An accepted request can move through invitation, listing ownership, billing, and publication without being re-entered at each stage. Each role gets the controls needed to move it forward.",
-        },
-      ] satisfies ProjectStory,
-      technologyStack: {
-        headline: "A typed product stack for a public directory and three dashboards.",
-        summary:
-          "The directory, role-based dashboards, merchant publishing, membership loop, and billing run in one Next.js application over a shared PostgreSQL model.",
-        groups: [
-          {
-            label: "Experience",
-            technologies: [
-              { id: "nextjs", role: "Public directory and role-based application routes" },
-              { id: "react", role: "Resident, merchant, member, and admin interfaces" },
-              { id: "typescript", role: "Typed contracts across UI, actions, and data" },
-              { id: "tailwind", role: "Responsive product design system" },
-            ],
-          },
-          {
-            label: "Data, commerce & delivery",
-            technologies: [
-              { id: "drizzle", role: "Schema, migrations, and typed data access" },
-              {
-                id: "neon",
-                role: "Managed PostgreSQL for merchants, requests, members, offers, and history",
-              },
-              { id: "stripe", role: "Merchant subscription and billing workflows" },
-              { id: "vercel", role: "Application, server routes, and asset delivery" },
-            ],
-          },
-        ],
-      } satisfies TechnologyStackData,
-      contributions: [
-        "Product design and full-stack Next.js development across the public site and all three dashboards",
-        "Role-based admin, merchant, and member areas on one Postgres schema",
-        "Timestamped category-request queue with waitlisting, invites, and merchant onboarding",
-        "Passwordless magic-link authentication and a logged email campaign system",
-      ],
-      statusCopy: "Live in production; these screens are captured from the current build.",
-      decisions: [
-        {
-          title: "Category priority is an index, not a promise",
-          body: "Category requests are timestamped and indexed by city, state, category, and creation time. The admin queue resolves first-come priority from data instead of inbox history or judgment.",
-        },
-        {
-          title: "A business exists before its owner does",
-          body: "Requests, invitations, and merchant accounts remain separate. A listing can exist before ownership is claimed, then gain users and billing when an invitation is accepted.",
-        },
-        {
-          title: "The daily entry cap is a unique index",
-          body: "A unique index on member and Arizona entry date enforces one sweepstakes entry per day, including concurrent requests. A plain local date avoids DST conversion.",
-        },
-        {
-          title: "One identity, three dashboards, no passwords",
-          body: "Members, merchants, and admins share one passwordless user model with role-specific views. Listings, category positions, and member activity therefore remain in the same schema.",
-        },
-      ] satisfies readonly ProjectDecision[],
-      architecture: {
-        headline: "One schema, one directory, three dashboards.",
-        summary:
-          "A single Next.js application serves the public directory and all three dashboards, with a typed Postgres schema underneath so merchants, members, offers, and campaigns stay consistent across every surface.",
-        items: [
-          {
-            label: "Experience",
-            value: "Next.js App Router, React, TypeScript, Tailwind, and Radix primitives",
-          },
-          {
-            label: "Application layer",
-            value: "Role-based admin, merchant, and member dashboards with magic-link auth",
-          },
-          {
-            label: "Data",
-            value:
-              "Drizzle ORM over Neon Postgres covering merchants, members, offers, and reviews",
-          },
-          {
-            label: "Operations",
-            value: "Stripe billing, transactional and campaign email, Vercel delivery",
-          },
-        ],
-      } satisfies ProjectArchitecture,
-      proofScreenIndexes: [1, 5] satisfies ProjectProofSelection,
-      screens: [
-        {
-          image: "/images/local-city-places-project.webp",
-          title: "Merchant directory",
-          caption:
-            "The public directory leads with real merchants, their city, and their category rather than a search box.",
-          alt: "Local City Places homepage with a grid of Phoenix metro merchants including restaurants, nurseries, and services",
-        },
-        {
-          image: "/images/local-city-places-request.webp",
-          title: "Founding merchant request",
-          caption:
-            "A four-step request flow uses address autocomplete and timestamps each submission so category priority is first come, first served.",
-          alt: "Local City Places founding merchant request form showing step one of four with category and business address fields",
-        },
-        {
-          image: "/images/local-city-places-requests.webp",
-          title: "The category queue",
-          caption:
-            "Two Tempe dining requests, a week apart: the first is fulfilled, the second waitlisted. Priority is decided by submission time, not by who follows up hardest.",
-          alt: "Local City Places admin merchant requests table showing seven businesses with categories, submission dates, and statuses including one waitlisted",
-        },
-        {
-          image: "/images/local-city-places-marketlock.webp",
-          title: "What the merchant buys",
-          caption:
-            "The merchant dashboard presents category exclusivity alongside the included campaign channels.",
-          alt: "MarketLock360 page in the merchant dashboard headlined Lock in your city, listing eight growth channels, 5,000 homes mailed monthly, and radio airplay",
-        },
-        {
-          image: "/images/local-city-places-member.webp",
-          title: "Member nominations",
-          caption: "Members can see their nomination status and referral link from one dashboard.",
-          alt: "Local City Places member dashboard showing sweepstakes cycle entry status, a referral link, and a leaderboard of five members",
-        },
-        {
-          image: "/images/local-city-places-merchant.webp",
-          title: "Public merchant page",
-          caption:
-            "A live profile brings gallery, hours, services, contact details, and merchant media into one public record.",
-          alt: "Local City Places profile for R Robinson Bookkeeping with a photo gallery, Phoenix location, business details, hours, and overview",
-        },
-      ],
-    },
-  },
-  {
-    number: "02",
     slug: "retailboss",
     year: "2026",
     title: "RetailBoss",
@@ -510,7 +341,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "03",
+    number: "02",
     slug: "pay-it-forward-card-shows",
     year: "2026",
     title: "Pay It Forward Card Shows",
@@ -678,7 +509,367 @@ export const portfolioProjects = [
     },
   },
   {
+    number: "03",
+    slug: "anne-newgarden",
+    year: "2026",
+    title: "Anne Newgarden",
+    url: "https://annenewgarden.vercel.app/",
+    domain: "annenewgarden.vercel.app",
+    platform: "Next.js 16 · Static export · Vercel",
+    shortPlatform: "Next.js · Static",
+    externalLabel: "View redesign",
+    status: "Redesign preview",
+    statusDetail:
+      "The redesign is deployed on Vercel; the original WordPress site remains on annenewgarden.com",
+    summary: "A legacy author site rebuilt as a static-first editorial platform.",
+    seoDescription:
+      "Anne Newgarden case study: an author website redesigned and rebuilt with Next.js, React, TypeScript, static editorial content, and Vercel.",
+    description:
+      "I redesigned and rebuilt Anne Newgarden’s author site, migrating books, essays, news, events, and resources into a versioned Next.js experience with a clearer editorial hierarchy and a static-first delivery model.",
+    services: ["Product design", "Next.js", "Content migration", "Static architecture"],
+    image: "/images/anne-newgarden-project.webp",
+    imageAlt:
+      "Rebuilt Anne Newgarden homepage with an editorial lavender hero, large author name, portrait, book and Soul Salon actions, and simplified navigation",
+    caseStudy: {
+      role: "Product design, content migration & development",
+      system: "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vercel",
+      headline: "A long-running author archive reorganized around the work readers need now.",
+      overview:
+        "Anne Newgarden’s WordPress site held books, essays, appearances, Soul Salon material, news, events, and resources without a clear path through them. I redesigned the information architecture and visual system, then migrated the reviewed content into a version-controlled Next.js site.",
+      detail:
+        "The central challenge was editorial: make current work easy to find while preserving years of published material, familiar URLs, and the distinction between verified source material and unresolved claims.",
+      story: [
+        {
+          label: "Archive",
+          title: "Readers needed a clearer way into years of work.",
+          body: "Readers arriving for a book, current event, Soul Salon, or practitioner resource met many years of material at once. The site needed a clearer front door without treating older work as disposable.",
+        },
+        {
+          label: "Integrity",
+          title: "A redesign could not rewrite the record.",
+          body: "Books, essays, events, and health-related accounts had to stay faithful to reviewed sources. Familiar paths and search value mattered; inactive features could not return as empty controls.",
+        },
+        {
+          label: "Rebuild",
+          title: "Organize the archive first, then simplify the system.",
+          body: "I grouped the archive around current work, books, writing, events, and the directory, then gave each collection a clearer destination while preserving legacy paths into the new structure.",
+        },
+      ] satisfies ProjectStory,
+      technologyStack: {
+        headline: "A static publishing stack with one deliberate exception.",
+        summary:
+          "Next.js turns version-controlled editorial content into a complete static site; Vercel delivers it, while the contact path alone uses a server-side email service.",
+        groups: [
+          {
+            label: "Editorial experience",
+            technologies: [
+              { id: "nextjs", role: "Static App Router pages and metadata" },
+              { id: "react", role: "Reusable editorial components" },
+              { id: "typescript", role: "Typed books, articles, events, and directory data" },
+              { id: "tailwind", role: "Responsive visual and typography system" },
+            ],
+          },
+          {
+            label: "Delivery",
+            technologies: [
+              { id: "vercel", role: "Static hosting, redirects, and deployment" },
+              { id: "resend", role: "Server-side delivery for the contact exception" },
+            ],
+          },
+        ],
+      } satisfies TechnologyStackData,
+      contributions: [
+        "Editorial product direction, information architecture, and responsive visual system",
+        "Migration of books, long-form articles, news, events, and directory content",
+        "Next.js App Router architecture with version-controlled static publishing",
+        "Metadata, structured data, legacy redirects, accessibility testing, and Vercel delivery",
+      ],
+      statusCopy:
+        "The redesigned experience is publicly available on Vercel while annenewgarden.com continues to serve the original WordPress site pending domain cutover.",
+      decisions: [
+        {
+          title: "Authentic source material stays distinct from generated art",
+          body: "Portraits, book covers, and documentary images use reviewed source material. A disclosed paper-sculpture motif appears only where no authentic image exists, including site-level share cards, and never depicts a named person or reported event as evidence.",
+        },
+        {
+          title: "Conflicting sources stayed conflicted",
+          body: "Conflicting source claims remained unresolved rather than being averaged into false certainty. Personal and health-related accounts stay attributed to the speaker.",
+        },
+        {
+          title: "Static by default, with one authorized exception",
+          body: "The inactive newsletter was removed rather than reproduced as a false control. Contact remains the single server-side path and reports success only after the delivery service accepts the message.",
+        },
+      ] satisfies readonly ProjectDecision[],
+      comparison: {
+        headline: "Same body of work. A clearer way into it.",
+        summary:
+          "The redesign replaces a dense, theme-led WordPress homepage with a deliberate editorial hierarchy for the author, books, writing archive, and Soul Salon. Drag the divider to compare the same opening viewport.",
+        before: {
+          image: "/images/anne-newgarden-before.webp",
+          label: "Before · WordPress",
+          alt: "Original Anne Newgarden WordPress homepage with a purple masthead, book promotion, Soul Salon panel, and multi-column layout",
+          url: "https://annenewgarden.com/",
+          technology: "Apache · WordPress · Theme and plugin stack",
+        },
+        after: {
+          image: "/images/anne-newgarden-project.webp",
+          label: "After · Next.js",
+          alt: "Rebuilt Anne Newgarden homepage with an editorial lavender hero, large author name, portrait, book and Soul Salon actions, and simplified navigation",
+          url: "https://annenewgarden.vercel.app/",
+          technology: "Next.js 16 · React 19 · Static Vercel export",
+        },
+      },
+      architecture: {
+        headline: "A static editorial system with no runtime CMS.",
+        summary:
+          "The rebuild turns migrated publishing content into pre-generated pages, keeping the public experience fast, portable, and easy to reason about while preserving the depth of the archive.",
+        items: [
+          {
+            label: "Experience",
+            value: "Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS 4",
+          },
+          {
+            label: "Publishing",
+            value: "Version-controlled books, blog, news, events, and directory content",
+          },
+          {
+            label: "Delivery",
+            value: "Static Vercel export with metadata, sitemap, robots, redirects, and headers",
+          },
+          {
+            label: "Quality",
+            value: "Biome, Vitest, Playwright, and Axe accessibility checks",
+          },
+        ],
+      } satisfies ProjectArchitecture,
+      proofScreenIndexes: [1, 4] satisfies ProjectProofSelection,
+      screens: [
+        {
+          image: "/images/anne-newgarden-project.webp",
+          title: "Editorial homepage",
+          caption:
+            "A simplified opening frame gives Anne’s voice, portrait, books, and Soul Salon a clear hierarchy.",
+          alt: "Anne Newgarden redesign homepage with author portrait, editorial headline, and book and Soul Salon actions",
+        },
+        {
+          image: "/images/anne-newgarden-books.webp",
+          title: "Books",
+          caption:
+            "A visual books destination separates the catalog from the author story and gives each title room to lead.",
+          alt: "Anne Newgarden books page with an editorial headline and two book covers",
+        },
+        {
+          image: "/images/anne-newgarden-directory.webp",
+          title: "Resource directory",
+          caption:
+            "Migrated recommendations become a concise, scannable directory instead of another long-form page.",
+          alt: "Anne Newgarden directory page listing practitioners, specialties, and websites in a structured table",
+        },
+        {
+          image: "/images/anne-newgarden-soul-salon.webp",
+          title: "Soul Salon",
+          caption:
+            "The recurring gathering receives its own focused story, invitation, and visual identity.",
+          alt: "Anne Newgarden Soul Salon page with an editorial introduction and online gathering artwork",
+        },
+        {
+          image: "/images/anne-newgarden-about.webp",
+          title: "Author story",
+          caption:
+            "A quieter biography page connects Anne’s curiosity, writing, and lived experience.",
+          alt: "Anne Newgarden About page headed A writer led by curiosity with author photograph and biographical sections",
+        },
+        {
+          image: "/images/anne-newgarden-blog.webp",
+          title: "Writing archive",
+          caption:
+            "The migrated journal receives an editorial index with a direct path into long-form entries.",
+          alt: "Anne Newgarden Blog page headed Notes from an unfinished conversation with featured article imagery",
+        },
+      ],
+    },
+  },
+  {
     number: "04",
+    slug: "cartersteinhoff",
+    year: "2026",
+    title: "Carter Steinhoff",
+    url: "https://cartersteinhoff.co/",
+    domain: "cartersteinhoff.co",
+    platform: "Next.js · TypeScript · Tailwind CSS",
+    shortPlatform: "Next.js · Tailwind",
+    externalLabel: "Live site",
+    status: "Live",
+    statusDetail: "Live and in production",
+    summary: "An independent studio site built to the standard of the work inside it.",
+    seoDescription:
+      "Carter Steinhoff portfolio case study: a statically generated Next.js 16 and React 19 site on Tailwind CSS v4, typed with TypeScript 7, checked by Biome and Playwright, delivered on Vercel.",
+    description:
+      "I designed and built this statically generated Next.js portfolio around shared project data, build-time social cards, and one request-time contact endpoint.",
+    services: ["Product design", "Next.js", "Design systems", "Static architecture"],
+    image: "/images/cartersteinhoff-project.webp",
+    imageAlt:
+      "Carter Steinhoff homepage hero with the name set large in a serif display face over a photograph of a desk at night",
+    caseStudy: {
+      role: "Design, development & writing",
+      system: "Next.js 16 · React 19 · TypeScript 7 · Tailwind CSS 4 · Biome · Playwright · Vercel",
+      headline: "A portfolio that exposes both the work and the decisions behind it.",
+      overview:
+        "The site has to present a broad practice across product design, full-stack development, automation, and cloud work without reading like a résumé or hiding behind surface polish. I built an editorial system where each case pairs the finished interface with its constraints and reasoning.",
+      detail:
+        "The design challenge is credibility: keep the identity unmistakable, let current screenshots lead, and make a sparse visual language support the evidence instead of competing with it.",
+      story: [
+        {
+          label: "Proof",
+          title: "The portfolio itself is part of the evidence.",
+          body: "Prospective clients experience the typography, pacing, imagery, accessibility, and performance as evidence of the same skills the case studies describe. The site therefore has to act as proof, not merely as a wrapper around it.",
+        },
+        {
+          label: "Range",
+          title: "Different kinds of work still need one point of view.",
+          body: "The projects differ in audience, operating model, and technical depth. One editorial structure had to make those differences legible without giving every project a different template or reducing all of them to thumbnails.",
+        },
+        {
+          label: "Editorial system",
+          title: "Give every case the same evidence hierarchy.",
+          body: "A shared case structure lets readers compare context, constraints, decisions, architecture, and screens across very different projects. That consistency makes the work easier to judge without erasing what makes each project distinct.",
+        },
+      ] satisfies ProjectStory,
+      technologyStack: {
+        headline: "A static-first studio stack with one live endpoint.",
+        summary:
+          "Next.js and React generate the editorial site, Tailwind and shared tokens hold the visual system together, and Vercel runs the contact boundary without adding a database or CMS.",
+        groups: [
+          {
+            label: "Experience",
+            technologies: [
+              { id: "nextjs", role: "App Router pages, metadata, and static case-study routes" },
+              {
+                id: "react",
+                role: "Server-first component model with four interactive boundaries",
+              },
+              { id: "typescript", role: "Typed project data and route contracts" },
+              { id: "tailwind", role: "Fluid type tokens and responsive layout utilities" },
+            ],
+          },
+          {
+            label: "Delivery",
+            technologies: [
+              { id: "vercel", role: "Static pages, image optimization, and contact function" },
+              { id: "resend", role: "Server-only contact delivery" },
+            ],
+          },
+        ],
+      } satisfies TechnologyStackData,
+      contributions: [
+        "Product direction, editorial writing, and the full responsive visual system",
+        "Data-driven App Router case studies and static route generation",
+        "A shared fluid type scale as Tailwind v4 theme tokens, consumed by utilities and CSS Modules alike",
+        "Build-time social cards, structured data, and production browser checks across desktop and mobile",
+      ],
+      statusCopy:
+        "Live in production; the site you are reading is the system shown throughout this case study.",
+      decisions: [
+        {
+          title: "The type scale is tokens, not conventions",
+          body: "Heading size, line height, and tracking are Tailwind theme tokens exposed to both utilities and CSS Modules. Components choose a rank instead of inventing one.",
+        },
+        {
+          title: "One request-time endpoint",
+          body: "Every page prerenders; contact is the only request-time endpoint. That keeps the production surface small while preserving a real way to get in touch.",
+        },
+        {
+          title: "Tests assert on structure, not on screenshots",
+          body: "Playwright checks document hierarchy, links, image priority, reduced motion, project ordering, and overflow. Those contracts catch drift without coupling tests to pixels.",
+        },
+        {
+          title: "The case studies say why, or say nothing",
+          body: "Screenshots show what a thing does; prose explains why it is built that way. The Decisions section is optional because a plausible rationale reconstructed after the fact is worth less than an honest gap.",
+        },
+      ] satisfies readonly ProjectDecision[],
+      architecture: {
+        headline: "A build-time site with one moving part.",
+        summary:
+          "The pages, the social cards, and the type scale are all resolved before a visitor arrives. The only thing that runs on request is the contact form, and the only thing that runs in their browser is the handful of components that genuinely need state.",
+        items: [
+          {
+            label: "Experience",
+            value:
+              "Next.js 16 App Router and React 19 Server Components, with four client components",
+          },
+          {
+            label: "Design system",
+            value:
+              "Tailwind CSS v4 theme tokens for a fluid type scale, with CSS Modules per route",
+          },
+          {
+            label: "Build output",
+            value: "Static prerendering for every route plus build-time OpenGraph cards",
+          },
+          {
+            label: "Quality gates",
+            value: "TypeScript 7, Biome, and Playwright checks on desktop and mobile",
+          },
+        ],
+      } satisfies ProjectArchitecture,
+      proofScreenIndexes: [1, 3] satisfies ProjectProofSelection,
+      screens: [
+        {
+          image: "/images/cartersteinhoff-project.webp",
+          width: 1440,
+          height: 900,
+          title: "Homepage",
+          caption:
+            "The hero cycles through three scenes on a timer and stops entirely when the visitor prefers reduced motion. The test suite asserts that behaviour rather than trusting it.",
+          alt: "Homepage hero with the name in a large serif display face over a photograph of a desk at night, above a short positioning line and two calls to action",
+        },
+        {
+          image: "/images/cartersteinhoff-gallery.webp",
+          width: 1440,
+          height: 900,
+          title: "The work gallery",
+          caption:
+            "Each project sits in browser chrome with its real domain, then links into a case study with a separate path to the live site.",
+          alt: "Portfolio index showing project cards in browser chrome, each with a screenshot, title, platform, year, and one line of summary",
+        },
+        {
+          image: "/images/cartersteinhoff-decisions.webp",
+          width: 1440,
+          height: 900,
+          title: "Decisions",
+          caption:
+            "The section this whole site exists to carry: the reasoning behind a build, in short paragraphs rather than a bulleted feature list.",
+          alt: "Pay It Forward Card Shows case study Decisions section with four numbered entries side by side",
+        },
+        {
+          image: "/images/cartersteinhoff-services.webp",
+          width: 1440,
+          height: 900,
+          title: "Services",
+          caption: "What I actually do, stated without the padding that usually surrounds it.",
+          alt: "Services page with an oversized statement heading and a rule-topped summary column",
+        },
+        {
+          image: "/images/cartersteinhoff-about.webp",
+          width: 1440,
+          height: 900,
+          title: "About",
+          caption:
+            "The career story as dated chapters, from a COBOL internship on a mainframe to an independent studio in Phoenix.",
+          alt: "About page showing centered chapter labels with years and left-aligned prose beneath each",
+        },
+        {
+          image: "/images/cartersteinhoff-contact.webp",
+          title: "Contact",
+          caption:
+            "A focused project brief keeps the site’s only request-time feature direct and useful.",
+          alt: "Carter Steinhoff contact page with project brief fields beside the heading Let’s make something good",
+        },
+      ],
+    },
+  },
+  {
+    number: "05",
     slug: "provepharm",
     year: "2024",
     title: "Provepharm",
@@ -824,187 +1015,6 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "05",
-    slug: "anne-newgarden",
-    year: "2026",
-    title: "Anne Newgarden",
-    url: "https://annenewgarden.vercel.app/",
-    domain: "annenewgarden.vercel.app",
-    platform: "Next.js 16 · Static export · Vercel",
-    shortPlatform: "Next.js · Static",
-    externalLabel: "View redesign",
-    status: "Redesign preview",
-    statusDetail:
-      "The redesign is deployed on Vercel; the original WordPress site remains on annenewgarden.com",
-    summary: "A legacy author site rebuilt as a static-first editorial platform.",
-    seoDescription:
-      "Anne Newgarden case study: an author website redesigned and rebuilt with Next.js, React, TypeScript, static editorial content, and Vercel.",
-    description:
-      "I redesigned and rebuilt Anne Newgarden’s author site, migrating books, essays, news, events, and resources into a versioned Next.js experience with a clearer editorial hierarchy and a static-first delivery model.",
-    services: ["Product design", "Next.js", "Content migration", "Static architecture"],
-    image: "/images/anne-newgarden-project.webp",
-    imageAlt:
-      "Rebuilt Anne Newgarden homepage with an editorial lavender hero, large author name, portrait, book and Soul Salon actions, and simplified navigation",
-    caseStudy: {
-      role: "Product design, content migration & development",
-      system: "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Vercel",
-      headline: "A long-running author archive reorganized around the work readers need now.",
-      overview:
-        "Anne Newgarden’s WordPress site held books, essays, appearances, Soul Salon material, news, events, and resources without a clear path through them. I redesigned the information architecture and visual system, then migrated the reviewed content into a version-controlled Next.js site.",
-      detail:
-        "The central challenge was editorial: make current work easy to find while preserving years of published material, familiar URLs, and the distinction between verified source material and unresolved claims.",
-      story: [
-        {
-          label: "Archive",
-          title: "Readers needed a clearer way into years of work.",
-          body: "Readers arriving for a book, current event, Soul Salon, or practitioner resource met many years of material at once. The site needed a clearer front door without treating older work as disposable.",
-        },
-        {
-          label: "Integrity",
-          title: "A redesign could not rewrite the record.",
-          body: "Books, essays, events, and health-related accounts had to stay faithful to reviewed sources. Familiar paths and search value mattered; inactive features could not return as empty controls.",
-        },
-        {
-          label: "Rebuild",
-          title: "Organize the archive first, then simplify the system.",
-          body: "I grouped the archive around current work, books, writing, events, and the directory, then gave each collection a clearer destination while preserving legacy paths into the new structure.",
-        },
-      ] satisfies ProjectStory,
-      technologyStack: {
-        headline: "A static publishing stack with one deliberate exception.",
-        summary:
-          "Next.js turns version-controlled editorial content into a complete static site; Vercel delivers it, while the contact path alone uses a server-side email service.",
-        groups: [
-          {
-            label: "Editorial experience",
-            technologies: [
-              { id: "nextjs", role: "Static App Router pages and metadata" },
-              { id: "react", role: "Reusable editorial components" },
-              { id: "typescript", role: "Typed books, articles, events, and directory data" },
-              { id: "tailwind", role: "Responsive visual and typography system" },
-            ],
-          },
-          {
-            label: "Delivery",
-            technologies: [
-              { id: "vercel", role: "Static hosting, redirects, and deployment" },
-              { id: "resend", role: "Server-side delivery for the contact exception" },
-            ],
-          },
-        ],
-      } satisfies TechnologyStackData,
-      contributions: [
-        "Editorial product direction, information architecture, and responsive visual system",
-        "Migration of books, long-form articles, news, events, and directory content",
-        "Next.js App Router architecture with version-controlled static publishing",
-        "Metadata, structured data, legacy redirects, accessibility testing, and Vercel delivery",
-      ],
-      statusCopy:
-        "The redesigned experience is publicly available on Vercel while annenewgarden.com continues to serve the original WordPress site pending domain cutover.",
-      decisions: [
-        {
-          title: "Authentic source material stays distinct from generated art",
-          body: "Portraits, book covers, and documentary images use reviewed source material. A disclosed paper-sculpture motif appears only where no authentic image exists, including site-level share cards, and never depicts a named person or reported event as evidence.",
-        },
-        {
-          title: "Conflicting sources stayed conflicted",
-          body: "Conflicting source claims remained unresolved rather than being averaged into false certainty. Personal and health-related accounts stay attributed to the speaker.",
-        },
-        {
-          title: "Static by default, with one authorized exception",
-          body: "The inactive newsletter was removed rather than reproduced as a false control. Contact remains the single server-side path and reports success only after the delivery service accepts the message.",
-        },
-      ] satisfies readonly ProjectDecision[],
-      comparison: {
-        headline: "Same body of work. A clearer way into it.",
-        summary:
-          "The redesign replaces a dense, theme-led WordPress homepage with a deliberate editorial hierarchy for the author, books, writing archive, and Soul Salon. Drag the divider to compare the same opening viewport.",
-        before: {
-          image: "/images/anne-newgarden-before.webp",
-          label: "Before: WordPress",
-          alt: "Original Anne Newgarden WordPress homepage with a purple masthead, book promotion, Soul Salon panel, and multi-column layout",
-          url: "https://annenewgarden.com/",
-          technology: "Apache, WordPress, Theme and plugin stack",
-        },
-        after: {
-          image: "/images/anne-newgarden-project.webp",
-          label: "After: Next.js",
-          alt: "Rebuilt Anne Newgarden homepage with an editorial lavender hero, large author name, portrait, book and Soul Salon actions, and simplified navigation",
-          url: "https://annenewgarden.vercel.app/",
-          technology: "Next.js 16, React 19, Static Vercel export",
-        },
-      },
-      architecture: {
-        headline: "A static editorial system with no runtime CMS.",
-        summary:
-          "The rebuild turns migrated publishing content into pre-generated pages, keeping the public experience fast, portable, and easy to reason about while preserving the depth of the archive.",
-        items: [
-          {
-            label: "Experience",
-            value: "Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS 4",
-          },
-          {
-            label: "Publishing",
-            value: "Version-controlled books, blog, news, events, and directory content",
-          },
-          {
-            label: "Delivery",
-            value: "Static Vercel export with metadata, sitemap, robots, redirects, and headers",
-          },
-          {
-            label: "Quality",
-            value: "Biome, Vitest, Playwright, and Axe accessibility checks",
-          },
-        ],
-      } satisfies ProjectArchitecture,
-      proofScreenIndexes: [1, 4] satisfies ProjectProofSelection,
-      screens: [
-        {
-          image: "/images/anne-newgarden-project.webp",
-          title: "Editorial homepage",
-          caption:
-            "A simplified opening frame gives Anne’s voice, portrait, books, and Soul Salon a clear hierarchy.",
-          alt: "Anne Newgarden redesign homepage with author portrait, editorial headline, and book and Soul Salon actions",
-        },
-        {
-          image: "/images/anne-newgarden-books.webp",
-          title: "Books",
-          caption:
-            "A visual books destination separates the catalog from the author story and gives each title room to lead.",
-          alt: "Anne Newgarden books page with an editorial headline and two book covers",
-        },
-        {
-          image: "/images/anne-newgarden-directory.webp",
-          title: "Resource directory",
-          caption:
-            "Migrated recommendations become a concise, scannable directory instead of another long-form page.",
-          alt: "Anne Newgarden directory page listing practitioners, specialties, and websites in a structured table",
-        },
-        {
-          image: "/images/anne-newgarden-soul-salon.webp",
-          title: "Soul Salon",
-          caption:
-            "The recurring gathering receives its own focused story, invitation, and visual identity.",
-          alt: "Anne Newgarden Soul Salon page with an editorial introduction and online gathering artwork",
-        },
-        {
-          image: "/images/anne-newgarden-about.webp",
-          title: "Author story",
-          caption:
-            "A quieter biography page connects Anne’s curiosity, writing, and lived experience.",
-          alt: "Anne Newgarden About page headed A writer led by curiosity with author photograph and biographical sections",
-        },
-        {
-          image: "/images/anne-newgarden-blog.webp",
-          title: "Writing archive",
-          caption:
-            "The migrated journal receives an editorial index with a direct path into long-form entries.",
-          alt: "Anne Newgarden Blog page headed Notes from an unfinished conversation with featured article imagery",
-        },
-      ],
-    },
-  },
-  {
     number: "06",
     slug: "anne-ross",
     year: "2024",
@@ -1087,17 +1097,17 @@ export const portfolioProjects = [
           "The redesign replaces the former ePix portfolio shell with a restrained visual system, clearer disciplines, responsive navigation, and more direct paths to Anne’s biography, clients, and contact details.",
         before: {
           image: "/images/anne-ross-before.webp",
-          label: "Before: ePix",
+          label: "Before · ePix",
           alt: "Archived Anne Ross portfolio with a gray navigation rail, pale blue typography, and monochrome catalog gallery",
           url: "https://web.archive.org/web/20230320194455/https://anneross.com/",
-          technology: "WordPress, ePix, Visual Composer",
+          technology: "WordPress · ePix · Visual Composer",
         },
         after: {
           image: "/images/anne-ross-project.webp",
-          label: "After: Elementor",
+          label: "After · Elementor",
           alt: "Current Anne Ross Creative portfolio with a sage navigation rail and full-color masonry gallery of interiors and styled environments",
           url: "https://anneross.com/",
-          technology: "WordPress, Elementor, Hello",
+          technology: "WordPress · Elementor · Hello",
         },
       },
       architecture: {
@@ -1183,186 +1193,4 @@ export const portfolioProjects = [
       ],
     },
   },
-  {
-    number: "07",
-    slug: "cartersteinhoff",
-    year: "2026",
-    title: "Carter Steinhoff",
-    url: "https://cartersteinhoff.co/",
-    domain: "cartersteinhoff.co",
-    platform: "Next.js · TypeScript · Tailwind CSS",
-    shortPlatform: "Next.js · Tailwind",
-    externalLabel: "Live site",
-    status: "Live",
-    statusDetail: "Live and in production",
-    summary: "An independent studio site built to the standard of the work inside it.",
-    seoDescription:
-      "Carter Steinhoff portfolio case study: a statically generated Next.js 16 and React 19 site on Tailwind CSS v4, typed with TypeScript 7, checked by Biome and Playwright, delivered on Vercel.",
-    description:
-      "I designed and built this statically generated Next.js portfolio around shared project data, build-time social cards, and one request-time contact endpoint.",
-    services: ["Product design", "Next.js", "Design systems", "Static architecture"],
-    image: "/images/cartersteinhoff-project.webp",
-    imageAlt:
-      "Carter Steinhoff homepage hero with the name set very wide on the horizon of a desert city at dusk",
-    caseStudy: {
-      role: "Design, development & writing",
-      system: "Next.js 16 · React 19 · TypeScript 7 · Tailwind CSS 4 · Biome · Playwright · Vercel",
-      headline: "A portfolio that exposes both the work and the decisions behind it.",
-      overview:
-        "The site has to present a broad practice across product design, full-stack development, automation, and cloud work without reading like a résumé or hiding behind surface polish. I built one idea to hold it: interface above the horizon, infrastructure below.",
-      detail:
-        "The design challenge is credibility: keep the identity unmistakable, let current screenshots lead, and make one visual idea support the evidence instead of competing with it.",
-      story: [
-        {
-          label: "Proof",
-          title: "The portfolio itself is part of the evidence.",
-          body: "Prospective clients experience the typography, pacing, imagery, accessibility, and performance as evidence of the same skills the case studies describe. The site therefore has to act as proof, not merely as a wrapper around it.",
-        },
-        {
-          label: "Range",
-          title: "Different kinds of work still need one point of view.",
-          body: "The projects differ in audience, operating model, and technical depth. One editorial structure had to make those differences legible without giving every project a different template or reducing all of them to thumbnails.",
-        },
-        {
-          label: "Editorial system",
-          title: "Give every case the same evidence hierarchy.",
-          body: "A shared case structure lets readers compare context, constraints, decisions, architecture, and screens across very different projects. That consistency makes the work easier to judge without erasing what makes each project distinct.",
-        },
-      ] satisfies ProjectStory,
-      technologyStack: {
-        headline: "A static-first studio stack with one live endpoint.",
-        summary:
-          "Next.js and React generate the site, Tailwind and shared tokens hold the visual system together, and Vercel runs the contact boundary without adding a database or CMS.",
-        groups: [
-          {
-            label: "Experience",
-            technologies: [
-              { id: "nextjs", role: "App Router pages, metadata, and static case-study routes" },
-              {
-                id: "react",
-                role: "Server-first component model with seven interactive boundaries",
-              },
-              { id: "typescript", role: "Typed project data and route contracts" },
-              { id: "tailwind", role: "Fluid type tokens and responsive layout utilities" },
-            ],
-          },
-          {
-            label: "Delivery",
-            technologies: [
-              { id: "vercel", role: "Static pages, image optimization, and contact function" },
-              { id: "resend", role: "Server-only contact delivery" },
-            ],
-          },
-        ],
-      } satisfies TechnologyStackData,
-      contributions: [
-        "Product direction, editorial writing, and the full responsive visual system",
-        "Data-driven App Router case studies and static route generation",
-        "A shared fluid type scale as Tailwind v4 theme tokens, consumed by utilities and CSS Modules alike",
-        "Build-time social cards, structured data, and production browser checks across desktop and mobile",
-      ],
-      statusCopy:
-        "Live in production; the site you are reading is the system shown throughout this case study.",
-      decisions: [
-        {
-          title: "The type scale is tokens, not conventions",
-          body: "Heading size, line height, and tracking are Tailwind theme tokens exposed to both utilities and CSS Modules. Components choose a rank instead of inventing one.",
-        },
-        {
-          title: "One request-time endpoint",
-          body: "Every page prerenders; contact is the only request-time endpoint. That keeps the production surface small while preserving a real way to get in touch.",
-        },
-        {
-          title: "Tests assert on structure, not on screenshots",
-          body: "Playwright checks document hierarchy, links, image priority, reduced motion, project ordering, and overflow. Those contracts catch drift without coupling tests to pixels.",
-        },
-        {
-          title: "The case studies say why, or say nothing",
-          body: "Screenshots show what a thing does; prose explains why it is built that way. The Decisions section is optional because a plausible rationale reconstructed after the fact is worth less than an honest gap.",
-        },
-      ] satisfies readonly ProjectDecision[],
-      architecture: {
-        headline: "A build-time site with one moving part.",
-        summary:
-          "The pages, the social cards, and the type scale are all resolved before a visitor arrives. The only thing that runs on request is the contact form, and the only thing that runs in their browser is the handful of components that genuinely need state.",
-        items: [
-          {
-            label: "Experience",
-            value:
-              "Next.js 16 App Router and React 19 Server Components, with seven client components",
-          },
-          {
-            label: "Design system",
-            value:
-              "Tailwind CSS v4 theme tokens for a fluid type scale, with CSS Modules per route",
-          },
-          {
-            label: "Build output",
-            value: "Static prerendering for every route plus build-time OpenGraph cards",
-          },
-          {
-            label: "Quality gates",
-            value: "TypeScript 7, Biome, and Playwright checks on desktop and mobile",
-          },
-        ],
-      } satisfies ProjectArchitecture,
-      proofScreenIndexes: [1, 3] satisfies ProjectProofSelection,
-      screens: [
-        {
-          image: "/images/cartersteinhoff-project.webp",
-          width: 1440,
-          height: 900,
-          title: "Homepage",
-          caption:
-            "The name rises once and settles on the horizon, and stays still when the visitor prefers reduced motion. The test suite asserts that behaviour rather than trusting it.",
-          alt: "Homepage hero with the name Carter Steinhoff standing on the horizon of a desert city at dusk, above a short positioning line and two calls to action",
-        },
-        {
-          image: "/images/cartersteinhoff-gallery.webp",
-          width: 1440,
-          height: 900,
-          title: "The work gallery",
-          caption:
-            "Each project brings its own colour and a current screenshot, then links to a case study with a separate path to the live site.",
-          alt: "Portfolio index headed Selected work, with the Local City Places project below on an orange field",
-        },
-        {
-          image: "/images/cartersteinhoff-decisions.webp",
-          width: 1440,
-          height: 900,
-          title: "Decisions",
-          caption:
-            "The reasoning behind a build, in short paragraphs rather than a bulleted feature list.",
-          alt: "Local City Places case study showing its headline, overview, and design decisions in two columns",
-        },
-        {
-          image: "/images/cartersteinhoff-services.webp",
-          width: 1440,
-          height: 900,
-          title: "Services",
-          caption:
-            "Six services stacked in order of depth, from interface design at the surface to cloud delivery at the bottom.",
-          alt: "Services page headed Choose the help you need, above service bands that darken from orange to brown",
-        },
-        {
-          image: "/images/cartersteinhoff-about.webp",
-          width: 1440,
-          height: 900,
-          title: "About",
-          caption:
-            "The career story as layers of ground, newest first, down to a COBOL internship on a mainframe.",
-          alt: "About page headed From mainframes to modern products, over a photograph of Carter at a desk at night",
-        },
-        {
-          image: "/images/cartersteinhoff-contact.webp",
-          title: "Contact",
-          caption:
-            "A focused project brief keeps the site’s only request-time feature direct and useful.",
-          alt: "Contact page headed Bring me the hard part, with a project form over the Phoenix skyline at night",
-        },
-      ],
-    },
-  },
 ] as const;
-
-export type PortfolioProject = (typeof portfolioProjects)[number];

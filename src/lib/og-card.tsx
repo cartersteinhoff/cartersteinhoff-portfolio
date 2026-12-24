@@ -11,7 +11,7 @@ export const ogContentType = "image/png";
  * looks like the site rather than a screenshot of it.
  *
  * Satori cannot read the hashed .woff2 files next/font emits — it needs
- * ttf/otf/woff — so a brand-adjacent sans is committed under src/app/_og-fonts
+ * ttf/otf/woff — so the brand faces are committed under src/app/_og-fonts
  * and read at build time. Manrope must be a *static* instance: Satori
  * throws on the variable Manrope[wght].ttf with "Cannot read properties
  * of undefined (reading '256')".
@@ -23,17 +23,23 @@ export const ogContentType = "image/png";
 const fontDir = join(process.cwd(), "src/app/_og-fonts");
 const assetDir = join(process.cwd(), "src/app/_og-assets");
 
-const sand = "#f6e7d3";
-const accent = "#f59a45";
+const sand = "#f2ece4";
+const accent = "#f4a261";
 const siteHostname = new URL(site.defaultUrl).hostname;
 /* Lighter than the site's --muted. Over a photograph the background sits
  * around 74-90 luminance, where --muted only reaches ~3.2:1. */
-const muted = "#ead9c6";
+const muted = "#d9d2c9";
 
 async function loadFonts() {
-  const sans = await readFile(join(fontDir, "Manrope-Bold.ttf"));
+  const [display, sans] = await Promise.all([
+    readFile(join(fontDir, "InstrumentSerif-Regular.ttf")),
+    readFile(join(fontDir, "Manrope-Bold.ttf")),
+  ]);
 
-  return [{ name: "Manrope", data: sans, weight: 700 as const, style: "normal" as const }];
+  return [
+    { name: "Instrument Serif", data: display, weight: 400 as const, style: "normal" as const },
+    { name: "Manrope", data: sans, weight: 700 as const, style: "normal" as const },
+  ];
 }
 
 async function loadBackground() {
@@ -42,9 +48,9 @@ async function loadBackground() {
 }
 
 type OgCardOptions = {
-  /** Small label above the headline. */
+  /** Small uppercase label above the headline. */
   eyebrow: string;
-  /** The headline. */
+  /** The headline. Set in the display face. */
   title: string;
   /** One supporting line under the headline. */
   subtitle: string;
@@ -66,7 +72,7 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
         overflow: "hidden",
         justifyContent: "space-between",
         padding: "64px 72px",
-        background: "#21151d",
+        background: "#09090b",
         color: sand,
         fontFamily: "Manrope",
       }}
@@ -78,30 +84,24 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
         alt=""
         width={ogSize.width}
         height={ogSize.height}
-        style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }}
+        style={{ position: "absolute", inset: 0, objectFit: "cover" }}
       />
       <div
         style={{
           display: "flex",
           position: "absolute",
-          top: 0,
-          left: 0,
-          width: ogSize.width,
-          height: ogSize.height,
+          inset: 0,
           background:
-            "linear-gradient(90deg, rgba(33, 21, 29, 0.42) 0%, rgba(33, 21, 29, 0.2) 60%, rgba(33, 21, 29, 0) 100%)",
+            "linear-gradient(90deg, rgba(9, 9, 11, 0.95) 0%, rgba(9, 9, 11, 0.88) 55%, rgba(9, 9, 11, 0.5) 100%)",
         }}
       />
       <div
         style={{
           display: "flex",
           position: "absolute",
-          top: 0,
-          left: 0,
-          width: ogSize.width,
-          height: ogSize.height,
+          inset: 0,
           background:
-            "linear-gradient(0deg, rgba(47, 26, 29, 0.94) 0%, rgba(47, 26, 29, 0.7) 34%, rgba(47, 26, 29, 0) 46%)",
+            "linear-gradient(0deg, rgba(9, 9, 11, 0.9) 0%, rgba(9, 9, 11, 0.2) 42%, rgba(9, 9, 11, 0) 70%)",
         }}
       />
 
@@ -110,8 +110,10 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          fontSize: 25,
+          fontSize: 21,
           fontWeight: 700,
+          letterSpacing: "0.14em",
+          textTransform: "uppercase",
         }}
       >
         <span style={{ color: muted }}>{eyebrow}</span>
@@ -123,9 +125,10 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
           style={{
             display: "flex",
             maxWidth: 900,
+            fontFamily: "Instrument Serif",
             fontSize: titleSize,
             letterSpacing: "-0.045em",
-            lineHeight: 1,
+            lineHeight: 1.02,
           }}
         >
           {title}
@@ -150,8 +153,11 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
           justifyContent: "space-between",
           alignItems: "center",
           paddingTop: 26,
-          fontSize: 25,
+          borderTop: "1px solid rgba(242, 236, 228, 0.24)",
+          fontSize: 21,
           fontWeight: 700,
+          letterSpacing: "0.13em",
+          textTransform: "uppercase",
         }}
       >
         <span style={{ color: muted }}>Design through deployment</span>

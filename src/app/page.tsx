@@ -1,114 +1,187 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ProjectCrossSection } from "@/components/project-cross-section";
+import { ArrowLink } from "@/components/arrow-link";
+import { Reveal } from "@/components/reveal";
 import { homeContent } from "@/data/home";
-import { projectToneStyle } from "@/data/project-tones";
-import { portfolioProjects, site, upwork } from "@/data/site";
-import styles from "./home.module.css";
+import { portfolioProjects, site } from "@/data/site";
+import styles from "./home-proof.module.css";
 
 const featuredProjects = homeContent.featuredProjectSlugs.map((slug) => {
   const project = portfolioProjects.find((candidate) => candidate.slug === slug);
-  if (!project) throw new Error(`Unknown featured homepage project: ${slug}`);
+  const media = homeContent.featuredProjectMedia.find((candidate) => candidate.slug === slug);
 
-  /* Lead with the hardest decision in the build. Where a project has no
-   * recorded decisions, its opening constraint says the same kind of thing. */
-  const thesis =
-    "decisions" in project.caseStudy
-      ? project.caseStudy.decisions[0]
-      : { title: project.caseStudy.story[0].title, body: project.caseStudy.story[0].body };
+  if (!project || !media) {
+    throw new Error(`Unknown featured homepage project: ${slug}`);
+  }
 
-  return { project, thesis };
+  const detailScreen =
+    project.caseStudy.screens.find((screen) => screen.image === media.detailImage) ??
+    ("responsiveProof" in project.caseStudy
+      ? project.caseStudy.responsiveProof.screens.find(
+          (screen) => screen.image === media.detailImage,
+        )
+      : undefined);
+
+  if (!detailScreen) {
+    throw new Error(`Unknown featured homepage image: ${media.detailImage}`);
+  }
+
+  return { project, media, detailScreen };
 });
 
-const [quote] = upwork.testimonials;
-
+/* The first viewport remains a focused hero. The proof section below
+ * moves directly into shipped work instead of repeating the studio pitch. */
 export default function Home() {
   return (
     <main>
-      <section className={styles.hero} aria-labelledby="home-title" data-home-hero>
-        <div className={styles.scene} aria-hidden="true">
+      <section className="home-hero">
+        <div className="hero-scenes" aria-hidden="true">
           <Image
-            src="/images/horizon-dusk.webp"
+            src="/images/studio-hero-v3.webp"
             alt=""
             fill
             preload
-            sizes="(max-width: 767px) 180vw, 100vw"
-            className={styles.sceneImage}
+            sizes="100vw"
+            className="hero-scene hero-scene-studio"
+            data-hero-scene="studio"
           />
+          {/* The desk now owns the second cut, but both later scenes remain
+           * lazy and low priority behind the preloaded LCP image. Because the
+           * stacked frames overlap the viewport, the browser still discovers
+           * them early enough for the fast sequence. */}
+          <Image
+            src="/images/desk-night-hero.webp"
+            alt=""
+            fill
+            loading="lazy"
+            fetchPriority="low"
+            sizes="100vw"
+            className="hero-scene hero-scene-desk"
+            data-hero-scene="desk"
+          />
+          <Image
+            src="/images/phoenix-moonrise-hero.webp"
+            alt=""
+            fill
+            loading="lazy"
+            fetchPriority="low"
+            sizes="100vw"
+            className="hero-scene hero-scene-moonrise"
+            data-hero-scene="moonrise"
+          />
+          <div className="hero-light-shift" />
         </div>
+        <div className="hero-scrim" />
 
-        <h1 id="home-title" className={styles.title}>
-          <span className={styles.nameWindow}>
-            <span className={styles.name}>
-              <span>Carter </span>
-              <span>Steinhoff</span>
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1500px] flex-col justify-end px-5 pb-8 pt-32 md:justify-center md:px-8 md:pb-10">
+          {/* Carries the hairline every other eyebrow on the site has;
+           * without it the label floated free of the name. */}
+          <p className="hero-kicker mb-5 w-max max-w-full border-t border-white/30 pt-3 text-[0.72rem] font-semibold tracking-[0.13em] text-stone-300 uppercase md:mb-7">
+            Product · Full-stack · AI &amp; cloud
+          </p>
+          <h1 className="hero-title home-hero-title">
+            <span className="sr-only">{site.name}. </span>
+            <span>Products </span>
+            <span>from interface </span>
+            <span>
+              to <em>infrastructure.</em>
             </span>
-            <span className="sr-only">. </span>
-          </span>
-          <span className={styles.statement}>Products from interface to infrastructure.</span>
-        </h1>
+          </h1>
 
-        <div className={styles.below}>
-          <p className="lead">{homeContent.heroSummary}</p>
-          <div className={styles.actions}>
-            <Link className="button" href="/portfolio">
-              See the work
-            </Link>
-            <Link className="text-link" href="/contact">
-              Start a project
-            </Link>
+          <div className="hero-bottom mt-8 grid max-w-2xl gap-6 border-t border-white/25 pt-5 text-stone-100">
+            <div className="grid gap-4">
+              <p className="home-hero-summary">{homeContent.heroSummary}</p>
+              <p className="text-[0.72rem] font-bold tracking-[0.13em] text-stone-400 uppercase">
+                Independent studio · {site.location}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-9 gap-y-3">
+              <ArrowLink href="/portfolio" inverse>
+                View the work
+              </ArrowLink>
+              <ArrowLink href="/services" inverse>
+                See services
+              </ArrowLink>
+            </div>
           </div>
         </div>
       </section>
 
-      <section aria-label="Selected work" data-home-proof>
-        {featuredProjects.map(({ project, thesis }) => (
-          <article
-            key={project.slug}
-            className={styles.project}
-            style={projectToneStyle(project.slug)}
-            aria-labelledby={`home-project-${project.slug}`}
-            data-home-project={project.slug}
-          >
-            <div className={`shell ${styles.projectCopy}`} data-project-copy>
-              <h2 id={`home-project-${project.slug}`} className="display-1">
-                {project.title}
-              </h2>
-              <div className={styles.thesis}>
-                <p className="display-4">{thesis.title}</p>
-                <p>{thesis.body}</p>
-                <Link className="text-link" href={`/portfolio/${project.slug}`}>
-                  Read the case study<span className="sr-only">: {project.title}</span>
-                </Link>
-              </div>
-            </div>
-            <ProjectCrossSection project={project} />
-          </article>
-        ))}
-      </section>
+      <section className={styles.proof} aria-labelledby="home-proof-title" data-home-proof>
+        <div className={styles.shell}>
+          <header className={styles.sectionHead}>
+            <h2 id="home-proof-title" className={styles.sectionTitle}>
+              {homeContent.proofEyebrow}
+            </h2>
+            <p className={styles.sectionCount}>01—03</p>
+          </header>
 
-      <section className={styles.closing} aria-label="Working together">
-        <div className={`shell ${styles.closingGrid}`}>
-          <figure className={styles.quote}>
-            <blockquote>
-              <p className="display-2">“{quote.quote}”</p>
-            </blockquote>
-            <figcaption>
-              Client review,{" "}
-              <a href={site.upworkUrl} target="_blank" rel="noreferrer">
-                Upwork<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              , {quote.date}
-            </figcaption>
-          </figure>
-          <div className={styles.closingActions}>
-            <Link className="button" href="/contact">
-              Start a project
-            </Link>
-            <Link className="text-link" href="/portfolio">
-              See all {portfolioProjects.length} projects
-            </Link>
+          <div className={styles.projects}>
+            {featuredProjects.map(({ project, media, detailScreen }, index) => {
+              const isReverse = index % 2 === 1;
+              return (
+                <Reveal
+                  key={project.slug}
+                  className={`${styles.projectReveal} ${isReverse ? styles.reverse : ""}`}
+                >
+                  <article
+                    className={styles.project}
+                    aria-labelledby={`home-project-${project.slug}`}
+                    data-home-project={project.slug}
+                  >
+                    <div className={styles.visual} data-project-media>
+                      <div className={styles.primaryFrame} data-project-primary>
+                        <Image
+                          src={project.image}
+                          alt={project.imageAlt}
+                          fill
+                          sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 4rem), 62vw"
+                          className={styles.primaryImage}
+                        />
+                      </div>
+                      <div
+                        className={`${styles.detailFrame} ${
+                          media.detailKind === "portrait"
+                            ? styles.detailPortrait
+                            : styles.detailLandscape
+                        }`}
+                        data-project-detail
+                      >
+                        <Image
+                          src={media.detailImage}
+                          alt={detailScreen.alt}
+                          fill
+                          sizes={
+                            media.detailKind === "portrait"
+                              ? "(max-width: 1023px) 7rem, 13rem"
+                              : "(max-width: 1023px) 50vw, 25rem"
+                          }
+                          className={styles.detailImage}
+                        />
+                      </div>
+                    </div>
+
+                    <div className={styles.projectCopy} data-project-copy>
+                      <p className={styles.projectNumber}>
+                        {String(index + 1).padStart(2, "0")} <span aria-hidden="true">/ 03</span>
+                        <span className="sr-only"> of 3</span>
+                      </p>
+                      <h3 id={`home-project-${project.slug}`} className={styles.projectTitle}>
+                        {project.title}
+                      </h3>
+                      <p className={styles.projectHeadline}>{project.caseStudy.headline}</p>
+                      <ArrowLink href={`/portfolio/${project.slug}`}>
+                        View case study<span className="sr-only">: {project.title}</span>
+                      </ArrowLink>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
+
+          <footer className={styles.sectionFooter}>
+            <ArrowLink href="/portfolio">View all case studies</ArrowLink>
+          </footer>
         </div>
       </section>
     </main>

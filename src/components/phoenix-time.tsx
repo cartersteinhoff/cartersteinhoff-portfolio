@@ -22,7 +22,7 @@ export function PhoenixTime() {
 
   return (
     <time dateTime={now?.toISOString()}>
-      {now ? `It’s ${phoenixTimeFormatter.format(now)} in Phoenix.` : "Phoenix, Arizona"}
+      {now ? `Phoenix time · ${phoenixTimeFormatter.format(now)}` : "Phoenix time"}
     </time>
   );
 }

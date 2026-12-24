@@ -7,8 +7,8 @@ export const contentType = ogContentType;
 
 export default async function PortfolioOpenGraphImage() {
   return renderOgCard({
-    eyebrow: "Portfolio",
+    eyebrow: "Portfolio · Selected work",
     title: "Products from interface to infrastructure.",
-    subtitle: `${portfolioProjects.length} case studies, from interface to system.`,
+    subtitle: `${portfolioProjects.length} products, designed and built end to end.`,
   });
 }

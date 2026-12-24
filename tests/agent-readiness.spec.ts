@@ -83,24 +83,25 @@ test("homepage raw HTML has a branded h1 and specific server-rendered work proof
   expect(proofHtml, "homepage work proof should be server rendered").not.toBe("");
 
   for (const text of [
-    "Local City Places",
-    "Category priority is an index, not a promise",
+    "Selected work",
     "RetailBoss",
     "Pay It Forward Card Shows",
-    "Read the case study",
+    "Provepharm",
+    "View all case studies",
   ]) {
     expect(proofText).toContain(text);
   }
 
   for (const href of [
-    "/portfolio/local-city-places",
     "/portfolio/retailboss",
     "/portfolio/pay-it-forward-card-shows",
+    "/portfolio/provepharm",
+    "/portfolio",
   ]) {
     expect(proofHtml).toContain(`href="${href}"`);
   }
 
-  expect(mainText).toMatch(/See all \d+ projects/u);
+  expect(mainText).toContain("Selected work");
 });
 
 test("every canonical page negotiates a route-specific Markdown representation", async ({
