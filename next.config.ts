@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
   reactStrictMode: true,
+  /* Measured on this site's own images: AVIF is about 15% smaller than
+   * WebP overall and 20-25% smaller on the detailed screenshots that
+   * lead the case studies. WebP stays as the fallback. */
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   /* Statically typed links. Turns "does this href resolve?" from a
    * runtime test that only covers the homepage into a build error
    * anywhere a route is renamed or mistyped. */

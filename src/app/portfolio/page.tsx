@@ -112,6 +112,7 @@ export default function PortfolioPage() {
                         alt={project.imageAlt}
                         fill
                         loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : undefined}
                         sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) calc(100vw - 4rem), 40vw"
                         className={styles.shotImage}
                       />

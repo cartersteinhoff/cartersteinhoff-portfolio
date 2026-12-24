@@ -167,6 +167,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   width={coverWidth}
                   height={coverHeight}
                   loading="eager"
+                  fetchPriority="high"
                   sizes="(max-width: 767px) 100vw, (max-width: 1199px) 62vw, 900px"
                 />
               </div>
