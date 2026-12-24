@@ -23,6 +23,7 @@ export default function ContactPage() {
             alt=""
             fill
             preload
+            fetchPriority="high"
             sizes="100vw"
             className="contact-page-media object-cover"
           />
