@@ -7,11 +7,11 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1500px] gap-10 md:grid-cols-[1fr_auto] md:items-end">
         <div>
           <p className="mb-2 font-[family-name:var(--font-display)] text-3xl">{site.name}</p>
-          <p className="max-w-2xl text-sm leading-6 text-stone-400">
+          <p className="max-w-2xl text-base leading-7 text-stone-300">
             {site.role} · {site.location}
           </p>
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[0.72rem] font-semibold tracking-[0.13em] uppercase">
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-base font-medium">
           <Link className="footer-link" href="/portfolio">
             Portfolio
           </Link>
@@ -46,7 +46,7 @@ export function SiteFooter() {
           </span>
         </div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-[1500px] flex-wrap items-center gap-x-6 gap-y-1 border-t border-white/10 pt-5 text-xs tracking-[0.09em] text-stone-400 uppercase">
+      <div className="mx-auto mt-12 flex max-w-[1500px] flex-wrap items-center gap-x-6 gap-y-1 border-t border-white/10 pt-5 text-base text-stone-300">
         <span>© {new Date().getFullYear()}</span>
         <nav className="flex flex-wrap gap-x-5" aria-label="Legal">
           <Link className="footer-link" href="/privacy">
