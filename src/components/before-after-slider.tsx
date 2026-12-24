@@ -48,9 +48,8 @@ export function BeforeAfterSlider({ before, after, ariaLabel }: BeforeAfterSlide
         </span>
         <span className="before-after-divider" aria-hidden="true" />
         <span className="before-after-handle" aria-hidden="true">
-          <svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true">
-            <path d="M0 6l7-5v10zM20 6l-7-5v10z" fill="currentColor" />
-          </svg>
+          <span>←</span>
+          <span>→</span>
         </span>
       </div>
 

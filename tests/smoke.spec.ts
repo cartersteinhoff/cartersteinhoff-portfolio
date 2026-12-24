@@ -28,20 +28,19 @@ const ROUTES = [
 ];
 
 const HOME_FEATURED_PROJECTS = [
-  "local-city-places",
-  "retailboss",
-  "pay-it-forward-card-shows",
+  {
+    slug: "retailboss",
+    imageStems: ["retailboss-project", "retailboss-home-mobile"],
+  },
+  {
+    slug: "pay-it-forward-card-shows",
+    imageStems: ["pay-it-forward-project", "pay-it-forward-shows"],
+  },
+  {
+    slug: "provepharm",
+    imageStems: ["provepharm-project", "provepharm-bludigo"],
+  },
 ] as const;
-
-/** The gallery shows every screen but the cover, curated pair first. */
-function galleryScreensOf(project: (typeof portfolioProjects)[number]) {
-  const lead: readonly number[] = project.caseStudy.proofScreenIndexes;
-  const indexes = project.caseStudy.screens.map((_, index) => index).slice(1);
-  return [
-    ...indexes.filter((index) => lead.includes(index)),
-    ...indexes.filter((index) => !lead.includes(index)),
-  ].map((index) => project.caseStudy.screens[index]);
-}
 
 function wordCount(value: string) {
   return value.trim().match(/\S+/gu)?.length ?? 0;
@@ -96,71 +95,108 @@ for (const route of ROUTES) {
   });
 }
 
-test("homepage shows each featured project in cross-section", async ({ page }) => {
+test("homepage selected work is a dense alternating editorial sequence", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Desktop editorial-strip geometry");
+
   await page.goto("/", { waitUntil: "networkidle" });
 
-  const articles = page.locator("[data-home-proof] [data-home-project]");
+  const proof = page.locator("[data-home-proof]");
+  const articles = proof.locator("[data-home-project]");
+  await expect(proof).toHaveCount(1);
+  await expect(articles).toHaveCount(HOME_FEATURED_PROJECTS.length);
+
   expect(
     await articles.evaluateAll((elements) =>
       elements.map((element) => element.getAttribute("data-home-project")),
     ),
     "featured projects should stay in the approved order",
-  ).toEqual([...HOME_FEATURED_PROJECTS]);
+  ).toEqual(HOME_FEATURED_PROJECTS.map((project) => project.slug));
 
-  const viewportWidth = page.viewportSize()?.width ?? 0;
-  for (const slug of HOME_FEATURED_PROJECTS) {
-    const project = portfolioProjects.find((candidate) => candidate.slug === slug);
-    if (!project) throw new Error(`Unknown featured project: ${slug}`);
-    const article = page.locator(`[data-home-project="${slug}"]`);
+  for (const project of HOME_FEATURED_PROJECTS) {
+    const article = proof.locator(`[data-home-project="${project.slug}"]`);
+    const media = article.locator("[data-project-media]");
+    const copy = article.locator("[data-project-copy]");
+    const images = media.locator("img");
+    const href = `/portfolio/${project.slug}`;
 
-    await expect(article.getByRole("heading", { level: 2, name: project.title })).toHaveCount(1);
-    await expect(article.locator(`a[href="/portfolio/${slug}"]`)).toHaveCount(1);
-    await expect(article.locator("[data-horizon] ol > li")).toHaveCount(4);
+    await expect(media, `${project.slug} media plane`).toHaveCount(1);
+    await expect(copy, `${project.slug} copy plane`).toHaveCount(1);
+    await expect(images, `${project.slug} should pair a cover with one detail`).toHaveCount(2);
+    await expect(
+      article.locator(`a[href="${href}"]`),
+      `${project.slug} case-study link`,
+    ).toHaveCount(1);
 
-    const frame = await article.locator("[data-horizon]").boundingBox();
-    expect(frame?.width, `${slug} cross-section should be full bleed`).toBeGreaterThanOrEqual(
-      viewportWidth - 1,
+    const sources = await images.evaluateAll((elements) =>
+      elements.map((element) =>
+        decodeURIComponent(
+          (element as HTMLImageElement).currentSrc || (element as HTMLImageElement).src,
+        ),
+      ),
     );
+    for (const stem of project.imageStems) {
+      expect(
+        sources.some((source) => source.includes(stem)),
+        `${project.slug} should render ${stem}`,
+      ).toBe(true);
+    }
   }
 
-  await expect(page.locator('main a[href="/portfolio"]').last()).toBeVisible();
-});
+  await expect(
+    proof.locator('a[href="/portfolio"]'),
+    "proof should end at the work index",
+  ).toHaveCount(1);
 
-test("the horizon line opens by keyboard and by dragging", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/portfolio/local-city-places", { waitUntil: "networkidle" });
+  const geometry = await articles.evaluateAll((elements) =>
+    elements.map((element) => {
+      const media = element.querySelector<HTMLElement>("[data-project-media]");
+      const copy = element.querySelector<HTMLElement>("[data-project-copy]");
+      if (!media || !copy) throw new Error("Homepage project is missing its media or copy plane");
 
-  const frame = page.locator("[data-horizon]").first();
-  const control = frame.getByRole("slider", { name: "Show the system behind Local City Places" });
-  await expect(control).toHaveAttribute("aria-valuetext", "42% system, 58% interface");
+      const mediaRect = media.getBoundingClientRect();
+      const copyRect = copy.getBoundingClientRect();
+      return {
+        media: {
+          x: mediaRect.x,
+          width: mediaRect.width,
+          top: mediaRect.top,
+          bottom: mediaRect.bottom,
+        },
+        copy: {
+          x: copyRect.x,
+          width: copyRect.width,
+          top: copyRect.top,
+          bottom: copyRect.bottom,
+        },
+        contentTop: Math.min(mediaRect.top, copyRect.top),
+        contentBottom: Math.max(mediaRect.bottom, copyRect.bottom),
+      };
+    }),
+  );
 
-  await control.focus();
-  await page.keyboard.press("End");
-  await expect(control).toHaveAttribute("aria-valuetext", "90% system, 10% interface");
+  for (const [index, chapter] of geometry.entries()) {
+    expect(
+      chapter.media.width,
+      `${HOME_FEATURED_PROJECTS[index].slug} imagery should outweigh its copy`,
+    ).toBeGreaterThan(chapter.copy.width);
 
-  // Fully open, nothing under the line may be clipped by the frame.
-  const clipped = await frame.evaluate((element) => {
-    const bottom = element.getBoundingClientRect().bottom;
-    return [...element.querySelectorAll("li")].filter(
-      (item) => item.getBoundingClientRect().bottom > bottom + 1,
-    ).length;
-  });
-  expect(clipped, "layers cut off when fully open").toBe(0);
+    const mediaLeads = index % 2 === 0;
+    expect(
+      mediaLeads ? chapter.media.x < chapter.copy.x : chapter.media.x > chapter.copy.x,
+      `${HOME_FEATURED_PROJECTS[index].slug} should follow the L/R/L alternation`,
+    ).toBe(true);
+  }
 
-  await page.keyboard.press("Home");
-  await expect(control).toHaveAttribute("aria-valuetext", "6% system, 94% interface");
-
-  const line = frame.locator("[data-horizon-line]");
-  await line.evaluate((element) => element.scrollIntoView({ block: "center" }));
-  const box = await line.boundingBox();
-  if (!box) throw new Error("The horizon line has no box");
-  const x = box.x + box.width / 2;
-  const y = box.y + box.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y - 200, { steps: 8 });
-  await page.mouse.up();
-  expect(Number(await control.inputValue())).toBeGreaterThan(20);
+  // Measure rendered content rather than article edges: chapter wrappers own
+  // their breathing room as padding, so edge-to-edge wrappers can conceal a
+  // much larger visual gap than the composition actually shows.
+  for (let index = 0; index < geometry.length - 1; index += 1) {
+    const gap = geometry[index + 1].contentTop - geometry[index].contentBottom;
+    expect(gap, `gap after ${HOME_FEATURED_PROJECTS[index].slug}`).toBeGreaterThanOrEqual(-2);
+    expect(gap, `gap after ${HOME_FEATURED_PROJECTS[index].slug}`).toBeLessThanOrEqual(112);
+  }
 });
 
 test("every image referenced in project data resolves", async ({ request }) => {
@@ -357,7 +393,7 @@ test("architecture and technology roles are visible in separate labelled regions
 });
 
 test("every case study follows the approved website chapter order", async ({ page }) => {
-  const expectedOrder = ["hero", "architecture", "story", "screens", "build", "closing"];
+  const expectedOrder = ["hero", "proof", "story", "build", "architecture", "screens", "closing"];
 
   for (const project of portfolioProjects) {
     await page.goto(`/portfolio/${project.slug}`);
@@ -373,35 +409,40 @@ test("every case study follows the approved website chapter order", async ({ pag
 
 test("case-study hero and selected screens expose inspectable visual evidence", async ({
   page,
-}, testInfo) => {
-  const project = portfolioProjects.find((candidate) => candidate.slug === "retailboss");
-  if (!project || !("responsiveProof" in project.caseStudy)) {
-    throw new Error("RetailBoss needs responsive screens for its case-study contract");
-  }
+}) => {
+  const project = portfolioProjects[0];
 
   await page.goto(`/portfolio/${project.slug}`);
 
   const hero = page.getByRole("region", { name: project.title });
   await expect(hero.getByRole("heading", { level: 1, name: project.title })).toBeVisible();
-  const architecture = page.getByRole("region", {
-    name: project.caseStudy.architecture.headline,
-  });
-  // A phone gets the phone capture; a shrunken desktop one is unreadable.
-  const cover =
-    testInfo.project.name === "mobile"
-      ? project.caseStudy.responsiveProof.screens[0].alt
-      : project.imageAlt;
-  await expect(architecture.getByRole("img", { name: cover })).toHaveCount(1);
+  await expect(hero.getByRole("img", { name: project.imageAlt })).toBeVisible();
 
-  const gallery = page.getByRole("region", { name: "The system, seen in practice." });
-  const galleryScreens = galleryScreensOf(project);
-  await expect(
-    gallery.getByRole("heading", { level: 3, name: project.caseStudy.responsiveProof.headline }),
-  ).toBeVisible();
-  for (const screen of project.caseStudy.responsiveProof.screens) {
-    await expect(gallery.getByRole("img", { name: screen.alt })).toHaveCount(1);
+  const proof = page.getByRole("region", { name: "The work, before the process." });
+  const proofScreens = project.caseStudy.proofScreenIndexes.map(
+    (index) => project.caseStudy.screens[index],
+  );
+  const featuredScreenIndexes = new Set([0, ...project.caseStudy.proofScreenIndexes]);
+  const galleryScreens = project.caseStudy.screens.filter(
+    (_, index) => !featuredScreenIndexes.has(index),
+  );
+  await expect(proof.getByRole("heading", { level: 2 })).toHaveText(
+    "The work, before the process.",
+  );
+  for (const screen of proofScreens) {
+    await expect(proof.getByRole("img", { name: screen.alt })).toBeVisible();
   }
 
+  if ("responsiveProof" in project.caseStudy) {
+    await expect(
+      proof.getByRole("heading", { level: 3, name: project.caseStudy.responsiveProof.headline }),
+    ).toBeVisible();
+    for (const screen of project.caseStudy.responsiveProof.screens) {
+      await expect(proof.getByRole("img", { name: screen.alt })).toBeVisible();
+    }
+  }
+
+  const gallery = page.getByRole("region", { name: "The system, seen in practice." });
   const enlargeButtons = gallery.getByRole("button", { name: /^Enlarge /u });
   await expect(enlargeButtons).toHaveCount(galleryScreens.length);
 
@@ -422,6 +463,7 @@ test("case-study narrative sections are exposed as labelled regions", async ({ p
   await page.goto("/portfolio/anne-newgarden");
 
   for (const heading of [
+    "The work, before the process.",
     project.caseStudy.comparison.headline,
     project.caseStudy.headline,
     project.caseStudy.technologyStack.headline,
@@ -467,7 +509,10 @@ test("mobile gallery opens a labelled dialog and supports screen navigation", as
   test.skip(testInfo.project.name !== "mobile", "Mobile gallery interaction");
 
   const project = portfolioProjects[0];
-  const [firstScreen, secondScreen, thirdScreen] = galleryScreensOf(project);
+  const featuredScreenIndexes = new Set([0, ...project.caseStudy.proofScreenIndexes]);
+  const [firstScreen, secondScreen, thirdScreen] = project.caseStudy.screens.filter(
+    (_, index) => !featuredScreenIndexes.has(index),
+  );
   await page.goto(`/portfolio/${project.slug}`);
 
   const gallery = page.getByRole("region", { name: "The system, seen in practice." });
@@ -624,17 +669,14 @@ test("services opens with the catalog and omits retired sections", async ({ page
   expect(sectionOrder).toEqual(["services-title", "upwork-proof-title", "proof-title"]);
 });
 
-test("service bands stay full bleed", async ({ page }) => {
+test("services hero image stays full bleed", async ({ page }) => {
   await page.goto("/services");
 
+  const image = await page.locator('img[src*="services-phoenix-dusk"]').boundingBox();
   const viewport = page.viewportSize();
-  const bands = page.locator('main > section[aria-labelledby="services-title"] article');
-  await expect(bands).toHaveCount(6);
-  for (const band of await bands.all()) {
-    const box = await band.boundingBox();
-    expect(box?.x).toBeLessThanOrEqual(1);
-    expect(box?.width).toBeGreaterThanOrEqual((viewport?.width ?? 0) - 1);
-  }
+
+  expect(image?.x).toBeLessThanOrEqual(1);
+  expect(image?.width).toBeGreaterThanOrEqual((viewport?.width ?? 0) - 1);
 });
 
 test("service catalog opens one offering at a time and allows collapse", async ({ page }) => {
@@ -658,9 +700,10 @@ test("service catalog opens one offering at a time and allows collapse", async (
   await expect(page.locator('[aria-expanded="true"]')).toHaveCount(0);
 });
 
-test("Upwork proof states its figures and links to the live source", async ({ page }) => {
+test("Upwork proof preserves the real profile capture and live source", async ({ page }) => {
   await page.goto("/services");
 
+  await expect(page.locator('img[src*="upwork-profile-carter-steinhoff"]')).toHaveCount(1);
   await expect(page.getByText("100%", { exact: true })).toHaveCount(1);
   await expect(page.getByText("4.9 / 5", { exact: true })).toHaveCount(1);
   await expect(page.getByRole("link", { name: /View Upwork profile/ })).toHaveAttribute(
@@ -705,64 +748,86 @@ test("hero honours reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const moving = await page.evaluate(
-    () =>
-      [...document.querySelectorAll("main *")].filter((element) => {
+  const state = await page.evaluate(() => {
+    const read = (sel: string) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const cs = getComputedStyle(el);
+      return { animation: cs.animationName, opacity: Number(cs.opacity) };
+    };
+    return {
+      studio: read(".hero-scene-studio"),
+      moonrise: read(".hero-scene-moonrise"),
+      title: read(".hero-title"),
+      stripTargets: [
+        ...document.querySelectorAll(
+          "[data-home-project] [data-project-media], " +
+            "[data-home-project] [data-project-media] > *, " +
+            "[data-home-project] [data-project-copy]",
+        ),
+      ].map((element) => {
         const style = getComputedStyle(element);
-        return style.animationName !== "none" || Number.parseFloat(style.transitionDuration) > 0;
-      }).length,
-  );
-  expect(moving, "elements still animating with reduced motion").toBe(0);
+        return {
+          clipPath: style.clipPath,
+          opacity: Number(style.opacity),
+          transform: style.transform,
+        };
+      }),
+    };
+  });
 
-  // What is left is a legible still. The name's line box is trimmed to its
-  // baseline, so the empty descender space below it is cut off by design.
-  const name = page.getByText("Steinhoff", { exact: true }).first();
-  await expect(name).toBeInViewport({ ratio: 0.75 });
+  // No looping crossfade...
+  expect(state.studio?.animation).toBe("none");
+  expect(state.moonrise?.animation).toBe("none");
+  // ...and what is left is a legible still, not a blank hero.
+  expect(state.studio?.opacity).toBe(1);
+  expect(state.title?.opacity).toBe(1);
 
-  // Projects start at their resting depth instead of waiting for a scroll.
-  for (const control of await page.locator("[data-horizon] input").all()) {
-    await expect(control).toHaveAttribute("aria-valuetext", "42% system, 58% interface");
+  expect(state.stripTargets.length, "reduced-motion proof targets").toBeGreaterThanOrEqual(9);
+  for (const [index, target] of state.stripTargets.entries()) {
+    const normalizedClipPath = target.clipPath
+      .toLowerCase()
+      .replace(/(?:px|%)/gu, "")
+      .replace(/\s+/gu, "");
+    const isOpenClipPath = [
+      "none",
+      "inset(0)",
+      "inset(0,0,0,0)",
+      "polygon(00,1000,100100,0100)",
+    ].includes(normalizedClipPath);
+
+    expect(target.opacity, `reduced-motion proof target ${index} opacity`).toBe(1);
+    expect(target.transform, `reduced-motion proof target ${index} transform`).toBe("none");
+    expect(
+      isOpenClipPath,
+      `reduced-motion proof target ${index} clip-path was ${target.clipPath}`,
+    ).toBe(true);
   }
 });
 
-test("homepage hero copy never collides on the smallest phones", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const viewport of [
-    { width: 320, height: 568 },
-    { width: 360, height: 640 },
-    { width: 430, height: 932 },
-  ]) {
-    // Resize on a blank page. Resizing a loaded one starts an image request
-    // that the next navigation cancels, and Next 16.3's local image server
-    // never answers that size again.
-    await page.goto("about:blank");
-    await page.setViewportSize(viewport);
-    await page.goto("/");
-    const hero = page.locator("[data-home-hero]");
-    const statement = await hero
-      .getByText("Products from interface to infrastructure.", { exact: true })
-      .boundingBox();
-    const summary = await hero.locator("p").boundingBox();
-    if (!statement || !summary) throw new Error("Homepage hero copy is missing");
-    expect(summary.y, `${viewport.width}px summary clears the statement`).toBeGreaterThanOrEqual(
-      statement.y + statement.height,
-    );
-  }
-});
-
-test("only the hero scene loads ahead of the projects", async ({ page }) => {
+test("only the first hero scene is high priority", async ({ page }) => {
   await page.goto("/");
-  const heroImages = page.locator("[data-home-hero] img");
-  await expect(heroImages).toHaveCount(1);
-  await expect(heroImages).not.toHaveAttribute("loading", "lazy");
-
-  const proofImages = await page.locator("[data-home-proof] img").evaluateAll((images) =>
-    images.map((image) => ({
-      loading: (image as HTMLImageElement).loading,
-      fetchPriority: image.getAttribute("fetchpriority"),
+  const { proofImages, scenes } = await page.evaluate(() => ({
+    scenes: [...document.querySelectorAll<HTMLImageElement>(".hero-scene")].map((img) => ({
+      loading: img.loading,
+      fetchPriority: img.getAttribute("fetchpriority"),
     })),
-  );
-  expect(proofImages.length).toBeGreaterThanOrEqual(HOME_FEATURED_PROJECTS.length);
+    proofImages: [...document.querySelectorAll<HTMLImageElement>("[data-home-proof] img")].map(
+      (img) => ({
+        loading: img.loading,
+        fetchPriority: img.getAttribute("fetchpriority"),
+      }),
+    ),
+  }));
+
+  expect(scenes).toHaveLength(3);
+  expect(scenes[0].loading).not.toBe("lazy");
+  for (const scene of scenes.slice(1)) {
+    expect(scene.loading).toBe("lazy");
+    expect(scene.fetchPriority).toBe("low");
+  }
+
+  expect(proofImages).toHaveLength(6);
   for (const image of proofImages) {
     expect(image.loading).toBe("lazy");
     expect(image.fetchPriority).not.toBe("high");
@@ -779,7 +844,7 @@ test("mobile menu keeps the route change covered until the new page is ready", a
 
   const menu = page.locator("#mobile-navigation");
   await expect(menu).toHaveClass(/is-open/);
-  await menu.getByRole("link", { name: "Services" }).click();
+  await page.getByRole("link", { name: "Services 02" }).click();
 
   await expect(menu).toHaveAttribute("aria-busy", "true");
   await expect(menu).toHaveClass(/is-navigating/);
@@ -796,7 +861,7 @@ test("mobile menu keeps the route change covered until the new page is ready", a
 
   expect(transitionSurface.opacity).toBe("1");
   expect(transitionSurface.visibility).toBe("visible");
-  expect(transitionSurface.backgroundColor).toBe("rgb(33, 21, 29)");
+  expect(transitionSurface.backgroundColor).toBe("rgb(9, 9, 11)");
   expect(transitionSurface.transitionProperty).not.toContain("opacity");
 
   await expect(page).toHaveURL(/\/services$/);

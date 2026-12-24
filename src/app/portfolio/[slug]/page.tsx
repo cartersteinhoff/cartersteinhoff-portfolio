@@ -5,9 +5,8 @@ import { notFound } from "next/navigation";
 import { ArrowUpRightGlyph } from "@/components/arrow-up-right-glyph";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { JsonLd } from "@/components/json-ld";
-import { ProjectCrossSection } from "@/components/project-cross-section";
+import { Reveal } from "@/components/reveal";
 import { TechnologyStack } from "@/components/technology-stack";
-import { projectToneStyle, projectTones } from "@/data/project-tones";
 import { getAbsoluteUrl, getSiteUrl, portfolioProjects } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
 import styles from "./case-study.module.css";
@@ -63,17 +62,17 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const decisions = "decisions" in project.caseStudy ? project.caseStudy.decisions : null;
   const responsiveProof =
     "responsiveProof" in project.caseStudy ? project.caseStudy.responsiveProof : null;
-  /* Decisions are the strongest evidence a project has. Projects without
-   * recorded ones fall back to the constraints that shaped the work. */
-  const reasons = decisions ?? project.caseStudy.story;
-  /* The cover already opens the page in cross-section; the two curated
-   * screens lead what remains. */
-  const [, ...remainingScreens] = project.caseStudy.screens;
-  const leadIndexes: readonly number[] = project.caseStudy.proofScreenIndexes;
-  const galleryScreens = [
-    ...remainingScreens.filter((_, index) => leadIndexes.includes(index + 1)),
-    ...remainingScreens.filter((_, index) => !leadIndexes.includes(index + 1)),
-  ];
+  const allScreens = project.caseStudy.screens;
+  const coverScreen = allScreens[0];
+  const proofScreenIndexes: readonly number[] = project.caseStudy.proofScreenIndexes;
+  const proofScreens = proofScreenIndexes.map((screenIndex) => ({
+    screen: allScreens[screenIndex] ?? coverScreen,
+    screenIndex,
+  }));
+  const featuredScreenIndexes = new Set([0, ...proofScreenIndexes]);
+  const galleryScreens = allScreens.filter((_, index) => !featuredScreenIndexes.has(index));
+  const coverWidth = ("width" in coverScreen && coverScreen.width) || 1440;
+  const coverHeight = ("height" in coverScreen && coverScreen.height) || 1000;
   const siteUrl = getSiteUrl();
   const caseStudyUrl = getAbsoluteUrl(`/portfolio/${project.slug}`);
   const structuredData = {
@@ -104,92 +103,174 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   };
 
   return (
-    <main className="case-study" data-project={project.slug} style={projectToneStyle(project.slug)}>
+    <main className={`${styles.caseStudy} case-study`} data-project={project.slug}>
       <JsonLd id="case-study-structured-data" data={structuredData} />
 
-      <section
-        className={styles.hero}
-        data-case-section="hero"
-        data-header={projectTones[project.slug].light ? "dark" : undefined}
-        aria-labelledby="case-title"
-      >
-        <div className={`shell ${styles.heroGrid}`}>
-          <div>
+      <section className={styles.hero} data-case-section="hero" aria-labelledby="case-title">
+        <div className={styles.heroAtmosphere} aria-hidden="true" />
+
+        <div className={styles.heroInner}>
+          <div className={styles.heroTopline}>
             <Link className={styles.backLink} href="/portfolio">
-              All work
+              <span aria-hidden="true" className="cta-icon">
+                ←
+              </span>{" "}
+              Selected work
             </Link>
-            <h1 id="case-title" className="display-1">
-              {project.title}
-            </h1>
+            <p className={styles.heroIndex}>Case study · {project.number}</p>
           </div>
-          <div className={styles.heroSummary}>
-            <p className="lead">{project.summary}</p>
-            <p className="narrow">
-              {project.caseStudy.role}. {project.year}. {project.statusDetail}.
-            </p>
-            <div className={styles.heroLinks}>
-              <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
-                {project.externalLabel}
-                <span aria-hidden="true" className="cta-icon">
-                  <ArrowUpRightGlyph />
-                </span>
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              {comparison ? (
+
+          <div className={styles.heroLayout}>
+            <div className={styles.heroCopy}>
+              <p className={styles.heroEyebrow}>
+                {project.year} · {project.caseStudy.role}
+              </p>
+              <h1 id="case-title" className={styles.title}>
+                {project.title}
+              </h1>
+              <p className={styles.summary}>{project.summary}</p>
+              <div className={styles.heroActions}>
                 <a
-                  className="text-link"
-                  href={comparison.before.url}
+                  className={styles.primaryLink}
+                  href={project.url}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  View original
+                  {project.externalLabel}
                   <span aria-hidden="true" className="cta-icon">
                     <ArrowUpRightGlyph />
                   </span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
-              ) : null}
+                {comparison ? (
+                  <a
+                    className={styles.secondaryLink}
+                    href={comparison.before.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View original
+                    <span aria-hidden="true" className="cta-icon">
+                      <ArrowUpRightGlyph />
+                    </span>
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : null}
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section data-case-section="architecture" aria-labelledby="case-architecture-title">
-        <ProjectCrossSection project={project} eager />
-        <div className={styles.architectureNote}>
-          <div className={`shell ${styles.split}`}>
-            <h2 id="case-architecture-title" className="display-3">
-              {project.caseStudy.architecture.headline}
-            </h2>
-            <p>{project.caseStudy.architecture.summary}</p>
+            <figure className={styles.heroProof}>
+              <div className={styles.heroMedia}>
+                <Image
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={coverWidth}
+                  height={coverHeight}
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 767px) 100vw, (max-width: 1199px) 62vw, 900px"
+                />
+              </div>
+            </figure>
           </div>
         </div>
+
+        <dl className={styles.facts} aria-label="Project details">
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year}</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>{project.caseStudy.role}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{project.caseStudy.system}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{project.statusDetail}</dd>
+          </div>
+        </dl>
       </section>
 
       <section
-        className={styles.story}
-        data-case-section="story"
-        aria-labelledby="case-story-title"
+        className={styles.proof}
+        data-case-section="proof"
+        aria-labelledby="case-proof-title"
       >
-        <div className="shell">
-          <h2 id="case-story-title" className={`display-2 ${styles.storyTitle}`}>
-            {project.caseStudy.headline}
-          </h2>
-          <div className={`${styles.split} ${styles.storyCopy}`}>
-            <p className="lead">{project.caseStudy.overview}</p>
-            <p>{project.caseStudy.detail}</p>
+        <div className={styles.sectionShell}>
+          <Reveal className={styles.proofHeading}>
+            <p className={styles.sectionLabel}>Selected views</p>
+            <div>
+              <h2 id="case-proof-title">The work, before the process.</h2>
+              <p>
+                Two representative views establish the range before the case study moves into the
+                decisions behind them.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className={styles.proofGrid}>
+            {proofScreens.map(({ screen, screenIndex }, index) => {
+              const width = ("width" in screen && screen.width) || 1440;
+              const height = ("height" in screen && screen.height) || 1000;
+
+              return (
+                <Reveal className={styles.proofItem} delay={index * 70} key={screen.image}>
+                  <figure>
+                    <div className={styles.proofMedia}>
+                      <Image
+                        src={screen.image}
+                        alt={screen.alt}
+                        width={width}
+                        height={height}
+                        sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1199px) calc(50vw - 2.75rem), 680px"
+                      />
+                    </div>
+                    <figcaption>
+                      <span aria-hidden="true">{String(screenIndex + 1).padStart(2, "0")}</span>
+                      <div>
+                        <h3>{screen.title}</h3>
+                        <p>{screen.caption}</p>
+                      </div>
+                    </figcaption>
+                  </figure>
+                </Reveal>
+              );
+            })}
           </div>
-          <ul
-            className={`${styles.reasons} ${decisions ? "case-decisions-section" : ""}`}
-            aria-label={decisions ? "Decisions" : "Constraints and response"}
-          >
-            {reasons.map((reason) => (
-              <li className={decisions ? "case-decision" : undefined} key={reason.title}>
-                <h3 className="display-4">{reason.title}</h3>
-                <p>{reason.body}</p>
-              </li>
-            ))}
-          </ul>
+
+          {responsiveProof ? (
+            <div className={styles.responsiveProof}>
+              <Reveal className={styles.responsiveProofCopy}>
+                <p className={styles.sectionLabel}>Responsive proof</p>
+                <h3>{responsiveProof.headline}</h3>
+                <p>{responsiveProof.summary}</p>
+              </Reveal>
+
+              <div className={styles.mobileProofGrid}>
+                {responsiveProof.screens.map((screen, index) => (
+                  <Reveal className={styles.mobileProofItem} delay={index * 60} key={screen.image}>
+                    <figure>
+                      <Image
+                        src={screen.image}
+                        alt={screen.alt}
+                        width={screen.width}
+                        height={screen.height}
+                        sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1199px) 30vw, 280px"
+                      />
+                      <figcaption>
+                        <strong>{screen.title}</strong>
+                        <span>{screen.caption}</span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -198,67 +279,89 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           className={`${styles.comparison} case-comparison-section`}
           aria-labelledby="case-comparison-title"
         >
-          <div className="shell">
-            <div className={styles.split}>
-              <h2 id="case-comparison-title" className="display-2">
-                {comparison.headline}
-              </h2>
-              <p>{comparison.summary}</p>
-            </div>
-            <figure className={styles.comparisonStage}>
-              <BeforeAfterSlider
-                before={{ src: comparison.before.image, label: comparison.before.label }}
-                after={{ src: comparison.after.image, label: comparison.after.label }}
-                ariaLabel={`${comparison.before.alt}. Compared with ${comparison.after.alt}.`}
-              />
-              <figcaption className={`narrow ${styles.comparisonCaption}`}>
-                {[comparison.before, comparison.after].map((state) => (
-                  <p key={state.label}>
-                    <a href={state.url} target="_blank" rel="noreferrer">
-                      {state.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                    <br />
-                    {state.technology}
-                  </p>
-                ))}
-              </figcaption>
-            </figure>
+          <div className={styles.sectionShell}>
+            <Reveal className={styles.sectionHeading}>
+              <p className={styles.sectionLabel}>Before / after</p>
+              <div>
+                <h2 id="case-comparison-title">{comparison.headline}</h2>
+                <p>{comparison.summary}</p>
+              </div>
+            </Reveal>
+
+            <Reveal className={`${styles.comparisonStage} case-comparison-stage`}>
+              <figure>
+                <BeforeAfterSlider
+                  before={{ src: comparison.before.image, label: comparison.before.label }}
+                  after={{ src: comparison.after.image, label: comparison.after.label }}
+                  ariaLabel={`${comparison.before.alt}. Compared with ${comparison.after.alt}.`}
+                />
+                <figcaption className={styles.comparisonCaption}>
+                  <p className={styles.comparisonNote}>Drag to compare the same viewport.</p>
+                  <div>
+                    {[comparison.before, comparison.after].map((state) => (
+                      <a href={state.url} target="_blank" rel="noreferrer" key={state.label}>
+                        <span>{state.label}</span>
+                        <strong className={styles.comparisonTechnology}>{state.technology}</strong>
+                        <i className={`${styles.comparisonArrow} cta-icon`} aria-hidden="true">
+                          <ArrowUpRightGlyph />
+                        </i>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ))}
+                  </div>
+                </figcaption>
+              </figure>
+            </Reveal>
           </div>
         </section>
       ) : null}
 
       <section
-        className={styles.screens}
-        data-case-section="screens"
-        aria-labelledby="case-gallery-title"
+        className={styles.story}
+        data-case-section="story"
+        aria-labelledby="case-story-title"
       >
-        <div className="shell">
-          <h2 id="case-gallery-title" className="display-2">
-            The system, seen in practice.
-          </h2>
-          <CaseStudyGallery screens={galleryScreens} />
-
-          {responsiveProof ? (
-            <div className={styles.responsive}>
-              <div>
-                <h3 className="display-3">{responsiveProof.headline}</h3>
-                <p>{responsiveProof.summary}</p>
+        <div className={styles.sectionShell}>
+          <Reveal className={styles.storyIntro}>
+            <p className={styles.sectionLabel}>Project story</p>
+            <div>
+              <h2 id="case-story-title">{project.caseStudy.headline}</h2>
+              <div className={styles.storySummary}>
+                <p className={styles.storyLead}>{project.caseStudy.overview}</p>
+                <p className={styles.storyDetail}>{project.caseStudy.detail}</p>
               </div>
-              <ul>
-                {responsiveProof.screens.map((screen) => (
-                  <li key={screen.image}>
-                    <Image
-                      src={screen.image}
-                      alt={screen.alt}
-                      width={screen.width}
-                      height={screen.height}
-                      sizes="(max-width: 767px) 70vw, 280px"
-                    />
-                    <p className="narrow">{screen.title}</p>
-                  </li>
+            </div>
+          </Reveal>
+
+          <div className={styles.storyChapters}>
+            {project.caseStudy.story.map((chapter, index) => (
+              <Reveal className={styles.storyChapter} delay={index * 70} key={chapter.title}>
+                <p className={styles.chapterNumber}>{String(index + 1).padStart(2, "0")}</p>
+                <span className={styles.chapterLabel}>{chapter.label}</span>
+                <h3>{chapter.title}</h3>
+                <p className={styles.chapterBody}>{chapter.body}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          {decisions ? (
+            <div className={`${styles.decisions} case-decisions-section`}>
+              <p className={styles.sectionLabel}>Decisions</p>
+              <div className={styles.decisionsGrid}>
+                {decisions.map((decision, index) => (
+                  <Reveal
+                    className={`${styles.decision} case-decision`}
+                    delay={index * 60}
+                    key={decision.title}
+                  >
+                    <span className={styles.decisionNumber} aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{decision.title}</h3>
+                    <p className={styles.decisionBody}>{decision.body}</p>
+                  </Reveal>
                 ))}
-              </ul>
+              </div>
             </div>
           ) : null}
         </div>
@@ -269,21 +372,26 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         data-case-section="build"
         aria-labelledby="case-build-title"
       >
-        <div className="shell">
-          <div className={styles.split}>
-            <h2 id="case-build-title" className="display-2">
-              {project.caseStudy.technologyStack.headline}
-            </h2>
-            <p>{project.caseStudy.technologyStack.summary}</p>
-          </div>
-          <div className={styles.buildGrid}>
+        <div className={styles.sectionShell}>
+          <Reveal className={styles.buildHeading}>
+            <p className={styles.sectionLabel}>The build</p>
             <div>
-              <h3 className="display-4">What I owned</h3>
-              <ul className={styles.owned}>
-                {project.caseStudy.contributions.map((contribution) => (
-                  <li key={contribution}>{contribution}</li>
+              <h2 id="case-build-title">{project.caseStudy.technologyStack.headline}</h2>
+              <p>{project.caseStudy.technologyStack.summary}</p>
+            </div>
+          </Reveal>
+
+          <div className={styles.buildGrid}>
+            <div className={styles.contributions}>
+              <h3>What I owned</h3>
+              <ol>
+                {project.caseStudy.contributions.map((contribution, index) => (
+                  <li key={contribution}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <p>{contribution}</p>
+                  </li>
                 ))}
-              </ul>
+              </ol>
             </div>
             <TechnologyStack stack={project.caseStudy.technologyStack} />
           </div>
@@ -291,33 +399,83 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       </section>
 
       <section
-        className={styles.closing}
-        data-case-section="closing"
-        aria-labelledby="next-case"
-        style={projectToneStyle(nextProject.slug)}
+        className={styles.architecture}
+        data-case-section="architecture"
+        aria-labelledby="case-architecture-title"
       >
-        <Link
-          className={styles.nextLink}
-          data-next-project={nextProject.slug}
-          href={`/portfolio/${nextProject.slug}`}
-        >
-          <div className={styles.nextCopy}>
-            <p>Next case study</p>
-            <h2 id="next-case" className="display-2">
-              {nextProject.title}
-            </h2>
-          </div>
-          <div className={styles.nextMedia} aria-hidden="true">
-            <Image src={nextProject.image} alt="" fill sizes="(max-width: 767px) 100vw, 60vw" />
-          </div>
-        </Link>
-        <div className={styles.discuss}>
-          <div className={`shell ${styles.discussInner}`}>
-            <p className="display-3">Working on something similar?</p>
-            <Link className="button" href="/contact">
-              Tell me about it
+        <div className={styles.sectionShell}>
+          <Reveal className={styles.architectureHeading}>
+            <p className={styles.sectionLabel}>System architecture</p>
+            <div>
+              <h2 id="case-architecture-title">{project.caseStudy.architecture.headline}</h2>
+              <p>{project.caseStudy.architecture.summary}</p>
+            </div>
+          </Reveal>
+
+          <Reveal className={styles.architectureMap}>
+            <ol>
+              {project.caseStudy.architecture.items.map((item, index) => (
+                <li key={item.label}>
+                  <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <strong>{item.label}</strong>
+                    <p>{item.value}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      <section
+        className={styles.gallerySection}
+        data-case-section="screens"
+        aria-labelledby="case-gallery-title"
+      >
+        <div className={styles.sectionShell}>
+          <Reveal className={styles.galleryHeading}>
+            <p className={styles.sectionLabel}>Selected screens</p>
+            <div>
+              <h2 id="case-gallery-title">The system, seen in practice.</h2>
+              <p>Readable views of the site and the system behind it.</p>
+            </div>
+          </Reveal>
+
+          <CaseStudyGallery screens={galleryScreens} />
+        </div>
+      </section>
+
+      <section className={styles.closing} data-case-section="closing" aria-labelledby="next-case">
+        <div className={styles.closingInner}>
+          <div className={styles.closingStatus}>
+            <p className={styles.sectionLabel}>Current status</p>
+            <strong className={styles.closingStatusTitle}>{project.statusDetail}</strong>
+            <p>{project.caseStudy.statusCopy}</p>
+            <Link href="/contact">
+              Discuss a similar project
+              <span aria-hidden="true" className="cta-icon">
+                <ArrowUpRightGlyph />
+              </span>
             </Link>
           </div>
+
+          <Link
+            className={styles.nextLink}
+            data-next-project={nextProject.slug}
+            href={`/portfolio/${nextProject.slug}`}
+          >
+            <div className={styles.nextCopy}>
+              <span className={styles.nextLabel}>Next case study</span>
+              <h2 id="next-case">{nextProject.title}</h2>
+            </div>
+            <div className={styles.nextMedia} aria-hidden="true">
+              <Image src={nextProject.image} alt="" fill sizes="(max-width: 767px) 100vw, 32vw" />
+            </div>
+            <i className={`${styles.nextArrow} cta-icon`} aria-hidden="true">
+              <ArrowUpRightGlyph />
+            </i>
+          </Link>
         </div>
       </section>
     </main>

@@ -30,29 +30,38 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-[100svh] content-end bg-[linear-gradient(var(--sky),var(--plum)_70%,var(--soil-1)_70%)] pt-32 pb-16">
-      <div className="shell">
-        <h1 className="display-1">Nothing out here.</h1>
-        <p className="lead mt-5 max-w-xl">
-          This address doesn’t match a page. Start with the work or the services instead.
+    <main className="grid min-h-[100svh] place-items-center bg-[var(--ink)] px-5 text-stone-100">
+      <div className="w-full max-w-4xl py-32 text-center">
+        <p className="text-[0.66rem] tracking-[0.2em] text-[var(--accent)] uppercase">
+          404 · Off the map
         </p>
-        <nav className="mt-6 flex flex-wrap gap-x-7" aria-label="404 recovery links">
-          <Link className="text-link" href="/">
+        <h1 className="mt-6 font-[family-name:var(--font-display)] text-[clamp(4rem,12vw,10rem)] leading-none">
+          Nothing here.
+        </h1>
+        <p className="mx-auto mt-8 max-w-2xl text-sm leading-7 text-stone-400">
+          The requested address does not match a page on Carter Steinhoff&apos;s portfolio. Start
+          with the work or service catalog, or use the machine-readable indexes to recover.
+        </p>
+        <nav
+          className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-x-7 gap-y-4 border-t border-white/15 pt-7 text-sm"
+          aria-label="404 recovery links"
+        >
+          <Link className="underline decoration-white/25 underline-offset-8" href="/">
             Home
           </Link>
-          <Link className="text-link" href="/portfolio">
+          <Link className="underline decoration-white/25 underline-offset-8" href="/portfolio">
             Portfolio
           </Link>
-          <Link className="text-link" href="/services">
+          <Link className="underline decoration-white/25 underline-offset-8" href="/services">
             Services
           </Link>
-          <Link className="text-link" href="/contact">
+          <Link className="underline decoration-white/25 underline-offset-8" href="/contact">
             Contact
           </Link>
-          <a className="text-link" href="/sitemap.xml">
+          <a className="underline decoration-white/25 underline-offset-8" href="/sitemap.xml">
             Sitemap
           </a>
-          <a className="text-link" href="/llms.txt">
+          <a className="underline decoration-white/25 underline-offset-8" href="/llms.txt">
             Agent guide
           </a>
         </nav>

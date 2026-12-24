@@ -28,12 +28,15 @@ export function ServiceLedger({ services }: ServiceLedgerProps) {
               <button
                 id={triggerId}
                 type="button"
-                className={`shell ${styles.serviceTrigger}`}
+                className={styles.serviceTrigger}
                 aria-expanded={isActive}
                 aria-controls={panelId}
                 onClick={() => setActiveServiceId(isActive ? null : service.id)}
               >
-                <span className={`display-2 ${styles.serviceTitle}`}>{service.title}</span>
+                <span className={styles.serviceNumber} aria-hidden="true">
+                  {service.number}
+                </span>
+                <span className={styles.serviceTitle}>{service.title}</span>
                 <span className={styles.serviceIcon} aria-hidden="true">
                   <span />
                   <span />
@@ -48,8 +51,8 @@ export function ServiceLedger({ services }: ServiceLedgerProps) {
               className={`${styles.servicePanel} ${isActive ? styles.servicePanelOpen : ""}`}
             >
               <div className={styles.servicePanelClip}>
-                <div className={`shell ${styles.servicePanelInner}`}>
-                  <p className="lead">{service.summary}</p>
+                <div className={styles.servicePanelInner}>
+                  <p>{service.summary}</p>
                   <span className="sr-only">Services include</span>
                   <ul aria-label={`${service.title} services include`}>
                     {service.includes.map((item) => (
