@@ -27,7 +27,7 @@ export const homeContent = {
     {
       slug: "provepharm",
       summary:
-        "Provepharm’s editors kept working in WordPress while Kevin Lopez and I built the public site around it, covering products, news, and required safety information. This was their former site.",
+        "Provepharm’s editors kept working in WordPress while I built the public site around it, covering products, news, and required safety information. This was their former site.",
     },
   ],
 } as const;
