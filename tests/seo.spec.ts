@@ -11,7 +11,7 @@ test("homepage h1 identifies Carter and keeps spaces between its visual lines", 
   await page.goto("/");
 
   expect(await page.locator("h1").textContent()).toBe(
-    "Carter Steinhoff. Products from interface to infrastructure.",
+    "Carter Steinhoff. I design and build websites and web apps, start to finish.",
   );
 });
 

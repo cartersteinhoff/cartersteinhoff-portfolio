@@ -192,10 +192,12 @@ export function SiteHeader() {
           <span className="mobile-home-mark grid size-9 place-items-center rounded-full border-0 transition-colors group-hover:bg-[var(--accent)] group-hover:text-black sm:border sm:border-white/35 sm:group-hover:border-[var(--accent)]">
             CS
           </span>
-          <span className="hidden sm:block">Carter Steinhoff</span>
+          <span className="hidden text-base font-medium tracking-normal normal-case sm:block">
+            Carter Steinhoff
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 rounded-full border border-white/15 bg-black/20 px-6 py-3 text-[0.66rem] font-semibold tracking-[0.16em] text-stone-100 uppercase backdrop-blur-xl md:flex lg:gap-8 lg:tracking-[0.18em]">
+        <nav className="hidden items-center gap-6 rounded-full border border-white/15 bg-black/20 px-6 py-3 text-base font-medium text-stone-100 backdrop-blur-xl md:flex lg:gap-8">
           {links.map((link) => {
             const isActive = isActivePath(pathname, link.href);
 

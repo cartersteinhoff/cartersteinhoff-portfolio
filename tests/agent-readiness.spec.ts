@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { portfolioProjects, site } from "../src/data/site";
+import { portfolioProjects, site, upwork } from "../src/data/site";
 
 const PAGE_ROUTES = [
   "/",
@@ -68,7 +68,7 @@ test("homepage raw HTML has a branded h1 and specific server-rendered work proof
     .trim();
   const mainText = serverRenderedMainText(html);
   const proofHtml =
-    html.match(/<section\b[^>]*data-home-proof[^>]*>([\s\S]*?)<\/section>/iu)?.[1] ?? "";
+    html.match(/<section\b[^>]*data-home-work[^>]*>([\s\S]*?)<\/section>/iu)?.[1] ?? "";
   const proofText = proofHtml
     .replace(/<(?:script|style|template)\b[^>]*>[\s\S]*?<\/(?:script|style|template)>/giu, " ")
     .replace(/<[^>]+>/gu, " ")
@@ -79,15 +79,18 @@ test("homepage raw HTML has a branded h1 and specific server-rendered work proof
 
   expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toContain("text/html");
-  expect(h1Text).toBe("Carter Steinhoff. Products from interface to infrastructure.");
+  expect(h1Text).toBe(
+    "Carter Steinhoff. I design and build websites and web apps, start to finish.",
+  );
   expect(proofHtml, "homepage work proof should be server rendered").not.toBe("");
 
   for (const text of [
-    "Selected work",
+    "Recent work",
     "RetailBoss",
     "Pay It Forward Card Shows",
+    "Validated Web Studio",
     "Provepharm",
-    "View all case studies",
+    "See all",
   ]) {
     expect(proofText).toContain(text);
   }
@@ -95,13 +98,19 @@ test("homepage raw HTML has a branded h1 and specific server-rendered work proof
   for (const href of [
     "/portfolio/retailboss",
     "/portfolio/pay-it-forward-card-shows",
+    "/portfolio/validated-web-studio",
     "/portfolio/provepharm",
     "/portfolio",
   ]) {
     expect(proofHtml).toContain(`href="${href}"`);
   }
 
-  expect(mainText).toContain("Selected work");
+  expect(mainText).toContain("Recent work");
+  // Client proof and a way to get in touch belong on the homepage itself.
+  expect(mainText).toContain(`${upwork.jobSuccess} job success`);
+  expect(mainText).toContain(upwork.testimonials[0].quote.replace(/'/gu, "’"));
+  expect(html).toContain('href="/contact"');
+  expect(mainText).not.toContain("Placeholder");
 });
 
 test("every canonical page negotiates a route-specific Markdown representation", async ({

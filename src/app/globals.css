@@ -400,7 +400,6 @@ button:focus-visible .cta-icon {
     linear-gradient(180deg, rgba(5, 6, 6, 0.62) 0%, transparent 24%);
 }
 
-.hero-kicker,
 .hero-title,
 .hero-bottom {
   animation: hero-copy-in 1s cubic-bezier(0.2, 0.75, 0.25, 1) both;
@@ -418,7 +417,6 @@ button:focus-visible .cta-icon {
   .hero-scene-moonrise,
   .hero-scene-desk,
   .hero-light-shift,
-  .hero-kicker,
   .hero-title,
   .hero-bottom {
     animation: none;
@@ -428,37 +426,6 @@ button:focus-visible .cta-icon {
 
 .hero-title {
   animation-delay: 100ms;
-}
-
-.home-hero-title {
-  max-width: 45rem;
-  font-family: var(--font-display-stack);
-  font-size: clamp(4rem, 7.8vw, 7.5rem);
-  font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: -0.047em;
-  color: #f5f0e7;
-  overflow-wrap: anywhere;
-}
-
-.home-hero-title span {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-}
-
-.home-hero-title em {
-  color: #ec7128;
-  font-style: italic;
-  font-weight: inherit;
-}
-
-.home-hero-summary {
-  max-width: 34rem;
-  margin: 0;
-  color: rgba(242, 236, 228, 0.76);
-  font-size: var(--text-small);
-  line-height: 1.65;
 }
 
 .hero-bottom {
@@ -2425,10 +2392,6 @@ button:focus-visible .cta-icon {
     border-color: var(--accent);
   }
 
-  .home-hero-title {
-    font-size: clamp(3.2rem, 11vw, 5rem);
-  }
-
   .page-title {
     font-size: clamp(2.9rem, 11.7vw, 4.2rem);
   }
@@ -2437,11 +2400,6 @@ button:focus-visible .cta-icon {
   .page-kicker,
   .section-label {
     letter-spacing: 0.1em;
-  }
-
-  .footer-link {
-    font-size: 0.7rem;
-    min-height: 2.5rem;
   }
 
   .contact-page-details {
