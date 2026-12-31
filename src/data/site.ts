@@ -179,11 +179,11 @@ export const portfolioProjects = [
     seoDescription:
       "RetailBoss case study: a custom WordPress publishing platform with purpose-built plugins for editorial, research, jobs, events, and brands.",
     description:
-      "I designed and developed RetailBoss end to end in WordPress, including its editorial experience, custom plugins, brand and research tools, jobs, events, and the systems supporting publication.",
+      "I designed and developed RetailBoss in WordPress, including its editorial experience, custom plugins, brand and research tools, jobs, events, and the systems supporting publication.",
     services: ["Web design", "WordPress", "Custom plugins", "Platform systems"],
-    image: "/images/retailboss-project.webp",
+    image: "/images/retailboss-project-v2.webp",
     imageAlt:
-      "RetailBoss homepage showing featured retail stories, jobs, events, and brand coverage",
+      "RetailBoss homepage with a retail stock tracker, The Daily Brief, a featured Guerlain story, and a Retail Intelligence panel",
     caseStudy: {
       role: "Design, development & platform systems",
       system: "WordPress · Custom plugins · Editorial backend",
@@ -201,7 +201,7 @@ export const portfolioProjects = [
         {
           label: "Product expansion",
           title: "Every new destination adds structure without adding another CMS.",
-          body: "Each content product needs focused fields, archives, and discovery paths. Shared navigation and backend conventions keep the publication recognizable while editors continue working inside one WordPress environment.",
+          body: "Each content product needs focused fields, archives, and discovery paths. Shared navigation and backend conventions keep the publication recognizable as reports, reader accounts, and market data join the same WordPress environment.",
         },
         {
           label: "Response",
@@ -238,7 +238,7 @@ export const portfolioProjects = [
         "Responsive frontend, technical SEO, deployment, and production stewardship",
       ],
       statusCopy:
-        "Available in production today; the live experience reflects the system shown throughout this case study.",
+        "Live in production; these screens were captured from the public site in December 2026.",
       architecture: {
         headline: "A custom WordPress publishing architecture.",
         summary:
@@ -269,23 +269,23 @@ export const portfolioProjects = [
           "Current mobile captures show the editorial front page, events calendar, and ranking filters adapting without collapsing the interface into thumbnails.",
         screens: [
           {
-            image: "/images/retailboss-home-mobile.webp",
+            image: "/images/retailboss-home-mobile-v2.webp",
             title: "Editorial front page",
-            caption: "The live publishing hierarchy remains readable in a narrow viewport.",
-            alt: "RetailBoss mobile homepage with navigation, subscription banner, featured store image, and featured story",
+            caption: "The stock tracker, navigation, and lead story stack into one column.",
+            alt: "RetailBoss mobile homepage with a stock tracker, navigation, subscription banner, and featured Guerlain story",
             width: 1082,
             height: 2202,
           },
           {
-            image: "/images/retailboss-events-mobile.webp",
+            image: "/images/retailboss-events-mobile-v2.webp",
             title: "Events calendar",
-            caption: "Event discovery keeps its editorial hierarchy and full-width reading flow.",
-            alt: "RetailBoss mobile events page with navigation, calendar heading, description, and event imagery",
+            caption: "Upcoming and past events split into two full-width tabs.",
+            alt: "RetailBoss mobile events page with the calendar heading, description, and upcoming and past event tabs",
             width: 1082,
             height: 2202,
           },
           {
-            image: "/images/retailboss-rankings-mobile.webp",
+            image: "/images/retailboss-rankings-mobile-v2.webp",
             title: "Ranking filters",
             caption: "Search and filters become touch-sized controls before the ranking entries.",
             alt: "RetailBoss mobile rankings page with navigation, search, topic, year, and metric filters above a ranking entry",
@@ -296,52 +296,241 @@ export const portfolioProjects = [
       } satisfies ProjectResponsiveProof,
       screens: [
         {
-          image: "/images/retailboss-project.webp",
+          image: "/images/retailboss-project-v2.webp",
           title: "Editorial homepage",
           caption:
-            "Current stories, brand intelligence, jobs, and events share one publishing surface.",
-          alt: "RetailBoss editorial homepage with featured story, retail jobs, events, and article grid",
+            "The Daily Brief, lead story, and Retail Intelligence panel share the opening view.",
+          alt: "RetailBoss homepage with The Daily Brief beside a featured Guerlain story and a Retail Intelligence panel",
         },
         {
-          image: "/images/retailboss-jobs.webp",
+          image: "/images/retailboss-jobs-v2.webp",
           title: "Retail jobs",
-          caption:
-            "A custom jobs destination connects filters, role details, structured data, and application paths.",
-          alt: "RetailBoss jobs page showing current roles and job filters",
+          caption: "Readers filter open roles by brand, location, workplace, and employment type.",
+          alt: "RetailBoss Retail Jobs page with search filters above featured employers including Chanel and Dior",
         },
         {
-          image: "/images/retailboss-events.webp",
+          image: "/images/retailboss-events-v2.webp",
           title: "Industry events",
           caption:
             "A structured calendar turns conferences, trade shows, and industry gatherings into a useful planning tool.",
-          alt: "RetailBoss events directory showing upcoming retail conferences and trade shows",
+          alt: "RetailBoss Upcoming Retail Events calendar with filters above pop-ups from Ralph Lauren, Chanel, and Guerlain",
         },
         {
-          image: "/images/retailboss-reports.webp",
+          image: "/images/retailboss-reports-v2.webp",
           title: "Reports library",
           caption:
-            "Search, topic filters, and report briefs extend the newsroom into long-form market intelligence.",
-          alt: "RetailBoss Reports page with search and filters above three illustrated market-intelligence reports",
+            "Report types and visual covers extend the newsroom into long-form market intelligence.",
+          alt: "RetailBoss reports library with report-type tabs above Pantone, Dior, and Chanel color reports",
         },
         {
-          image: "/images/retailboss-brands.webp",
+          image: "/images/retailboss-brands-v2.webp",
           title: "Brand directory",
           caption:
             "An alphabetized directory gives structured brand records a direct discovery path.",
-          alt: "RetailBoss All brands directory with search, type and access filters, alphabet navigation, and brand entries",
+          alt: "RetailBoss All brands directory with search, type, sector, and country filters, alphabet navigation, and brand entries",
         },
         {
-          image: "/images/retailboss-rankings.webp",
+          image: "/images/retailboss-rankings-v2.webp",
           title: "All rankings",
           caption:
             "Filters and equal-format entries turn recurring market data into a browsable intelligence product.",
-          alt: "RetailBoss All rankings page with category and access filters above retail ranking cards",
+          alt: "RetailBoss All rankings page with topic, year, and metric filters above four ranking cards",
         },
       ],
     },
   },
   {
     number: "02",
+    slug: "footwear-magazine",
+    year: "2026",
+    title: "Footwear Magazine",
+    url: "https://footwearmagazine.com/",
+    domain: "footwearmagazine.com",
+    platform: "Next.js · Neon Postgres · Vercel",
+    shortPlatform: "Next.js · Neon",
+    externalLabel: "Live site",
+    status: "Live",
+    statusDetail: "Live and in production",
+    summary: "A footwear newsroom with a release calendar, brand directory, and sizing tools.",
+    seoDescription:
+      "Footwear Magazine case study: a Next.js and Neon Postgres publication with a release calendar, brand directory, size converters, and on-demand publishing.",
+    description:
+      "I designed and developed Footwear Magazine in Next.js, moving the publication off WordPress and building its Postgres publishing system, release calendar, brand directory, video hub, and shoe-size tools.",
+    services: ["Web design", "Next.js", "Publishing systems", "Technical SEO"],
+    image: "/images/footwear-magazine-project.webp",
+    imageAlt:
+      "Footwear Magazine homepage with a black masthead, red news ticker, featured Reebok sneaker story, and a grid of the latest stories",
+    caseStudy: {
+      role: "Design, full-stack development & publishing systems",
+      system: "Next.js 16 · React 19 · Neon Postgres · Vercel Blob",
+      headline: "A footwear newsroom where every story also feeds a reference.",
+      overview:
+        "I designed and built Footwear Magazine as a Next.js publication for daily news, reviews, and campaign films, alongside tools readers return to: a release calendar, a brand directory, and shoe-size converters. The work included moving the existing publication off WordPress.",
+      detail:
+        "The challenge was keeping a large archive fast and correct while the newsroom publishes daily. One new story can change the homepage, a brand profile, search, and the feeds without a deployment.",
+      story: [
+        {
+          label: "Readers",
+          title: "Some readers want the news. Others want an answer.",
+          body: "A visitor may arrive for today’s story, a launch date in their market, everything on one brand, or a size conversion. The site gives each question its own destination and links them back to the reporting.",
+        },
+        {
+          label: "Migration",
+          title: "The archive had to move without losing its addresses.",
+          body: "Years of WordPress articles moved into structured Postgres records. Legacy routes are mapped to their new destinations and checked by script, so established links keep reaching the right story.",
+        },
+        {
+          label: "Publishing",
+          title: "Editors publish stories without waiting for deployments.",
+          body: "Drafts, revisions, and published stories live in the database. Publishing refreshes the affected pages directly, which keeps the public site prerendered while the newsroom works at its own pace.",
+        },
+      ] satisfies ProjectStory,
+      technologyStack: {
+        headline: "A publishing stack without an off-the-shelf CMS.",
+        summary:
+          "Next.js renders the publication from Postgres, Vercel stores and delivers its media, and typed validation sits between editorial data and every public page.",
+        groups: [
+          {
+            label: "Experience",
+            technologies: [
+              { id: "nextjs", role: "Prerendered stories, archives, and reader tools" },
+              { id: "react", role: "Server-first editorial components" },
+              { id: "typescript", role: "Typed article, release, and brand models" },
+              { id: "tailwind", role: "Responsive editorial design system" },
+            ],
+          },
+          {
+            label: "Publishing & delivery",
+            technologies: [
+              { id: "neon", role: "Managed PostgreSQL for stories, revisions, and releases" },
+              { id: "vercel", role: "Hosting, media storage, and scheduled refreshes" },
+            ],
+          },
+        ],
+      } satisfies TechnologyStackData,
+      contributions: [
+        "Responsive editorial design and Next.js development",
+        "WordPress migration, legacy redirects, and technical SEO",
+        "Postgres publishing system with drafts, revisions, and on-demand page refreshes",
+        "Release calendar, brand directory, and shoe-size converters",
+      ],
+      statusCopy:
+        "Live in production; these screens were captured from the public site in December 2026.",
+      decisions: [
+        {
+          title: "Pages rebuild when a story changes, not on a timer",
+          body: "Short timers rebuilt pages that had not changed. Each publish now queues a refresh for the affected story and lists, with a daily pass as the safety net.",
+        },
+        {
+          title: "A release date is never inferred",
+          body: "Exact days, release windows, and unannounced dates are stored separately. A launch is marked confirmed only with an exact day, and an article’s publication date never stands in for one.",
+        },
+        {
+          title: "Brand pages assemble themselves",
+          body: "A new story joins a brand profile when its tag or title matches a reviewed name or alias. Ambiguous names such as On follow stricter rules, and excerpts are ignored to avoid passing mentions.",
+        },
+        {
+          title: "Writers can draft. Editors publish.",
+          body: "Writers can save drafts from their own AI apps through a private connection. It reaches only their own work and cannot publish, so an editor still decides what goes live.",
+        },
+      ] satisfies readonly ProjectDecision[],
+      architecture: {
+        headline: "One database behind every public page.",
+        summary:
+          "Articles and releases are validated on the server, rendered ahead of time, and refreshed when the newsroom publishes, so readers and editors work from the same records.",
+        items: [
+          {
+            label: "Experience",
+            value: "Next.js App Router with prerendered stories, archives, and tools",
+          },
+          {
+            label: "Content",
+            value: "Revisioned articles and a separate release calendar in Neon Postgres",
+          },
+          {
+            label: "Publishing",
+            value: "A database refresh queue that updates affected pages after each publish",
+          },
+          {
+            label: "Media & delivery",
+            value: "Vercel Blob images, optimized delivery, feeds, and sitemaps",
+          },
+        ],
+      } satisfies ProjectArchitecture,
+      proofScreenIndexes: [1, 2] satisfies ProjectProofSelection,
+      responsiveProof: {
+        headline: "Reading and reference both work one-handed.",
+        summary:
+          "Current mobile captures show the front page, release filters, and size converter with full-width controls and readable type.",
+        screens: [
+          {
+            image: "/images/footwear-magazine-home-mobile.webp",
+            title: "Front page",
+            caption: "The lead story keeps its image, headline, and summary in the first view.",
+            alt: "Footwear Magazine mobile homepage with a featured Reebok sneaker story below the navigation",
+            width: 780,
+            height: 1588,
+          },
+          {
+            image: "/images/footwear-magazine-releases-mobile.webp",
+            title: "Release filters",
+            caption: "Brand, market, and month filters sit directly above the calendar.",
+            alt: "Footwear Magazine mobile release calendar with search, brand, market, and month filters above the first release",
+            width: 780,
+            height: 1588,
+          },
+          {
+            image: "/images/footwear-magazine-size-converter-mobile.webp",
+            title: "Size converter",
+            caption: "The answer appears directly under the control, above the full chart.",
+            alt: "Footwear Magazine mobile Nike size converter showing men's US 9 converted to women's US 10.5 above a conversion table",
+            width: 780,
+            height: 1588,
+          },
+        ],
+      } satisfies ProjectResponsiveProof,
+      screens: [
+        {
+          image: "/images/footwear-magazine-project.webp",
+          title: "Front page",
+          caption: "A five-story lead slider sits beside a running column of the latest coverage.",
+          alt: "Footwear Magazine homepage with a featured Reebok sneaker story beside four recent stories",
+        },
+        {
+          image: "/images/footwear-magazine-releases.webp",
+          title: "Release calendar",
+          caption: "Launches are filtered by brand, market, and month, each with its source.",
+          alt: "Footwear Magazine release calendar with filters above confirmed January 2027 sneaker releases",
+        },
+        {
+          image: "/images/footwear-magazine-brand.webp",
+          title: "Brand profile",
+          caption: "Collaborations, releases, and coverage gather on one page for each brand.",
+          alt: "Footwear Magazine Nike profile with a row of collaborators including LEGO, Hyperice, and Palace",
+        },
+        {
+          image: "/images/footwear-magazine-videos.webp",
+          title: "Campaign films",
+          caption: "Official brand films play alongside the stories that cover them.",
+          alt: "Footwear Magazine videos page with a featured Vans skate film and a list of more campaign films",
+        },
+        {
+          image: "/images/footwear-magazine-size-converter.webp",
+          title: "Size converter",
+          caption: "A direct answer comes first, followed by the complete conversion chart.",
+          alt: "Footwear Magazine Nike men's to women's size converter with a result and conversion table",
+        },
+        {
+          image: "/images/footwear-magazine-article.webp",
+          title: "Article",
+          caption: "A narrow reading column gives the headline, summary, and photography room.",
+          alt: "Footwear Magazine article about a KEEN, mita, and Herringbone shoe with headline, summary, and lead photograph",
+        },
+      ],
+    },
+  },
+  {
+    number: "03",
     slug: "pay-it-forward-card-shows",
     year: "2026",
     title: "Pay It Forward Card Shows",
@@ -509,7 +698,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "03",
+    number: "04",
     slug: "validated-web-studio",
     year: "2026",
     title: "Validated Web Studio",
@@ -639,7 +828,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "04",
+    number: "05",
     slug: "anne-newgarden",
     year: "2026",
     title: "Anne Newgarden",
@@ -820,7 +1009,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "05",
+    number: "06",
     slug: "cartersteinhoff",
     year: "2026",
     title: "Carter Steinhoff",
@@ -999,7 +1188,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "06",
+    number: "07",
     slug: "provepharm",
     year: "2024",
     title: "Provepharm",
@@ -1145,7 +1334,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "07",
+    number: "08",
     slug: "anne-ross",
     year: "2024",
     title: "Anne Ross Creative",

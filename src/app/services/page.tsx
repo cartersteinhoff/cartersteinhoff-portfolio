@@ -24,8 +24,8 @@ const proofStories = [
     eyebrow: "CMS, WordPress & technical SEO",
     headline: "Custom publishing, plugins, and search architecture.",
     copy: "RetailBoss connects editorial workflows, structured content, custom WordPress plugins, and technical SEO in one production platform.",
-    image: "/images/retailboss-research.webp",
-    alt: "RetailBoss research page with retail rankings, filters, and reports",
+    image: "/images/retailboss-rankings-v2.webp",
+    alt: "RetailBoss All rankings page with topic, year, and metric filters above four ranking cards",
   },
   {
     slug: "pay-it-forward-card-shows",
