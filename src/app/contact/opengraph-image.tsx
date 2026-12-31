@@ -9,6 +9,6 @@ export default async function ContactOpenGraphImage() {
     eyebrow: "Contact · Start anywhere",
     title: "Bring me the hard part.",
     subtitle: "Tell me what you’re thinking, even if it is still rough.",
-    titleSize: 128,
+    titleSize: 112,
   });
 }

@@ -2,6 +2,34 @@ export const homeContent = {
   heroTitle: "I design and build websites and web apps, start to finish.",
   heroSummary:
     "I’m Carter, a designer and developer in Phoenix. You work with one person from the first sketch to the live site.",
+  /* Played in order on the drive-in screen. `glow` is the light each site
+   * throws on the desert, taken from its dominant colour. */
+  heroSlides: [
+    {
+      slug: "pay-it-forward-card-shows",
+      label: "Card show dates and dealer tables",
+      image: "/images/drive-in-pay-it-forward.webp",
+      glow: "#a878ff",
+    },
+    {
+      slug: "footwear-magazine",
+      label: "Footwear news and release dates",
+      image: "/images/drive-in-footwear-magazine.webp",
+      glow: "#fff0e0",
+    },
+    {
+      slug: "retailboss",
+      label: "Retail news, jobs and research",
+      image: "/images/drive-in-retailboss.webp",
+      glow: "#ffc78a",
+    },
+    {
+      slug: "local-city-places",
+      label: "Local businesses and city stories",
+      image: "/images/drive-in-local-city-places.webp",
+      glow: "#8db8ff",
+    },
+  ],
   overviewTitle: "Carter Steinhoff designs the interface and builds what runs behind it.",
   overviewParagraphs: [
     "Based in Phoenix, Carter works across product and website design, full-stack application development, WordPress and custom CMS platforms, technical SEO, AI automation, and cloud architecture. The practice is intentionally end to end: product direction, interface design, application code, content systems, infrastructure, testing, and production delivery can be handled as one connected system.",

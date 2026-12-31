@@ -683,26 +683,54 @@ test("hero honours reduced motion", async ({ page }) => {
       return { animation: cs.animationName, opacity: Number(cs.opacity) };
     };
     return {
-      studio: read(".hero-scene-studio"),
-      moonrise: read(".hero-scene-moonrise"),
+      photo: read(".hero-photo"),
       title: read(".hero-title"),
     };
   });
 
-  // No looping crossfade...
-  expect(state.studio?.animation).toBe("none");
-  expect(state.moonrise?.animation).toBe("none");
-  // ...and what is left is a legible still, not a blank hero.
-  expect(state.studio?.opacity).toBe(1);
+  expect(state.photo?.animation).toBe("none");
+  expect(state.photo?.opacity).toBe(1);
   expect(state.title?.opacity).toBe(1);
 });
 
-test("only the first hero scene is high priority", async ({ page }) => {
+test("the drive-in screen rotates real projects and can be paused", async ({ page }) => {
   await page.goto("/");
-  const { proofImages, scenes } = await page.evaluate(() => ({
-    scenes: [...document.querySelectorAll<HTMLImageElement>(".hero-scene")].map((img) => ({
+  const screen = page.locator("[data-drive-in-screen]");
+  const link = screen.getByRole("link");
+  await expect(link).toHaveAttribute("href", "/portfolio/footwear-magazine");
+  await expect(link).toHaveAttribute("href", "/portfolio/retailboss");
+  await expect(link).toHaveAccessibleName("See how RetailBoss was built");
+
+  await screen.getByRole("button", { name: "Pause the project slideshow" }).click();
+  await expect(screen.getByRole("button", { name: "Play the project slideshow" })).toBeVisible();
+  const pausedOn = await link.getAttribute("href");
+  await page.waitForTimeout(3_000);
+  await expect(link).toHaveAttribute("href", pausedOn ?? "");
+});
+
+test("the drive-in screen stays still when reduced motion is requested", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
+  await page.goto("/");
+  const screen = page.locator("[data-drive-in-screen]");
+  await expect(screen.getByRole("button", { name: "Play the project slideshow" })).toBeVisible();
+  await page.clock.runFor(20_000);
+  await expect(screen.getByRole("link")).toHaveAttribute(
+    "href",
+    "/portfolio/pay-it-forward-card-shows",
+  );
+});
+
+test("the hero loads its scene, first project and portrait ahead of everything else", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const { proofImages, heroImages } = await page.evaluate(() => ({
+    heroImages: [...document.querySelectorAll<HTMLImageElement>(".home-hero img")].map((img) => ({
+      alt: img.alt,
       loading: img.loading,
       fetchPriority: img.getAttribute("fetchpriority"),
+      onScreen: Boolean(img.closest("[data-drive-in-screen]")),
     })),
     proofImages: [...document.querySelectorAll<HTMLImageElement>("[data-home-work] img")].map(
       (img) => ({
@@ -712,11 +740,20 @@ test("only the first hero scene is high priority", async ({ page }) => {
     ),
   }));
 
-  expect(scenes).toHaveLength(3);
-  expect(scenes[0].loading).not.toBe("lazy");
-  for (const scene of scenes.slice(1)) {
-    expect(scene.loading).toBe("lazy");
-    expect(scene.fetchPriority).toBe("low");
+  const [firstSlide, secondSlide, ...laterSlides] = heroImages.filter((image) => image.onScreen);
+  expect(firstSlide.loading).not.toBe("lazy");
+  expect(secondSlide.loading).not.toBe("lazy");
+  expect(laterSlides).toHaveLength(2);
+  for (const slide of laterSlides) {
+    expect(slide.loading).toBe("lazy");
+    expect(slide.fetchPriority).toBe("low");
+  }
+
+  const offScreen = heroImages.filter((image) => !image.onScreen);
+  expect(offScreen).toHaveLength(2);
+  expect(offScreen.map((image) => image.alt)).toContain("Carter Steinhoff");
+  for (const image of offScreen) {
+    expect(image.loading).not.toBe("lazy");
   }
 
   expect(proofImages).toHaveLength(HOME_FEATURED_PROJECTS.length);

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DriveInScene } from "@/components/drive-in-scene";
 import { homeContent } from "@/data/home";
 import { portfolioProjects, site, upwork } from "@/data/site";
 import styles from "./home.module.css";
@@ -14,67 +15,60 @@ const featuredProjects = homeContent.featuredProjects.map(({ slug, summary }) =>
   return { project, summary };
 });
 
+const heroSlides = homeContent.heroSlides.map((slide) => {
+  const project = portfolioProjects.find((candidate) => candidate.slug === slide.slug);
+
+  if (!project) {
+    throw new Error(`Unknown homepage hero project: ${slide.slug}`);
+  }
+
+  return { ...slide, title: project.title };
+});
+
 const [testimonial] = upwork.testimonials;
 
 export default function Home() {
   return (
     <main className={styles.home}>
       <section className="home-hero">
-        <div className="hero-scenes" aria-hidden="true">
-          <Image
-            src="/images/studio-hero-v3.webp"
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            className="hero-scene hero-scene-studio"
-            data-hero-scene="studio"
-          />
-          {/* The desk now owns the second cut, but both later scenes remain
-           * lazy and low priority behind the preloaded LCP image. Because the
-           * stacked frames overlap the viewport, the browser still discovers
-           * them early enough for the fast sequence. */}
-          <Image
-            src="/images/desk-night-hero.webp"
-            alt=""
-            fill
-            loading="lazy"
-            fetchPriority="low"
-            sizes="100vw"
-            className="hero-scene hero-scene-desk"
-            data-hero-scene="desk"
-          />
-          <Image
-            src="/images/phoenix-moonrise-hero.webp"
-            alt=""
-            fill
-            loading="lazy"
-            fetchPriority="low"
-            sizes="100vw"
-            className="hero-scene hero-scene-moonrise"
-            data-hero-scene="moonrise"
-          />
-          <div className="hero-light-shift" />
-        </div>
         <div className="hero-scrim" />
 
         <div className={styles.heroInner}>
-          <h1 className={`hero-title ${styles.heroTitle}`}>
-            <span className="sr-only">{site.name}. </span>
-            {homeContent.heroTitle}
-          </h1>
-          <div className="hero-bottom">
-            <p className={styles.heroText}>{homeContent.heroSummary}</p>
-            <div className={styles.actions}>
-              <Link className={styles.button} href="/contact">
-                Tell me about your project
-              </Link>
-              <a className={styles.textLink} href="#work">
-                See my work
-              </a>
+          <div className={styles.heroCopy}>
+            <h1 className={`hero-title ${styles.heroTitle}`}>
+              <span className="sr-only">{site.name}. </span>
+              {homeContent.heroTitle}
+            </h1>
+            <div className="hero-bottom">
+              <div className={styles.intro}>
+                <Image
+                  src="/images/carter-steinhoff-headshot.webp"
+                  alt="Carter Steinhoff"
+                  width={88}
+                  height={88}
+                  loading="eager"
+                  className={styles.headshot}
+                />
+                <p className={styles.heroText}>{homeContent.heroSummary}</p>
+              </div>
+              <div className={styles.actions}>
+                <Link className={styles.button} href="/contact">
+                  Tell me about your project
+                </Link>
+                <a className={styles.textLink} href="#work">
+                  See my work
+                </a>
+              </div>
+              <p className={styles.heroRating}>
+                {upwork.rating} out of 5 on Upwork, from {upwork.reviewCount} reviews
+              </p>
             </div>
           </div>
         </div>
+
+        {/* Last in the section so the headline and buttons come first for
+         * keyboards and screen readers; the scene is stacked behind them. */}
+        <DriveInScene slides={heroSlides} />
       </section>
 
       <section className={`${styles.shell} ${styles.proof}`} aria-label="Client feedback">

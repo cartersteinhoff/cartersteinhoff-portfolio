@@ -10,6 +10,6 @@ export default async function OpenGraphImage() {
     eyebrow: "Product · Full-stack · AI & cloud",
     title: "Carter Steinhoff.",
     subtitle: "I design the product and build the system it runs on.",
-    titleSize: 148,
+    titleSize: 128,
   });
 }
