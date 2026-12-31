@@ -33,7 +33,9 @@ The homepage and Portfolio page currently feature RetailBoss, Pay It Forward Car
 
 ## Project screenshots
 
-- `public/images/retailboss-*.webp` — current homepage, jobs, events, and research screens from RetailBoss.
+- `public/images/retailboss-*.webp` — current homepage, jobs, events, reports, brands, and rankings screens from RetailBoss.
+- `public/images/footwear-magazine-*.webp` — current homepage, release calendar, brand, video, size-converter, and article screens from Footwear Magazine.
+- `public/images/local-city-places-*.webp` — current public homepage, marketplace, merchant, state, story, sweepstakes, and signup screens from Local City Places.
 - `public/images/pay-it-forward-*.webp` — current homepage, shows, dealer, and about screens from Pay It Forward Card Shows.
 - `public/images/provepharm-*.webp` — archived homepage, product, Bludigo, and press-release screens from the Provepharm microsite.
 

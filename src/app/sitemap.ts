@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       /* Must match what the page actually renders — the proof cards. */
       images: [
-        getAbsoluteUrl("/images/retailboss-research.webp"),
+        getAbsoluteUrl("/images/retailboss-rankings-v2.webp"),
         getAbsoluteUrl("/images/pay-it-forward-shows.webp"),
         getAbsoluteUrl("/images/provepharm-bludigo.webp"),
       ],
