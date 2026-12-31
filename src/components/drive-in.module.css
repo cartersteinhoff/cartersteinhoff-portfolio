@@ -1,0 +1,205 @@
+.stage {
+  container-type: size;
+  overflow: hidden;
+  background: #02030a;
+}
+
+/* The scene behaves like object-fit: cover, but as a box, so the projects can
+ * be pinned to the screen in the photograph at every size. On squarer windows
+ * it stops growing before the screen reaches the headline; the sky fills in. */
+.scene {
+  isolation: isolate;
+  --scene-width: max(100cqw, min(177.68cqh, 120cqw));
+  --scene-height: calc(var(--scene-width) * 0.5628);
+  --spare: calc(100cqh - var(--scene-height));
+
+  position: absolute;
+  top: max(var(--spare), calc(var(--spare) * 0.3));
+  right: 0;
+  width: var(--scene-width);
+  height: var(--scene-height);
+}
+
+.backdrop {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(180deg, transparent, #000 14%);
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+}
+
+/* The photograph is lit by a white screen. Multiplying the ground by the
+ * colour of the current project makes that project look like the light. */
+.spill {
+  position: absolute;
+  inset: 58% 0 0 34%;
+  background-color: var(--glow);
+  mask-image:
+    linear-gradient(180deg, transparent, #000 30%),
+    radial-gradient(ellipse 64% 78% at 61% 46%, #000 55%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transition: background-color 350ms ease;
+}
+
+/* Measured from the blank screen in drive-in-wide.webp. */
+.screen {
+  --caption-height: clamp(2.25rem, 6.6cqh, 3rem);
+
+  position: absolute;
+  top: 16.42%;
+  left: 50.93%;
+  width: 44.56%;
+  height: 51.01%;
+  background: #0c0b0a;
+  box-shadow: 0 0 5.5rem -0.5rem color-mix(in srgb, var(--glow) 38%, transparent);
+  transition: box-shadow 350ms ease;
+}
+
+.screenLink {
+  position: absolute;
+  inset: 0;
+}
+
+.screenLink:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.picture {
+  position: absolute;
+  inset: 0 0 var(--caption-height);
+  overflow: hidden;
+}
+
+.slide {
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  /* The outgoing project stays put until the next has faded in over it, so
+   * the screen never dips to black between them. */
+  transition: opacity 0s 350ms;
+}
+
+.slide[data-active="true"] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 350ms ease;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  height: var(--caption-height);
+  padding: 0 3.25rem 0 1rem;
+  overflow: hidden;
+  color: #f8f3ea;
+  font-size: clamp(0.8rem, 1.05vw, 1rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.captionTitle {
+  font-weight: 700;
+}
+
+.captionLabel {
+  overflow: hidden;
+  color: #cfc7bb;
+  text-overflow: ellipsis;
+}
+
+.toggle {
+  position: absolute;
+  right: 0.35rem;
+  bottom: calc((var(--caption-height) - 2.25rem) / 2);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #f8f3ea;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.toggle:hover {
+  color: var(--accent);
+}
+
+.toggle svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: currentColor;
+}
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .stage {
+    background: #050505;
+  }
+
+  /* Hang the scene from the screen's top edge, just below the header. */
+  .scene {
+    --scene-width: 100cqw;
+    --scene-height: calc(var(--scene-width) * 1.7768);
+
+    top: calc(clamp(4.75rem, 12cqw, 6.25rem) - var(--scene-height) * 0.138);
+  }
+
+  /* Measured from the blank screen in drive-in-tall.webp. */
+  .screen {
+    --caption-height: 2.75rem;
+
+    top: 13.85%;
+    left: 8.13%;
+    width: 83.53%;
+    height: 30.98%;
+  }
+
+  .spill {
+    inset: 44% 0 auto;
+    height: 22%;
+    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 70%, transparent);
+  }
+
+  .caption {
+    flex-direction: column;
+    gap: 0.05rem;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .captionLabel {
+    max-width: 100%;
+  }
+}
+
+/* On very short phones the copy covers the caption, so the pause button
+ * moves to the part of the screen that is still showing. */
+@media (max-width: 767px) and (max-height: 620px) {
+  .toggle {
+    top: 0.35rem;
+    bottom: auto;
+    border-radius: 50%;
+    background: rgba(9, 9, 11, 0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .slide[data-active="true"],
+  .spill,
+  .screen,
+  .toggle {
+    transition: none;
+  }
+}

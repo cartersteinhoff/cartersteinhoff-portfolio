@@ -9,6 +9,7 @@ export default async function PortfolioOpenGraphImage() {
   return renderOgCard({
     eyebrow: "Portfolio · Selected work",
     title: "Products from interface to infrastructure.",
+    titleSize: 80,
     subtitle: `${portfolioProjects.length} products, designed and built end to end.`,
   });
 }

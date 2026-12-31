@@ -229,7 +229,7 @@ test("Vercel applies final Vary repair only to negotiated page routes", ({
     "/llms.txt",
     "/manifest.webmanifest",
     "/contact/opengraph-image",
-    "/images/studio-hero-v3.webp",
+    "/images/drive-in-wide.webp",
   ]) {
     expect(matcher.test(pathname), `${pathname} has a fixed representation`).toBe(false);
   }
@@ -432,7 +432,7 @@ test("machine-readable discovery files stay complete and keep their fixed format
   expect(manifest.headers()["content-type"]).toContain("application/manifest+json");
   expect((await manifest.json()).name).toContain("Carter Steinhoff");
 
-  const image = await request.get("/images/studio-hero-v3.webp", {
+  const image = await request.get("/images/drive-in-wide.webp", {
     headers: { Accept: "text/markdown" },
   });
   expect(image.status()).toBe(200);

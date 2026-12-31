@@ -44,6 +44,9 @@ Browser capture sources stay local under the ignored `output` directory. Refresh
 ## Generated photography
 
 - `public/images/studio-hero.webp` — identity-referenced studio hero generated from Carter's supplied portrait.
+- `public/images/drive-in-wide.webp` and `drive-in-tall.webp` — generated desert drive-in scenes with a blank screen; the homepage places real project screenshots on it.
+- `public/images/drive-in-{pay-it-forward,footwear-magazine,retailboss,local-city-places}.webp` — close crops of each live homepage, captured December 31, 2026 for the drive-in screen.
+- `public/images/carter-steinhoff-headshot.webp` — Carter's own photo, unedited, for the homepage hero.
 - `public/images/phoenix-night.webp` — generated Phoenix night editorial landscape.
 
-The supplied source portrait is not committed; only the compact generated website assets are part of the project. High-resolution generated PNG sources stay local under the ignored `source-assets` directory.
+Apart from that small photo, the supplied source portrait is not committed; only the compact generated website assets are part of the project. High-resolution generated PNG sources stay local under the ignored `source-assets` directory.

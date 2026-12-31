@@ -58,7 +58,7 @@ type OgCardOptions = {
   titleSize?: number;
 };
 
-export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }: OgCardOptions) {
+export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 94 }: OgCardOptions) {
   const [background, fonts] = await Promise.all([loadBackground(), loadFonts()]);
 
   return new ImageResponse(
@@ -84,24 +84,30 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
         alt=""
         width={ogSize.width}
         height={ogSize.height}
-        style={{ position: "absolute", inset: 0, objectFit: "cover" }}
+        style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }}
       />
       <div
         style={{
           display: "flex",
           position: "absolute",
-          inset: 0,
+          top: 0,
+          left: 0,
+          width: ogSize.width,
+          height: ogSize.height,
           background:
-            "linear-gradient(90deg, rgba(9, 9, 11, 0.95) 0%, rgba(9, 9, 11, 0.88) 55%, rgba(9, 9, 11, 0.5) 100%)",
+            "linear-gradient(90deg, rgba(9, 9, 11, 0.82) 0%, rgba(9, 9, 11, 0.7) 50%, rgba(9, 9, 11, 0) 64%)",
         }}
       />
       <div
         style={{
           display: "flex",
           position: "absolute",
-          inset: 0,
+          top: 0,
+          left: 0,
+          width: ogSize.width,
+          height: ogSize.height,
           background:
-            "linear-gradient(0deg, rgba(9, 9, 11, 0.9) 0%, rgba(9, 9, 11, 0.2) 42%, rgba(9, 9, 11, 0) 70%)",
+            "linear-gradient(0deg, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.72) 18%, rgba(9, 9, 11, 0) 36%)",
         }}
       />
 
@@ -124,7 +130,8 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
         <span
           style={{
             display: "flex",
-            maxWidth: 900,
+            maxWidth: 640,
+            textWrap: "balance",
             fontFamily: "Instrument Serif",
             fontSize: titleSize,
             letterSpacing: "-0.045em",
@@ -136,7 +143,8 @@ export async function renderOgCard({ eyebrow, title, subtitle, titleSize = 112 }
         <span
           style={{
             display: "flex",
-            maxWidth: 760,
+            maxWidth: 580,
+            textWrap: "balance",
             marginTop: 26,
             color: muted,
             fontSize: 29,
