@@ -1010,6 +1010,180 @@ export const portfolioProjects = [
   },
   {
     number: "06",
+    slug: "local-city-places",
+    year: "2026",
+    title: "Local City Places",
+    url: "https://www.localcityplaces.com/",
+    domain: "localcityplaces.com",
+    platform: "Next.js · Neon Postgres · Vercel",
+    shortPlatform: "Next.js · Neon",
+    externalLabel: "Live site",
+    status: "Live",
+    statusDetail: "Live and in production",
+    summary: "A national platform for local businesses, city stories, and community membership.",
+    seoDescription:
+      "Local City Places case study: one Next.js and Postgres platform serving local business directories, merchant pages, city stories, and memberships across the US.",
+    description:
+      "I designed and built Local City Places as a multi-state platform: city directories, free merchant pages, local stories, memberships, and the workspaces behind them, all served by one Next.js application.",
+    services: ["Product design", "Full-stack development", "Multi-site architecture", "Custom CMS"],
+    image: "/images/local-city-places-project-v2.webp",
+    imageAlt:
+      "Local City Places homepage headed LOCAL Starts Here with city marketplace selectors beside two people sharing coffee",
+    caseStudy: {
+      role: "Product design & full-stack development",
+      system: "Next.js 16 · Drizzle · Neon Postgres · Vercel Blob",
+      headline: "One application that still feels local in every state.",
+      overview:
+        "Local City Places helps residents find independent businesses and gives each business a free page. I designed and built the platform behind its city directories, merchant and member workspaces, local stories, and monthly sweepstakes, then carried it from separate state sites to one national address.",
+      detail:
+        "The hard part was growth. Every new state multiplied deployments, databases, and domains, while residents still needed to see only their own city and state.",
+      story: [
+        {
+          label: "Audience",
+          title: "Residents, merchants, and staff share the same city.",
+          body: "Residents look for a nearby business or story. Merchants claim and manage a page. Staff review listings, articles, and agreements. Each group needs its own workspace, but all of them act on the same local records.",
+        },
+        {
+          label: "Growth",
+          title: "Every new state was becoming another website.",
+          body: "The first states each had a project, a domain, and in some cases a database. One change meant building the same code several times, and administrators had to work across separate systems.",
+        },
+        {
+          label: "Consolidation",
+          title: "Combine the systems without losing the local addresses.",
+          body: "I moved the network to one build and one database, then brought every state under the national domain. Each former state address redirects permanently to its matching page.",
+        },
+      ] satisfies ProjectStory,
+      technologyStack: {
+        headline: "One typed stack for the whole network.",
+        summary:
+          "Public directories, merchant and member workspaces, and administration run in one Next.js application over a shared PostgreSQL model.",
+        groups: [
+          {
+            label: "Experience",
+            technologies: [
+              { id: "nextjs", role: "National, state, and city pages plus private workspaces" },
+              { id: "react", role: "Resident, merchant, member, and admin interfaces" },
+              { id: "typescript", role: "Typed contracts across UI, actions, and data" },
+              { id: "tailwind", role: "Responsive product design system" },
+            ],
+          },
+          {
+            label: "Data & delivery",
+            technologies: [
+              { id: "drizzle", role: "Schema, reviewed migrations, and typed queries" },
+              { id: "neon", role: "Managed PostgreSQL shared by every state" },
+              { id: "vercel", role: "Hosting, media storage, and scheduled jobs" },
+            ],
+          },
+        ],
+      } satisfies TechnologyStackData,
+      contributions: [
+        "Product design and full-stack development of the original directory and workspaces",
+        "Consolidation of separate state sites into one build, database, and domain",
+        "Membership, sweepstakes, and local-story publishing systems",
+        "Permanent redirects, per-state caching, and reviewed database migrations",
+      ],
+      statusCopy:
+        "Live in production, where I continue to build it with the rest of the team. These public screens were captured in December 2026.",
+      decisions: [
+        {
+          title: "A new state is configuration, not a deployment",
+          body: "Each state once built the same code in its own project. One build now serves the whole network and picks the state from the address, so a fix reaches every state at once.",
+        },
+        {
+          title: "Every cached read names its state",
+          body: "Public data is cached per state, and the state is a required input rather than a global setting. That keeps one state’s listings from appearing on another state’s pages.",
+        },
+        {
+          title: "Old state addresses still work",
+          body: "Moving to one domain could have broken links in search results, emails, and print. Each former state domain redirects permanently, path included, to the same page on the national site.",
+        },
+        {
+          title: "The database enforces the daily entry",
+          body: "Sweepstakes members get one entry per local day in their state’s time zone. Postgres enforces the limit as well as the application, so simultaneous requests cannot create a second entry.",
+        },
+      ] satisfies readonly ProjectDecision[],
+      architecture: {
+        headline: "One build, one database, every state.",
+        summary:
+          "The address selects the state, the state scopes the data, and every public page and private workspace draws on the same records.",
+        items: [
+          {
+            label: "Experience",
+            value: "National, state, city, and merchant pages in one Next.js App Router project",
+          },
+          {
+            label: "Workspaces",
+            value: "Role-based merchant, member, and admin areas with passwordless sign-in",
+          },
+          {
+            label: "Data",
+            value: "Drizzle over one Neon Postgres database, scoped by state",
+          },
+          {
+            label: "Operations",
+            value: "Listing and story review, service agreements, email, and Vercel delivery",
+          },
+        ],
+      } satisfies ProjectArchitecture,
+      proofScreenIndexes: [1, 2] satisfies ProjectProofSelection,
+      screens: [
+        {
+          image: "/images/local-city-places-project-v2.webp",
+          title: "National homepage",
+          caption: "Visitors choose a metro and city before anything else.",
+          alt: "Local City Places homepage with metro and city selectors, a photograph of two people at a cafe, and a live activity bar",
+        },
+        {
+          image: "/images/local-city-places-marketplace.webp",
+          title: "City marketplace",
+          caption:
+            "Search, categories, business listings, and local stories share one page per city.",
+          alt: "Mesa City Marketplace with an illustrated map, business search, category list, and local business listings",
+        },
+        {
+          image: "/images/local-city-places-merchant-v2.webp",
+          title: "Merchant page",
+          caption: "Location, hours, and contact details give a small business its own page.",
+          alt: "Merchant page for Elmer's Tacos in Chandler with a storefront photograph, map, address, and opening hours",
+        },
+        {
+          image: "/images/local-city-places-states.webp",
+          title: "Explore by state",
+          caption: "State cards lead from the national site into metros and communities.",
+          alt: "Explore LOCAL by State section with illustrated cards for Arizona, California, Colorado, and Florida",
+        },
+        {
+          image: "/images/local-city-places-living.webp",
+          title: "City LIVING",
+          caption: "Local stories are reviewed before they publish and are organized by city.",
+          alt: "City LIVING Arizona page with three illustrated Casa Grande stories about dining, family life, and the community",
+        },
+        {
+          image: "/images/local-city-places-citywin.webp",
+          title: "CITYWIN sweepstakes",
+          caption:
+            "Each state holds a monthly drawing, with rules and eligibility stated up front.",
+          alt: "CITYWIN page offering a choice of a 1,000 dollar shop local gift card or 500 dollars cash",
+        },
+        {
+          image: "/images/local-city-places-marketlock-v2.webp",
+          title: "MarketLOCK360",
+          caption: "The paid program offers one merchant exclusivity in a city and category.",
+          alt: "MarketLOCK360 page headed Get DISCOVERED. Get CHOSEN. beside a photograph of a busy shopping street",
+        },
+        {
+          image: "/images/local-city-places-signup.webp",
+          title: "Merchant signup",
+          caption: "Signup starts with location, so a business joins the right city.",
+          alt: "Merchant signup page asking for the metro and city where a business is located",
+        },
+      ],
+    },
+  },
+  {
+    number: "07",
     slug: "cartersteinhoff",
     year: "2026",
     title: "Carter Steinhoff",
@@ -1188,7 +1362,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "07",
+    number: "08",
     slug: "provepharm",
     year: "2024",
     title: "Provepharm",
@@ -1334,7 +1508,7 @@ export const portfolioProjects = [
     },
   },
   {
-    number: "08",
+    number: "09",
     slug: "anne-ross",
     year: "2024",
     title: "Anne Ross Creative",
