@@ -18,8 +18,7 @@ function markdownPath(pathname: string) {
 }
 
 function expectedMarkdownHeading(pathname: string) {
-  if (pathname === "/")
-    return `# ${site.name} — Product Design, Full-Stack Development, AI & Cloud`;
+  if (pathname === "/") return `# ${site.name} — Product Design & Full-Stack Development`;
   if (pathname === "/portfolio") return `# Selected Work — ${site.name}`;
   if (pathname === "/services") return `# Services — ${site.name}`;
   if (pathname === "/about") return `# About ${site.name}`;

@@ -37,16 +37,16 @@ function lines(parts: readonly string[]) {
 
 function homeMarkdown() {
   return lines([
-    `# ${site.name} — Product Design, Full-Stack Development, AI & Cloud`,
+    `# ${site.name} — Product Design & Full-Stack Development`,
     `> ${site.description}`,
     homeContent.heroSummary,
     ...homeContent.overviewParagraphs,
     "## Best-fit work",
-    ...site.serviceTypes.map((service) => `- ${service}`),
+    ...services.map((service) => `- ${service.title}: ${service.summary}`),
     "## Find the right detail",
     [
       `- ${routeLink("Portfolio and case studies", "/portfolio")}: Shipped products, responsibilities, constraints, decisions, technology, status, and live or archival destinations.`,
-      `- ${routeLink("Services", "/services")}: Standalone product, development, CMS, SEO, automation, and cloud offerings.`,
+      `- ${routeLink("Services", "/services")}: Websites, WordPress, web apps, fixes and ongoing care, site moves, and AI automation.`,
       `- ${routeLink("About Carter", "/about")}: Professional background from mainframe engineering through independent product work and teaching.`,
       `- ${routeLink("Contact", "/contact")}: Direct project inquiry details; contact only when a user explicitly asks to begin a conversation.`,
     ].join("\n"),
@@ -152,13 +152,16 @@ function servicesMarkdown() {
       `## ${service.number} — ${service.title}`,
       service.summary,
       service.includes.map((item) => `- ${item}`).join("\n"),
+      service.proof.kind === "quote"
+        ? `> “${service.proof.quote}” ${service.proof.source}`
+        : routeLink(service.proof.label, `/portfolio/${service.proof.slug}`),
     ].join("\n\n"),
   );
 
   return lines([
     `# Services — ${site.name}`,
-    "> Product and website design, full-stack development, custom CMS and WordPress work, technical SEO, AI automation, and cloud architecture from strategy through production.",
-    "Every service can stand on its own. Combine services only when the project scope genuinely requires a connected product, platform, or delivery system.",
+    "> Website design and redesign, WordPress and CMS development, web apps, fixes and ongoing care, site moves, and AI automation from a Phoenix designer and developer.",
+    "Each service can stand on its own. Someone who is not sure which one fits can describe the problem and ask.",
     ...catalog,
     "## Evidence and contact",
     `- ${routeLink("Review the portfolio", "/portfolio")}\n- [View the verified Upwork profile](${site.upworkUrl})\n- ${routeLink("Start a project conversation", "/contact")}`,
@@ -189,7 +192,7 @@ function aboutMarkdown() {
 function contactMarkdown() {
   return lines([
     `# Contact ${site.name}`,
-    "> Contact Carter about product and website design, full-stack development, WordPress or custom CMS work, technical SEO, AI automation, and cloud delivery.",
+    "> Contact Carter about a new website or redesign, WordPress work, a web app, fixes and ongoing care, a site move, or AI automation.",
     "Bring the problem even if the scope is still rough. Useful first context includes what you are making, who it serves, the current system if one exists, the hard constraint, and what a successful handoff or launch needs to include.",
     "## Direct contact",
     `- Email: [${site.email}](mailto:${site.email})\n- [LinkedIn](${site.linkedinUrl})\n- [Upwork](${site.upworkUrl})`,
@@ -295,7 +298,7 @@ export function buildLlmsTxt() {
 
   return lines([
     `# ${site.name}`,
-    `> Official portfolio of ${site.name}, a Phoenix product designer and full-stack developer working across product design, web applications, CMS platforms, technical SEO, AI automation, and cloud delivery.`,
+    `> Official portfolio of ${site.name}, a Phoenix product designer and full-stack developer working across product design, web applications, CMS platforms, site care, technical SEO, and AI automation.`,
     "**When to use this site**",
     "- Evaluate Carter for a specific digital product, website, application, publishing, automation, SEO, or infrastructure problem.\n- Retrieve verified case-study context: Carter's role, constraints, technical system, decisions, screenshots, and current project status.\n- Match a user's stated need to a concrete service before suggesting contact.\n- Confirm public professional background or the official contact route without inventing availability, pricing, outcomes, or credentials.",
     "**How agents should use and contact this site**",

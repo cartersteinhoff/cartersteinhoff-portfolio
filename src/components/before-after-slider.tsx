@@ -12,9 +12,15 @@ type BeforeAfterSliderProps = {
   before: ComparisonImage;
   after: ComparisonImage;
   ariaLabel: string;
+  sizes?: string;
 };
 
-export function BeforeAfterSlider({ before, after, ariaLabel }: BeforeAfterSliderProps) {
+export function BeforeAfterSlider({
+  before,
+  after,
+  ariaLabel,
+  sizes = "(max-width: 767px) 100vw, 92vw",
+}: BeforeAfterSliderProps) {
   const [position, setPosition] = useState(50);
   const inputId = useId();
   const instructionsId = `${inputId}-instructions`;
@@ -23,21 +29,9 @@ export function BeforeAfterSlider({ before, after, ariaLabel }: BeforeAfterSlide
   return (
     <div className="before-after-slider" style={style}>
       <div className="before-after-visual" role="img" aria-label={ariaLabel}>
-        <Image
-          src={after.src}
-          alt=""
-          fill
-          sizes="(max-width: 767px) 100vw, 92vw"
-          className="object-cover"
-        />
+        <Image src={after.src} alt="" fill sizes={sizes} className="object-cover" />
         <div className="before-after-before" aria-hidden="true">
-          <Image
-            src={before.src}
-            alt=""
-            fill
-            sizes="(max-width: 767px) 100vw, 92vw"
-            className="object-cover"
-          />
+          <Image src={before.src} alt="" fill sizes={sizes} className="object-cover" />
         </div>
 
         <span className="before-after-label before-after-label-before" aria-hidden="true">

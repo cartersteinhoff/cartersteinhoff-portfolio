@@ -4,24 +4,15 @@ export const site = {
   name: "Carter Steinhoff",
   shortName: "CS",
   defaultUrl: "https://cartersteinhoff.co",
-  role: "Product designer & full-stack developer · AI automation · Cloud architecture",
-  seoTitle: "Product Designer, Full-Stack Developer & AI Automation Expert",
+  role: "Product designer & full-stack developer",
+  seoTitle: "Web Designer & Developer in Phoenix",
   location: "Phoenix, Arizona",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "cartersteinhoff@gmail.com",
   upworkUrl: "https://www.upwork.com/freelancers/cartersteinhoff",
   linkedinUrl: "https://www.linkedin.com/in/cartersteinhoff",
   description:
-    "Carter Steinhoff is a Phoenix product designer and full-stack developer specializing in AI automation, cloud architecture, Next.js, and custom WordPress and CMS platforms.",
-  socialImageAlt:
-    "Carter Steinhoff, Phoenix product designer, full-stack developer, and AI automation expert",
-  serviceTypes: [
-    "Website and product design",
-    "Full-stack product development",
-    "WordPress, headless, and custom CMS development",
-    "Technical SEO and performance",
-    "AI automation and integrations",
-    "Cloud architecture and production delivery",
-  ],
+    "Carter Steinhoff is a Phoenix product designer and full-stack developer who builds websites, custom WordPress and CMS platforms, Next.js web apps, and AI automation.",
+  socialImageAlt: "Carter Steinhoff, Phoenix product designer and full-stack developer",
 };
 
 /**
@@ -37,7 +28,7 @@ export const site = {
  * attributed by project type rather than name.
  */
 export const upwork = {
-  asOf: "August 2026",
+  asOf: "January 2027",
   jobSuccess: "100%",
   badge: "Top Rated",
   rating: "4.9",
@@ -45,10 +36,10 @@ export const upwork = {
   totalJobs: 37,
   totalHours: 600,
   profileScreenshot: {
-    src: "/images/upwork-profile-carter-steinhoff.png",
-    width: 3798,
-    height: 1849,
-    alt: "Carter S.'s public Upwork profile showing his verified badge, 100% job success, Top Rated status, 4.9 rating, 37 jobs, and 600 hours.",
+    src: "/images/upwork-profile-card-2027-01.webp",
+    width: 992,
+    height: 669,
+    alt: "Carter S.'s public Upwork profile card showing a verified badge, 100% job success, Top Rated status, a 4.9 rating from 28 reviews, 37 jobs, and 600 hours.",
   },
   stats: [
     { label: "Job success", value: "100%" },
@@ -133,6 +124,8 @@ export type ProjectResponsiveProof = {
  * afterwards is worse than no section at all.
  */
 export type ProjectDecision = {
+  /** Anchor, for a decision another page links to. */
+  readonly id?: string;
   readonly title: string;
   readonly body: string;
 };
@@ -146,16 +139,19 @@ export type ProjectDecision = {
  */
 export type ProjectStory = readonly [
   {
+    readonly id?: string;
     readonly label: string;
     readonly title: string;
     readonly body: string;
   },
   {
+    readonly id?: string;
     readonly label: string;
     readonly title: string;
     readonly body: string;
   },
   {
+    readonly id?: string;
     readonly label: string;
     readonly title: string;
     readonly body: string;
@@ -176,6 +172,7 @@ export const portfolioProjects = [
     status: "Live",
     statusDetail: "Live and in production",
     summary: "An editorial and intelligence platform powered by custom WordPress systems.",
+    seoTitle: "Custom WordPress Newsroom: RetailBoss",
     seoDescription:
       "RetailBoss case study: a custom WordPress publishing platform with purpose-built plugins for editorial, research, jobs, events, and brands.",
     description:
@@ -352,6 +349,7 @@ export const portfolioProjects = [
     status: "Live",
     statusDetail: "Live and in production",
     summary: "A footwear newsroom with a release calendar, brand directory, and sizing tools.",
+    seoTitle: "Next.js News Site: Footwear Magazine",
     seoDescription:
       "Footwear Magazine case study: a Next.js and Neon Postgres publication with a release calendar, brand directory, size converters, and on-demand publishing.",
     description:
@@ -375,6 +373,7 @@ export const portfolioProjects = [
           body: "A visitor may arrive for today’s story, a launch date in their market, everything on one brand, or a size conversion. The site gives each question its own destination and links them back to the reporting.",
         },
         {
+          id: "migration",
           label: "Migration",
           title: "The archive had to move without losing its addresses.",
           body: "Years of WordPress articles moved into structured Postgres records. Legacy routes are mapped to their new destinations and checked by script, so established links keep reaching the right story.",
@@ -430,6 +429,7 @@ export const portfolioProjects = [
           body: "A new story joins a brand profile when its tag or title matches a reviewed name or alias. Ambiguous names such as On follow stricter rules, and excerpts are ignored to avoid passing mentions.",
         },
         {
+          id: "writer-drafts",
           title: "Writers can draft. Editors publish.",
           body: "Writers can save drafts from their own AI apps through a private connection. It reaches only their own work and cannot publish, so an editor still decides what goes live.",
         },
@@ -543,6 +543,7 @@ export const portfolioProjects = [
     statusDetail: "Live and in production",
     summary:
       "A community event platform with a custom CMS and serverless backend for shows and dealers.",
+    seoTitle: "Event Website: Pay It Forward Card Shows",
     seoDescription:
       "Pay It Forward Card Shows case study: a Next.js event platform for show discovery, dealer information, and table reservations.",
     description:
@@ -710,6 +711,7 @@ export const portfolioProjects = [
     status: "Live",
     statusDetail: "Live and in production",
     summary: "The website for the life sciences web studio where I am a partner.",
+    seoTitle: "Agency Website: Validated Web Studio",
     seoDescription:
       "Validated Web Studio case study: the Next.js website of a small agency for regulated life science companies, where Carter Steinhoff is a partner.",
     description:
@@ -841,6 +843,7 @@ export const portfolioProjects = [
     statusDetail:
       "The redesign is deployed on Vercel; the original WordPress site remains on annenewgarden.com",
     summary: "A legacy author site rebuilt as a static-first editorial platform.",
+    seoTitle: "Author Website Redesign: Anne Newgarden",
     seoDescription:
       "Anne Newgarden case study: an author website redesigned and rebuilt with Next.js, React, TypeScript, static editorial content, and Vercel.",
     description:
@@ -1021,6 +1024,7 @@ export const portfolioProjects = [
     status: "Live",
     statusDetail: "Live and in production",
     summary: "A national platform for local businesses, city stories, and community membership.",
+    seoTitle: "Business Directory: Local City Places",
     seoDescription:
       "Local City Places case study: one Next.js and Postgres platform serving local business directories, merchant pages, city stories, and memberships across the US.",
     description:
@@ -1195,20 +1199,21 @@ export const portfolioProjects = [
     status: "Live",
     statusDetail: "Live and in production",
     summary: "An independent studio site built to the standard of the work inside it.",
+    seoTitle: "How I Built This Next.js Portfolio",
     seoDescription:
-      "Carter Steinhoff portfolio case study: a statically generated Next.js 16 and React 19 site on Tailwind CSS v4, typed with TypeScript 7, checked by Biome and Playwright, delivered on Vercel.",
+      "How Carter Steinhoff designed and built this portfolio with Next.js 16, React 19, and Tailwind CSS, tested with Playwright and hosted on Vercel.",
     description:
-      "I designed and built this statically generated Next.js portfolio around shared project data, build-time social cards, and one request-time contact endpoint.",
+      "I designed and built this statically generated Next.js portfolio around shared project data, build-time social cards, and a small contact endpoint.",
     services: ["Product design", "Next.js", "Design systems", "Static architecture"],
-    image: "/images/cartersteinhoff-project.webp",
+    image: "/images/cartersteinhoff-home-v2.webp",
     imageAlt:
-      "Carter Steinhoff homepage hero with the name set large in a serif display face over a photograph of a desk at night",
+      "Carter Steinhoff homepage with a large headline beside a desert drive-in screen showing the Pay It Forward Card Shows website",
     caseStudy: {
       role: "Design, development & writing",
       system: "Next.js 16 · React 19 · TypeScript 7 · Tailwind CSS 4 · Biome · Playwright · Vercel",
       headline: "A portfolio that exposes both the work and the decisions behind it.",
       overview:
-        "The site has to present a broad practice across product design, full-stack development, automation, and cloud work without reading like a résumé or hiding behind surface polish. I built an editorial system where each case pairs the finished interface with its constraints and reasoning.",
+        "The site has to present a broad practice across design, full-stack development, WordPress, and automation without reading like a résumé or hiding behind surface polish. I built an editorial system where each case pairs the finished interface with its constraints and reasoning.",
       detail:
         "The design challenge is credibility: keep the identity unmistakable, let current screenshots lead, and make a sparse visual language support the evidence instead of competing with it.",
       story: [
@@ -1229,7 +1234,7 @@ export const portfolioProjects = [
         },
       ] satisfies ProjectStory,
       technologyStack: {
-        headline: "A static-first studio stack with one live endpoint.",
+        headline: "A static-first studio stack with very little running live.",
         summary:
           "Next.js and React generate the editorial site, Tailwind and shared tokens hold the visual system together, and Vercel runs the contact boundary without adding a database or CMS.",
         groups: [
@@ -1239,7 +1244,7 @@ export const portfolioProjects = [
               { id: "nextjs", role: "App Router pages, metadata, and static case-study routes" },
               {
                 id: "react",
-                role: "Server-first component model with four interactive boundaries",
+                role: "Server-first component model with small interactive pieces",
               },
               { id: "typescript", role: "Typed project data and route contracts" },
               { id: "tailwind", role: "Fluid type tokens and responsive layout utilities" },
@@ -1264,12 +1269,12 @@ export const portfolioProjects = [
         "Live in production; the site you are reading is the system shown throughout this case study.",
       decisions: [
         {
-          title: "The type scale is tokens, not conventions",
-          body: "Heading size, line height, and tracking are Tailwind theme tokens exposed to both utilities and CSS Modules. Components choose a rank instead of inventing one.",
+          title: "The everyday type scale is shared",
+          body: "Body text, labels, and most standard headings draw on one set of Tailwind theme tokens, available to utilities and CSS Modules. The homepage and case studies set their own larger headings.",
         },
         {
-          title: "One request-time endpoint",
-          body: "Every page prerenders; contact is the only request-time endpoint. That keeps the production surface small while preserving a real way to get in touch.",
+          title: "Very little runs on request",
+          body: "Every page is built ahead of time. On request, the server checks whether a visitor wants a web page or plain text, writes the plain-text version for AI tools, and sends contact messages.",
         },
         {
           title: "Tests assert on structure, not on screenshots",
@@ -1281,14 +1286,14 @@ export const portfolioProjects = [
         },
       ] satisfies readonly ProjectDecision[],
       architecture: {
-        headline: "A build-time site with one moving part.",
+        headline: "A build-time site with few moving parts.",
         summary:
-          "The pages, the social cards, and the type scale are all resolved before a visitor arrives. The only thing that runs on request is the contact form, and the only thing that runs in their browser is the handful of components that genuinely need state.",
+          "The pages, the social cards, and the type scale are all resolved before a visitor arrives. Little runs on request: a format check, plain-text versions for AI tools, and the contact form. In the browser, only the components that genuinely need state run.",
         items: [
           {
             label: "Experience",
             value:
-              "Next.js 16 App Router and React 19 Server Components, with four client components",
+              "Next.js 16 App Router and React 19 Server Components, with client components only where needed",
           },
           {
             label: "Design system",
@@ -1308,16 +1313,16 @@ export const portfolioProjects = [
       proofScreenIndexes: [1, 3] satisfies ProjectProofSelection,
       screens: [
         {
-          image: "/images/cartersteinhoff-project.webp",
+          image: "/images/cartersteinhoff-home-v2.webp",
           width: 1440,
           height: 900,
           title: "Homepage",
           caption:
-            "The hero cycles through three scenes on a timer and stops entirely when the visitor prefers reduced motion. The test suite asserts that behaviour rather than trusting it.",
-          alt: "Homepage hero with the name in a large serif display face over a photograph of a desk at night, above a short positioning line and two calls to action",
+            "Real projects take turns on a desert drive-in screen. Visitors can pause it, and it stays still for anyone who prefers reduced motion.",
+          alt: "Homepage hero with a large serif headline, a small portrait, and a contact button beside a desert drive-in screen showing the Pay It Forward Card Shows website",
         },
         {
-          image: "/images/cartersteinhoff-gallery.webp",
+          image: "/images/cartersteinhoff-gallery-v2.webp",
           width: 1440,
           height: 900,
           title: "The work gallery",
@@ -1335,28 +1340,30 @@ export const portfolioProjects = [
           alt: "Pay It Forward Card Shows case study Decisions section with four numbered entries side by side",
         },
         {
-          image: "/images/cartersteinhoff-services.webp",
+          image: "/images/cartersteinhoff-services-v2.webp",
           width: 1440,
           height: 900,
           title: "Services",
           caption: "What I actually do, stated without the padding that usually surrounds it.",
-          alt: "Services page with an oversized statement heading and a rule-topped summary column",
+          alt: "Services page with the heading Choose the help you need beside a list of six services, each with a one-line summary",
         },
         {
-          image: "/images/cartersteinhoff-about.webp",
+          image: "/images/cartersteinhoff-about-v2.webp",
           width: 1440,
           height: 900,
           title: "About",
           caption:
             "The career story as dated chapters, from a COBOL internship on a mainframe to an independent studio in Phoenix.",
-          alt: "About page showing centered chapter labels with years and left-aligned prose beneath each",
+          alt: "About page with the heading From mainframes to modern products above the first dated chapter, American Express, 2015",
         },
         {
-          image: "/images/cartersteinhoff-contact.webp",
+          image: "/images/cartersteinhoff-contact-v2.webp",
+          width: 1440,
+          height: 900,
           title: "Contact",
           caption:
-            "A focused project brief keeps the site’s only request-time feature direct and useful.",
-          alt: "Carter Steinhoff contact page with project brief fields beside the heading Let’s make something good",
+            "A short project brief, with email, LinkedIn, and Upwork beside it for anyone who would rather skip the form.",
+          alt: "Carter Steinhoff contact page with project brief fields beside the heading Bring me the hard part",
         },
       ],
     },
@@ -1374,6 +1381,7 @@ export const portfolioProjects = [
     status: "Archived",
     statusDetail: "Archived reference deployment; no longer the company’s current website",
     summary: "A pharmaceutical microsite built on a headless WordPress publishing stack.",
+    seoTitle: "Headless WordPress for Pharma: Provepharm",
     seoDescription:
       "Provepharm case study: a Next.js and Faust.js pharmaceutical microsite powered by headless WordPress on WP Engine.",
     description:
@@ -1520,6 +1528,7 @@ export const portfolioProjects = [
     status: "Live",
     statusDetail: "Live and in production",
     summary: "An image-first portfolio for a prop, set, and interior stylist.",
+    seoTitle: "WordPress Portfolio: Anne Ross Creative",
     seoDescription:
       "Anne Ross Creative case study: a WordPress and Elementor portfolio redesigned around responsive galleries for prop, set, interior, lifestyle, and still-life work.",
     description:

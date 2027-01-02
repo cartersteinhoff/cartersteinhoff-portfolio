@@ -7,7 +7,7 @@ import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { TechnologyStack } from "@/components/technology-stack";
-import { getAbsoluteUrl, getSiteUrl, portfolioProjects } from "@/data/site";
+import { getAbsoluteUrl, getSiteUrl, type ProjectDecision, portfolioProjects } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
 import styles from "./case-study.module.css";
 import { CaseStudyGallery } from "./case-study-gallery";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   const cover = project.caseStudy.screens[0];
 
   return createPageMetadata({
-    title: `${project.title} Case Study`,
+    title: project.seoTitle,
     description: project.seoDescription,
     path: `/portfolio/${project.slug}`,
     type: "article",
@@ -59,7 +59,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const projectIndex = portfolioProjects.findIndex((item) => item.slug === project.slug);
   const nextProject = portfolioProjects[(projectIndex + 1) % portfolioProjects.length];
   const comparison = "comparison" in project.caseStudy ? project.caseStudy.comparison : null;
-  const decisions = "decisions" in project.caseStudy ? project.caseStudy.decisions : null;
+  const decisions: readonly ProjectDecision[] | null =
+    "decisions" in project.caseStudy ? project.caseStudy.decisions : null;
   const responsiveProof =
     "responsiveProof" in project.caseStudy ? project.caseStudy.responsiveProof : null;
   const allScreens = project.caseStudy.screens;
@@ -276,6 +277,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
       {comparison ? (
         <section
+          id="comparison"
           className={`${styles.comparison} case-comparison-section`}
           aria-labelledby="case-comparison-title"
         >
@@ -317,6 +319,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       ) : null}
 
       <section
+        id="story"
         className={styles.story}
         data-case-section="story"
         aria-labelledby="case-story-title"
@@ -338,7 +341,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               <Reveal className={styles.storyChapter} delay={index * 70} key={chapter.title}>
                 <p className={styles.chapterNumber}>{String(index + 1).padStart(2, "0")}</p>
                 <span className={styles.chapterLabel}>{chapter.label}</span>
-                <h3>{chapter.title}</h3>
+                <h3 id={"id" in chapter ? chapter.id : undefined} className={styles.linkTarget}>
+                  {chapter.title}
+                </h3>
                 <p className={styles.chapterBody}>{chapter.body}</p>
               </Reveal>
             ))}
@@ -357,7 +362,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                     <span className={styles.decisionNumber} aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3>{decision.title}</h3>
+                    <h3 id={decision.id} className={styles.linkTarget}>
+                      {decision.title}
+                    </h3>
                     <p className={styles.decisionBody}>{decision.body}</p>
                   </Reveal>
                 ))}

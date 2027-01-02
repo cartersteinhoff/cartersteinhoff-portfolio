@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRightGlyph } from "@/components/arrow-up-right-glyph";
 import { site } from "@/data/site";
 
@@ -23,10 +23,31 @@ const initialStatus: FormStatus = {
   message: "Your message will be sent directly to Carter. No account required.",
 };
 
-export function ContactForm() {
+type ContactFormProps = {
+  readonly projectTypes: readonly string[];
+  readonly defaultProjectType: string;
+  /** Maps the `service` value in a link to the choice it should select. */
+  readonly projectTypeByService: Readonly<Record<string, string>>;
+};
+
+export function ContactForm({
+  projectTypes,
+  defaultProjectType,
+  projectTypeByService,
+}: ContactFormProps) {
+  const projectTypeRef = useRef<HTMLSelectElement>(null);
   const [status, setStatus] = useState<FormStatus>(initialStatus);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ContactField, string>>>({});
+
+  /* Read from the address after load, so this page can stay prerendered
+   * with a complete form in its HTML. */
+  useEffect(() => {
+    const service = new URLSearchParams(window.location.search).get("service") ?? "";
+    if (projectTypeRef.current && Object.hasOwn(projectTypeByService, service)) {
+      projectTypeRef.current.value = projectTypeByService[service];
+    }
+  }, [projectTypeByService]);
 
   function clearFieldError(field: ContactField) {
     if (!fieldErrors[field]) {
@@ -138,20 +159,17 @@ export function ContactForm() {
       <div className="form-field">
         <label htmlFor="projectType">What service do you need?</label>
         <select
+          ref={projectTypeRef}
           id="projectType"
           name="projectType"
-          defaultValue="Website & product design"
+          defaultValue={defaultProjectType}
           aria-invalid={fieldErrors.projectType ? true : undefined}
           aria-describedby={fieldErrors.projectType ? "project-type-error" : undefined}
           onChange={() => clearFieldError("projectType")}
         >
-          <option>Website &amp; product design</option>
-          <option>Full-stack web development</option>
-          <option>WordPress &amp; CMS development</option>
-          <option>Technical SEO &amp; performance</option>
-          <option>AI automation &amp; integrations</option>
-          <option>Cloud architecture &amp; delivery</option>
-          <option>Not sure yet</option>
+          {projectTypes.map((projectType) => (
+            <option key={projectType}>{projectType}</option>
+          ))}
         </select>
         {fieldErrors.projectType ? (
           <p className="field-error" id="project-type-error">
@@ -167,7 +185,7 @@ export function ContactForm() {
           rows={5}
           minLength={10}
           maxLength={5000}
-          placeholder="What are you hoping to make, and where are you in the process?"
+          placeholder="What do you need help with, and where do things stand now?"
           aria-invalid={fieldErrors.message ? true : undefined}
           aria-describedby={fieldErrors.message ? "message-error" : undefined}
           onChange={() => clearFieldError("message")}

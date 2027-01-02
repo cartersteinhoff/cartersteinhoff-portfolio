@@ -1,17 +1,23 @@
 import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
 import { PhoenixTime } from "@/components/phoenix-time";
+import { projectTypes, services, undecidedProjectType } from "@/data/services";
 import { site } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
 
 const description =
-  "Contact Carter Steinhoff about website design, Next.js or WordPress development, custom CMS work, AI automation, and cloud delivery.";
+  "Contact Carter Steinhoff about a new website or redesign, WordPress work, a web app, fixes and ongoing care, a site move, or AI automation.";
 
 export const metadata = createPageMetadata({
-  title: "Contact",
+  title: "Contact a Phoenix Web Developer",
   description,
   path: "/contact",
 });
+
+/* /contact?service=wordpress arrives with WordPress already chosen. */
+const projectTypeByService = Object.fromEntries(
+  services.map((service) => [service.id, service.title]),
+);
 
 export default function ContactPage() {
   return (
@@ -49,7 +55,11 @@ export default function ContactPage() {
               <p className="section-label">Project brief</p>
               <h2>Tell me what you’re making.</h2>
             </div>
-            <ContactForm />
+            <ContactForm
+              projectTypes={projectTypes}
+              defaultProjectType={undecidedProjectType}
+              projectTypeByService={projectTypeByService}
+            />
           </div>
 
           <aside className="contact-page-details" aria-label="Direct contact details">
