@@ -7,7 +7,7 @@ export const contentType = ogContentType;
 
 export default async function OpenGraphImage() {
   return renderOgCard({
-    eyebrow: "Product · Full-stack · AI & cloud",
+    eyebrow: "Websites · WordPress · Web apps",
     title: "Carter Steinhoff.",
     subtitle: "I design the product and build the system it runs on.",
     titleSize: 128,

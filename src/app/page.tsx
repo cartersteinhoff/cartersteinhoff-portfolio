@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ContactInvite } from "@/components/contact-invite";
 import { DriveInScene } from "@/components/drive-in-scene";
 import { homeContent } from "@/data/home";
 import { portfolioProjects, site, upwork } from "@/data/site";
@@ -55,9 +56,9 @@ export default function Home() {
                 <Link className={styles.button} href="/contact">
                   Tell me about your project
                 </Link>
-                <a className={styles.textLink} href="#work">
+                <Link className={styles.textLink} href="#work">
                   See my work
-                </a>
+                </Link>
               </div>
               <p className={styles.heroRating}>
                 {upwork.rating} out of 5 on Upwork, from {upwork.reviewCount} reviews
@@ -138,31 +139,11 @@ export default function Home() {
         </p>
       </section>
 
-      <section className={styles.contact} aria-labelledby="home-contact-title">
-        <Image
-          src="/images/phoenix-night.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className={styles.contactImage}
-        />
-        <div className={`${styles.shell} ${styles.contactInner}`}>
-          <h2 id="home-contact-title" className={styles.contactTitle}>
-            What do you need built?
-          </h2>
-          <p className={styles.heroText}>
-            Send me a few lines about it, even if the idea is still rough.
-          </p>
-          <div className={styles.actions}>
-            <Link className={styles.button} href="/contact">
-              Tell me about your project
-            </Link>
-            <a className={styles.textLink} href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-          </div>
-        </div>
-      </section>
+      <ContactInvite
+        id="home-contact-title"
+        title="What do you need built?"
+        text="Send me a few lines about it, even if the idea is still rough."
+      />
     </main>
   );
 }

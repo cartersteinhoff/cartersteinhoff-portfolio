@@ -6,8 +6,8 @@ export const contentType = ogContentType;
 
 export default async function ServicesOpenGraphImage() {
   return renderOgCard({
-    eyebrow: "Services · Focused support",
+    eyebrow: "Services · Web design & development",
     title: "Choose the help you need.",
-    subtitle: "Six focused services, from product design through cloud delivery.",
+    subtitle: "Websites, WordPress, web apps, fixes, site moves, and AI.",
   });
 }

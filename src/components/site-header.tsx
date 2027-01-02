@@ -186,15 +186,22 @@ export function SiteHeader() {
         <Link
           href="/"
           tabIndex={isOpen ? -1 : undefined}
-          className="mobile-home-control group relative z-50 flex size-11 items-center justify-center rounded-full border-0 bg-black/35 text-[0.68rem] font-semibold tracking-[0.2em] text-stone-50 uppercase backdrop-blur-xl transition-colors hover:bg-black/55 sm:h-auto sm:w-auto sm:justify-start sm:gap-3 sm:border sm:border-white/10 sm:bg-black/25 sm:py-1.5 sm:pr-4 sm:pl-1.5"
+          className="mobile-home-control group relative z-50 flex size-11 items-center justify-center rounded-full border-0 bg-black/35 text-stone-50 backdrop-blur-xl transition-colors hover:bg-black/55 sm:h-auto sm:w-auto sm:justify-start sm:gap-3 sm:border sm:border-white/10 sm:bg-black/25 sm:py-1.5 sm:pr-4 sm:pl-1.5"
           aria-label="Carter Steinhoff, home"
         >
-          <span className="mobile-home-mark grid size-9 place-items-center rounded-full border-0 transition-colors group-hover:bg-[var(--accent)] group-hover:text-black sm:border sm:border-white/35 sm:group-hover:border-[var(--accent)]">
-            CS
+          {/* The link already has a name, so the photo stays decorative. The
+           * slight zoom keeps the face readable at this size. */}
+          <span className="mobile-home-mark block size-10 overflow-hidden rounded-full border border-white/35 transition-colors group-hover:border-[var(--accent)] sm:size-9">
+            <Image
+              src="/images/carter-steinhoff-headshot.webp"
+              alt=""
+              width={64}
+              height={64}
+              loading="eager"
+              className="size-full origin-[50%_20%] scale-[1.2] object-cover"
+            />
           </span>
-          <span className="hidden text-base font-medium tracking-normal normal-case sm:block">
-            Carter Steinhoff
-          </span>
+          <span className="hidden text-base font-medium sm:block">Carter Steinhoff</span>
         </Link>
 
         <nav className="hidden items-center gap-6 rounded-full border border-white/15 bg-black/20 px-6 py-3 text-base font-medium text-stone-100 backdrop-blur-xl md:flex lg:gap-8">

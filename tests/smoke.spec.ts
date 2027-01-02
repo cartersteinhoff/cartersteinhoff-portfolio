@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { projectTypes, services, undecidedProjectType } from "../src/data/services";
 import { portfolioProjects } from "../src/data/site";
 import { technologies } from "../src/data/technologies";
 
@@ -593,7 +594,12 @@ test("services opens with the catalog and omits retired sections", async ({ page
   const sectionOrder = await page
     .locator("main > section")
     .evaluateAll((sections) => sections.map((section) => section.getAttribute("aria-labelledby")));
-  expect(sectionOrder).toEqual(["services-title", "upwork-proof-title", "proof-title"]);
+  expect(sectionOrder).toEqual([
+    "services-title",
+    ...services.map((service) => `${service.id}-title`),
+    "upwork-proof-title",
+    "services-contact-title",
+  ]);
 });
 
 test("services hero image stays full bleed", async ({ page }) => {
@@ -606,34 +612,91 @@ test("services hero image stays full bleed", async ({ page }) => {
   expect(image?.width).toBeGreaterThanOrEqual((viewport?.width ?? 0) - 1);
 });
 
-test("service catalog opens one offering at a time and allows collapse", async ({ page }) => {
+test("the services list jumps to a full section for each service", async ({ page }) => {
   await page.goto("/services");
+  const list = page.getByRole("navigation", { name: "Services", exact: true });
 
-  const design = page.getByRole("button", { name: "Website & product design" });
-  const development = page.getByRole("button", { name: "Full-stack web development" });
+  for (const service of services) {
+    await expect(list.getByText(service.summary, { exact: true })).toBeVisible();
+    await list.getByRole("link", { name: service.title, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`#${service.id}$`));
 
-  await expect(design).toHaveAttribute("aria-expanded", "true");
-  await expect(development).toHaveAttribute("aria-expanded", "false");
+    const section = page.locator(`#${service.id}`);
+    await expect(
+      section.getByRole("heading", { level: 2, name: service.title, exact: true }),
+    ).toBeInViewport();
+    for (const item of service.includes) {
+      await expect(section.getByText(item, { exact: true })).toBeVisible();
+    }
+  }
+});
 
-  await development.click();
+test("each service leads to working proof and a matching contact choice", async ({ page }) => {
+  for (const service of services) {
+    await page.goto(`/services#${service.id}`);
+    const section = page.locator(`#${service.id}`);
 
-  await expect(design).toHaveAttribute("aria-expanded", "false");
-  await expect(development).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator('[aria-expanded="true"]')).toHaveCount(1);
+    if (service.proof.kind === "quote") {
+      await expect(section.getByText(service.proof.source)).toBeVisible();
+    } else {
+      const example = section.getByRole("link", { name: service.proof.label });
+      await expect(example).toBeVisible();
+      const href = (await example.getAttribute("href")) ?? "";
+      const [path, anchor] = href.split("#");
+      const html = await (await page.request.get(path)).text();
+      if (anchor) expect(html, `${href} has no matching section`).toContain(`id="${anchor}"`);
+    }
 
-  await development.click();
+    await section.getByRole("link", { name: service.askLabel }).click();
+    await expect(page).toHaveURL(new RegExp(`/contact\\?service=${service.id}$`));
+    await expect(page.getByLabel("What service do you need?")).toHaveValue(service.title);
+  }
+});
 
-  await expect(development).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator('[aria-expanded="true"]')).toHaveCount(0);
+test("Back returns to the service after using the list", async ({ page }) => {
+  await page.goto("/services");
+  const list = page.getByRole("navigation", { name: "Services", exact: true });
+  await list.getByRole("link", { name: "Fixes & ongoing care", exact: true }).click();
+  await expect(page).toHaveURL(/#fixes$/);
+  await page.getByRole("link", { name: "Ask about a fix" }).click();
+  await expect(page.getByLabel("What service do you need?")).toBeVisible();
+
+  await page.goBack();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Fixes & ongoing care", exact: true }),
+  ).toBeInViewport();
+});
+
+test("case study examples land clear of the header", async ({ page }) => {
+  for (const service of services) {
+    if (service.proof.kind === "quote" || !("hash" in service.proof)) continue;
+    await page.goto(`/services#${service.id}`);
+    await page.getByRole("link", { name: service.proof.label }).click();
+    const target = page.locator(service.proof.hash);
+    const heading = target.locator("xpath=descendant-or-self::*[self::h2 or self::h3][1]");
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await expect
+      .poll(() => heading.evaluate((element) => element.getBoundingClientRect().top))
+      .toBeGreaterThan(86);
+  }
+});
+
+test("the contact form starts undecided and ignores an unknown service", async ({ page }) => {
+  for (const path of ["/contact", "/contact?service=nope", "/contact?service=constructor"]) {
+    await page.goto(path);
+    const choice = page.getByLabel("What service do you need?");
+    await expect(choice).toHaveValue(undecidedProjectType);
+    expect(await choice.locator("option").allTextContents()).toEqual(projectTypes);
+  }
 });
 
 test("Upwork proof preserves the real profile capture and live source", async ({ page }) => {
   await page.goto("/services");
 
-  await expect(page.locator('img[src*="upwork-profile-carter-steinhoff"]')).toHaveCount(1);
+  await expect(page.locator('img[src*="upwork-profile-card"]')).toHaveCount(1);
   await expect(page.getByText("100%", { exact: true })).toHaveCount(1);
   await expect(page.getByText("4.9 / 5", { exact: true })).toHaveCount(1);
-  await expect(page.getByRole("link", { name: /View Upwork profile/ })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: /Read the reviews on Upwork/ })).toHaveAttribute(
     "href",
     "https://www.upwork.com/freelancers/cartersteinhoff",
   );
@@ -761,6 +824,21 @@ test("the hero loads its scene, first project and portrait ahead of everything e
     expect(image.loading).toBe("lazy");
     expect(image.fetchPriority).not.toBe("high");
   }
+});
+
+test("the header home link shows Carter's photo", async ({ page }) => {
+  await page.goto("/services");
+
+  const home = page.getByRole("link", { name: "Carter Steinhoff, home" });
+  const photo = home.locator("img");
+  await expect(photo).toBeVisible();
+  await expect(photo).toHaveAttribute("src", /carter-steinhoff-headshot/);
+  await expect
+    .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+
+  await home.click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("mobile menu keeps the route change covered until the new page is ready", async ({

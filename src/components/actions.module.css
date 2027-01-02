@@ -1,0 +1,53 @@
+/* The call-to-action pair shared by the homepage, the services page, and
+ * the closing invitation. The filled orange button always means "contact
+ * Carter"; everything else is an underlined link. Modules take these with
+ * `composes`. */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  border-radius: 999px;
+  padding: 0.75rem 1.75rem;
+  background: var(--accent);
+  color: #17100b;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: background-color 180ms ease;
+}
+
+.button:hover {
+  background: #ffbd85;
+}
+
+.button:focus-visible {
+  outline-color: var(--sand);
+}
+
+.textLink {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--sand);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 162, 97, 0.7);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  transition: color 180ms ease;
+}
+
+.textLink:hover {
+  color: var(--accent);
+}

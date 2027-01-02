@@ -1,0 +1,73 @@
+.invite {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  min-height: min(46rem, 88svh);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.image {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.invite::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--ink) 0%, transparent 32%),
+    linear-gradient(0deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.35) 75%);
+  content: "";
+}
+
+.inner {
+  width: min(100%, 93.75rem);
+  margin-inline: auto;
+  padding: 10rem 1.25rem clamp(3rem, 6vw, 5.5rem);
+}
+
+.title {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-size: clamp(3rem, 6.8vw, 6.75rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.text {
+  margin: 0;
+  color: #e6dfd5;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.compact {
+  min-height: min(34rem, 72svh);
+}
+
+.compact .inner {
+  padding-top: 8rem;
+}
+
+.compact .title {
+  max-width: 14ch;
+  font-size: var(--text-2);
+  letter-spacing: var(--text-2--letter-spacing);
+  line-height: 1.04;
+}
+
+.compact .text {
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: 2rem;
+  }
+}

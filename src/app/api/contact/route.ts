@@ -1,21 +1,22 @@
 import { createHash } from "node:crypto";
 import { checkBotId } from "botid/server";
 import { Resend } from "resend";
+import { projectTypes } from "@/data/services";
 
 export const runtime = "nodejs";
 
 const MAX_BODY_BYTES = 12_000;
-const PROJECT_TYPES = [
+/* Choices from before the services were renamed. A tab left open from
+ * then still submits them, and a real message should not be turned away
+ * over it. Safe to delete once those tabs are long gone. */
+const RETIRED_PROJECT_TYPES: readonly string[] = [
   "Website & product design",
   "Full-stack web development",
-  "WordPress & CMS development",
   "Technical SEO & performance",
   "AI automation & integrations",
   "Cloud architecture & delivery",
-  "Not sure yet",
-] as const;
+];
 
-type ProjectType = (typeof PROJECT_TYPES)[number];
 type ContactField = "name" | "email" | "projectType" | "message";
 
 type ContactResponse = {
@@ -100,8 +101,8 @@ function asTrimmedString(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function isProjectType(value: string): value is ProjectType {
-  return PROJECT_TYPES.some((projectType) => projectType === value);
+function isProjectType(value: string) {
+  return projectTypes.includes(value) || RETIRED_PROJECT_TYPES.includes(value);
 }
 
 function validateEmail(value: string) {

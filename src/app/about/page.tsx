@@ -8,7 +8,7 @@ const description =
 
 /* No `image` — the route's own opengraph-image.tsx supplies the card. */
 export const metadata = createPageMetadata({
-  title: "About",
+  title: "About Me, a Phoenix Web Developer",
   description,
   path: "/about",
 });

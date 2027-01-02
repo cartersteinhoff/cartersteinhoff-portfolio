@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { services } from "@/data/services";
 import { getAbsoluteUrl, getSiteUrl, site } from "@/data/site";
 import { defaultSocialImage } from "@/lib/seo";
 import "./globals.css";
@@ -94,7 +95,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           "@type": "Place",
           name: site.location,
         },
-        knowsAbout: site.serviceTypes,
+        knowsAbout: services.map((service) => service.title),
       },
       {
         "@type": "ProfessionalService",
@@ -120,11 +121,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Digital services",
-          itemListElement: site.serviceTypes.map((serviceName) => ({
+          itemListElement: services.map((service) => ({
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: serviceName,
+              name: service.title,
+              description: service.summary,
+              url: getAbsoluteUrl(`/services#${service.id}`),
             },
           })),
         },
